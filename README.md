@@ -21,6 +21,7 @@ hypertrophy.
 | -------------- | ------------------------------------------------------------------------------------------------ |
 | **Explore**    | Rotate a 3D body, toggle systems on and off, click any structure to read about it                  |
 | **Physiology** | Step through processes — the cardiac cycle, gas exchange, nephron function — with the model following along |
+| **Study room** | Spaced-repetition revision: cards come back just before you would forget them, with progress per system |
 | **Quiz**       | Self-test, filtered to your level, with an explanation on every answer                             |
 
 Seven systems: skeletal, muscular, cardiovascular, respiratory, nervous,
@@ -37,6 +38,30 @@ synced between open tabs).
 
 Latin names appear from nursing level up. Clinical-relevance sections are
 hidden at school level, where bedside correlates would be noise.
+
+## The Study room
+
+Revision, not just reference. `/study` builds short sessions from
+MedRig's own content and schedules each item with a compact SM-2
+variant:
+
+- **Recall cards** show a structure's name and ask you to say what you
+  know before revealing it — you grade yourself *Again / Hard / Good /
+  Easy*.
+- **Quiz cards** are multiple choice and mark themselves.
+- Sessions mix both, because recognising option B is not the same skill
+  as recalling the thing cold.
+- Getting something wrong brings it back **later in the same session**,
+  not tomorrow — the second look is where the correction sticks.
+- New material is capped per session, so a first sitting is a handful of
+  cards rather than forty.
+
+Progress, streaks and per-system mastery are stored in your browser.
+There is no account: nothing leaves your device, and equally nothing
+follows you to another one.
+
+The scheduler (`src/lib/study/scheduler.ts`) is pure and clock-injected,
+so its behaviour is directly testable.
 
 ## Running it
 
@@ -74,12 +99,26 @@ src/
     systems/            One file per body system — the anatomy content
     physiology.ts       Step-by-step physiology modules
     quiz.ts             Question bank + level filtering
+  lib/study/
+    scheduler.ts        Spaced repetition (SM-2 variant), pure + testable
+    store.ts            Review history, streaks; localStorage-backed
+    session.ts          Builds a session from due cards
+    clock.ts            "Now" as an external store (see note below)
   lib/level-store.ts    Study level, persisted and synced across tabs
   components/viewer/    React Three Fiber scene (client-only)
-  components/ui/        Explorer, module player, quiz, level switcher
+  components/ui/        Explorer, module player, study room, quiz
   app/                  Routes
 docs/ASSETS.md          How to add real 3D meshes
+docs/UPSTREAM.md        External sources evaluated, and why each was ruled out
 ```
+
+### Client state is modelled as external stores
+
+Study level, study progress and the current time all live outside React
+and are read with `useSyncExternalStore`. That keeps server rendering
+safe, syncs open tabs, and — for the clock — avoids baking a build-time
+timestamp into a prerendered page. `src/lib/study/clock.ts` explains why
+`Date.now()` cannot simply be called during render here.
 
 ### Content lives in data, not components
 
@@ -125,9 +164,21 @@ from this. When adding or editing content:
 - Add at least one quiz question per new structure, with an explanation
   that teaches rather than just confirming.
 
+## Content and licensing
+
+All anatomy and physiology text, all quiz items and all code here are
+original. Several external model sets and apps were evaluated as
+sources and ruled out — unlicensed code, or share-alike terms that would
+propagate to MedRig's own content. **[`docs/UPSTREAM.md`](docs/UPSTREAM.md)**
+records each decision so it does not have to be re-argued.
+
+Any mesh added later must be public domain or permissively licensed; see
+[`docs/ASSETS.md`](docs/ASSETS.md).
+
 ## Status
 
 Early. The content covers 20 structures, 3 physiology modules and 16
-quiz questions — enough to use, not yet enough to revise a whole paper
-from. Next up: more structures per system, real anatomical meshes, and
-progress tracking.
+quiz questions — enough to revise from, not yet enough to cover a whole
+paper. Next up: more structures per system, real anatomical meshes, and
+getting the MBBS-level clinical text reviewed by a subject-matter
+expert before students lean on it.

@@ -8,6 +8,7 @@ import { LevelSwitcher } from "@/components/ui/useLevel";
 const LINKS = [
   { href: "/explore", label: "Explore" },
   { href: "/physiology", label: "Physiology" },
+  { href: "/study", label: "Study" },
   { href: "/quiz", label: "Quiz" },
 ] as const;
 
