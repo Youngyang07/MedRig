@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedRig Anatomy Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#183d39;font:1rem system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}
+nav{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem;border-bottom:1px solid #a9b9ac}a{color:inherit;padding:.45rem .8rem;border-radius:.4rem}a[aria-current]{color:white;background:#183d39;text-decoration:none}iframe{border:0;width:100%;flex:1}
+</style>
+<nav aria-label="Reference anatomy"><a href="?body=male">Male anatomy</a><a href="?body=female">Female anatomy</a></nav>
+<iframe title="MedRig anatomy explorer"></iframe>
+<script>
+const female = new URLSearchParams(location.search).get('body') === 'female';
+document.querySelectorAll('nav a')[female ? 1 : 0].setAttribute('aria-current','page');
+document.querySelector('iframe').src = female ? 'female.html' : 'Your-MedRig-Atlas.html';
+</script></html>

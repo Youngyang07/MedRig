@@ -1,0 +1,45 @@
+{
+  "name": "your-medrig",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "homepage": "https://github.com/Youngyang07/MedRig#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Youngyang07/MedRig.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Youngyang07/MedRig/issues"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [
+    "anatomy",
+    "threejs",
+    "webgl",
+    "education",
+    "visualization",
+    "bodyparts3d",
+    "human-reference-atlas"
+  ],
+  "type": "module",
+  "description": "Your MedRig \u2014 interactive 3D human anatomy atlas (male / female) with organ systems, regional close-ups, lessons and quizzes",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "encode": "node pipeline/encode.mjs",
+    "check:assets": "node tools/check-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.6",
+    "meshoptimizer": "1.2.0",
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.13.0",
+    "vite": "^6.4.4"
+  },
+  "author": "Youngyang (Ramesh Bahadur Subba), Bhutan Biotech Centre for Research and Innovation"
+}
