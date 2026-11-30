@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
-import { SYSTEMS, getSystem } from "@/lib/anatomy/systems";
-import { selectQuestions, shuffled } from "@/lib/anatomy/quiz";
-import { LEVEL_META, type SystemId } from "@/lib/anatomy/types";
+import { SUBJECTS, getTopic } from "@/lib/content";
+import { selectQuestions, shuffled } from "@/lib/content/quiz";
+import { LEVEL_META, type SubjectId } from "@/lib/content-types";
 
 export function Quiz() {
   const { level } = useLevel();
-  const [system, setSystem] = useState<SystemId | "all">("all");
+  const [subject, setSubject] = useState<SubjectId | "all">("all");
   // A seed rather than a shuffled array in state, so "new set" is one
   // number change and the same seed always reproduces the same paper.
   const [seed, setSeed] = useState(1);
@@ -18,10 +18,10 @@ export function Quiz() {
   const questions = useMemo(() => {
     const pool = selectQuestions({
       level,
-      system: system === "all" ? undefined : system,
+      subject: subject === "all" ? undefined : subject,
     });
     return shuffled(pool, seed);
-  }, [level, system, seed]);
+  }, [level, subject, seed]);
 
   const answered = questions.filter((q) => q.id in answers);
   const correct = answered.filter((q) => answers[q.id] === q.answer);
@@ -37,24 +37,24 @@ export function Quiz() {
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
         <div className="flex items-center gap-2">
           <label
-            htmlFor="quiz-system"
+            htmlFor="quiz-subject"
             className="text-xs font-medium text-slate-500 dark:text-slate-400"
           >
-            System
+            Subject
           </label>
           <select
-            id="quiz-system"
-            value={system}
+            id="quiz-subject"
+            value={subject}
             onChange={(e) => {
-              setSystem(e.target.value as SystemId | "all");
+              setSubject(e.target.value as SubjectId | "all");
               setAnswers({});
             }}
             className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm dark:border-slate-600 dark:bg-slate-800"
           >
-            <option value="all">All systems</option>
-            {SYSTEMS.map((s) => (
+            <option value="all">All subjects</option>
+            {SUBJECTS.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name.replace(" System", "")}
+                {s.name}
               </option>
             ))}
           </select>
@@ -85,15 +85,15 @@ export function Quiz() {
       {/* --------------------------------------------------------- questions */}
       {questions.length === 0 ? (
         <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700">
-          No questions yet for {LEVEL_META[level].label} in this system. Try another
-          system, or a different level.
+          No questions yet for {LEVEL_META[level].label} in this subject. Try another
+          subject, or a different level.
         </p>
       ) : (
         <ol className="space-y-3">
           {questions.map((q, qi) => {
             const chosen = answers[q.id];
             const isAnswered = chosen !== undefined;
-            const sys = getSystem(q.system);
+            const topic = getTopic(q.topic);
 
             return (
               <li
@@ -110,9 +110,9 @@ export function Quiz() {
                     </p>
                     <p
                       className="mt-0.5 text-[11px] font-medium"
-                      style={{ color: sys?.color }}
+                      style={{ color: topic?.color }}
                     >
-                      {sys?.name.replace(" System", "")}
+                      {topic?.name.replace(" System", "")}
                     </p>
                   </div>
                 </div>

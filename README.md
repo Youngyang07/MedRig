@@ -1,14 +1,20 @@
 # MedRig
 
-An interactive 3D human anatomy and physiology atlas for **high school
-biology, nursing, and MBBS students**.
+A life-sciences study platform for **high school biology, nursing, and
+MBBS students**, covering **anatomy & physiology, biochemistry, genetics
+and biotechnology**.
 
-The same body, the same structures — explained at the depth your course
-needs. A Class 12 student reading about the left ventricle gets "the
-strongest chamber, pumps blood to the whole body". A nursing student gets
-stroke volume and what left-sided failure sounds like at the bases. An
-MBBS student gets wall thickness, Laplace's law and concentric
-hypertrophy.
+The same material, explained at the depth your course needs. A Class 12
+student reading about the left ventricle gets "the strongest chamber,
+pumps blood to the whole body". A nursing student gets stroke volume and
+what left-sided failure sounds like at the bases. An MBBS student gets
+wall thickness, Laplace's law and concentric hypertrophy.
+
+> **Subjects and levels are separate axes.** Biochemistry, genetics and
+> biotechnology are *subjects*; MBBS and Nursing are *courses*, modelled
+> as study **levels**. A nursing student studies biochemistry at nursing
+> depth, and an MBBS student studies the same topic at MBBS depth —
+> rather than each course getting its own duplicated content.
 
 > **For study only.** MedRig is an educational tool, not a clinical
 > reference. It must not be used to diagnose or treat anyone. The 3D
@@ -19,13 +25,21 @@ hypertrophy.
 
 | Area           | What it does                                                                                     |
 | -------------- | ------------------------------------------------------------------------------------------------ |
-| **Explore**    | Rotate a 3D body, toggle systems on and off, click any structure to read about it                  |
+| **Subjects**   | Read any subject topic by topic, at your level                                                     |
+| **3D Body**    | Rotate a 3D body, toggle systems on and off, click any structure to read about it (anatomy)        |
 | **Physiology** | Step through processes — the cardiac cycle, gas exchange, nephron function — with the model following along |
 | **Study room** | Spaced-repetition revision: cards come back just before you would forget them, with progress per system |
 | **Quiz**       | Self-test, filtered to your level, with an explanation on every answer                             |
 
-Seven systems: skeletal, muscular, cardiovascular, respiratory, nervous,
-digestive, urinary.
+**Anatomy & Physiology** — skeletal, muscular, cardiovascular,
+respiratory, nervous, digestive, urinary. The only subject with a 3D
+model.
+**Biochemistry** — carbohydrate metabolism, enzymes, proteins & amino
+acids, vitamins & cofactors.
+**Genetics** — molecular genetics, inheritance patterns, mutation &
+chromosomal disorders.
+**Biotechnology** — core laboratory techniques, genetic engineering,
+therapeutic applications.
 
 ## Three study levels
 
@@ -36,8 +50,9 @@ synced between open tabs).
 - **Nursing** — GNM / B.Sc Nursing: structure tied to assessment, vitals and patient care.
 - **MBBS** — First-year MBBS: full descriptive anatomy, relations, and clinical correlates.
 
-Latin names appear from nursing level up. Clinical-relevance sections are
-hidden at school level, where bedside correlates would be noise.
+Latin and alternative names appear from nursing level up. Clinical- and
+lab-relevance sections are hidden at school level, where bedside
+correlates would be noise.
 
 ## The Study room
 
@@ -94,11 +109,16 @@ npm run typecheck && npm run lint
 
 ```
 src/
-  lib/anatomy/
-    types.ts            Domain types: Structure, BodySystem, PhysiologyModule…
-    systems/            One file per body system — the anatomy content
+  lib/content-types.ts  Domain types: Subject, Topic, Entry, PhysiologyModule…
+  lib/content/
+    index.ts            All subjects, with lookup and search helpers
+    anatomy.ts          Anatomy subject (wraps the body-system files)
+    biochemistry.ts     Biochemistry topics and entries
+    genetics.ts         Genetics topics and entries
+    biotechnology.ts    Biotechnology topics and entries
     physiology.ts       Step-by-step physiology modules
-    quiz.ts             Question bank + level filtering
+    quiz.ts             Question bank + level/subject filtering
+  lib/anatomy/systems/  One file per body system (anatomy content + 3D placement)
   lib/study/
     scheduler.ts        Spaced repetition (SM-2 variant), pure + testable
     store.ts            Review history, streaks; localStorage-backed
@@ -144,8 +164,8 @@ depth, so only `school` is mandatory.
 
 ### The 3D models
 
-Structures are currently drawn as primitives placed in real anatomical
-coordinates (`+X` = subject's left, `+Y` = up, `+Z` = anterior; the
+Anatomy structures are currently drawn as primitives placed in real
+anatomical coordinates (`+X` = subject's left, `+Y` = up, `+Z` = anterior; the
 figure spans y = 0 to 1.75). The viewer already supports glTF assets —
 set `mesh` on a structure and it loads instead of the primitive.
 
@@ -177,8 +197,9 @@ Any mesh added later must be public domain or permissively licensed; see
 
 ## Status
 
-Early. The content covers 20 structures, 3 physiology modules and 16
+Early. Four subjects, 17 topics, 44 entries, 3 physiology modules and 29
 quiz questions — enough to revise from, not yet enough to cover a whole
-paper. Next up: more structures per system, real anatomical meshes, and
-getting the MBBS-level clinical text reviewed by a subject-matter
-expert before students lean on it.
+paper. Next up: more entries per topic, physiology-style step modules for
+the molecular subjects, real anatomical meshes, and getting the
+MBBS-level clinical text reviewed by a subject-matter expert before
+students lean on it.

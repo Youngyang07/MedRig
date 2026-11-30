@@ -1,6 +1,6 @@
 "use client";
 
-import { atLevel, type LearningLevel, type Structure } from "@/lib/anatomy/types";
+import { atLevel, type LearningLevel, type Structure } from "@/lib/content-types";
 
 function Section({
   title,
@@ -69,7 +69,12 @@ export function StructurePanel({
         </div>
       </header>
 
-      <Section title="Structure" body={atLevel(structure.description, level)} />
+      {/* "Structure" is right for a body part and wrong for a pathway
+          or a technique, so the heading follows the subject. */}
+      <Section
+        title={structure.subject === "anatomy" ? "Structure" : "What it is"}
+        body={atLevel(structure.description, level)}
+      />
       {structure.function && (
         <Section title="Function" body={atLevel(structure.function, level)} />
       )}

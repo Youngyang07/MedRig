@@ -1,7 +1,8 @@
-import type { BodySystem } from "@/lib/anatomy/types";
+import type { Topic } from "@/lib/content-types";
 
-export const digestive: BodySystem = {
+export const digestive: Topic = {
   id: "digestive",
+  subject: "anatomy",
   name: "Digestive System",
   latin: "Systema digestorium",
   color: "#8bc34a",
@@ -14,12 +15,13 @@ export const digestive: BodySystem = {
     mbbs:
       "Functions are motility, secretion, digestion and absorption, coordinated by the enteric nervous system (myenteric and submucosal plexuses) with extrinsic autonomic modulation and endocrine signalling (gastrin, CCK, secretin, GIP, motilin). The gut wall has four layers throughout — mucosa, submucosa, muscularis externa, serosa/adventitia. Foregut, midgut and hindgut derivatives are defined by their arteries (coeliac, superior mesenteric, inferior mesenteric) and refer visceral pain to the epigastrium, umbilicus and hypogastrium respectively.",
   },
-  structures: [
+  entries: [
     {
       id: "stomach",
       name: "Stomach",
       latin: "Gaster",
-      system: "digestive",
+      subject: "anatomy",
+      topic: "digestive",
       summary: "Muscular reservoir that churns food and secretes acid and pepsin.",
       description: {
         school:
@@ -56,7 +58,8 @@ export const digestive: BodySystem = {
       id: "liver",
       name: "Liver",
       latin: "Hepar",
-      system: "digestive",
+      subject: "anatomy",
+      topic: "digestive",
       summary: "Largest internal organ; metabolic and detoxifying hub.",
       description: {
         school:
@@ -90,7 +93,8 @@ export const digestive: BodySystem = {
       id: "small-intestine",
       name: "Small Intestine",
       latin: "Intestinum tenue",
-      system: "digestive",
+      subject: "anatomy",
+      topic: "digestive",
       summary: "Duodenum, jejunum, ileum — where nearly all absorption occurs.",
       description: {
         school:

@@ -1,7 +1,8 @@
-import type { BodySystem } from "@/lib/anatomy/types";
+import type { Topic } from "@/lib/content-types";
 
-export const skeletal: BodySystem = {
+export const skeletal: Topic = {
   id: "skeletal",
+  subject: "anatomy",
   name: "Skeletal System",
   latin: "Systema skeletale",
   color: "#e8e3d3",
@@ -14,12 +15,13 @@ export const skeletal: BodySystem = {
     mbbs:
       "Five functions: support, protection, movement, mineral homeostasis and haematopoiesis. Bone remodelling couples osteoblastic formation and osteoclastic resorption under control of PTH (raises serum calcium), calcitriol (increases gut absorption) and calcitonin (opposes resorption). Cortical bone resists bending; trabecular bone resists compression and is aligned along stress trajectories (Wolff's law). Long bones grow in length at the epiphyseal plate by endochondral ossification and in width by periosteal apposition.",
   },
-  structures: [
+  entries: [
     {
       id: "skull",
       name: "Skull",
       latin: "Cranium",
-      system: "skeletal",
+      subject: "anatomy",
+      topic: "skeletal",
       summary: "22 bones: 8 cranial enclosing the brain, 14 facial.",
       description: {
         school:
@@ -55,7 +57,8 @@ export const skeletal: BodySystem = {
       id: "vertebral-column",
       name: "Vertebral Column",
       latin: "Columna vertebralis",
-      system: "skeletal",
+      subject: "anatomy",
+      topic: "skeletal",
       summary: "33 vertebrae in five regions, with four curvatures.",
       description: {
         school:
@@ -90,7 +93,8 @@ export const skeletal: BodySystem = {
       id: "femur",
       name: "Femur",
       latin: "Os femoris",
-      system: "skeletal",
+      subject: "anatomy",
+      topic: "skeletal",
       summary: "Longest, strongest bone in the body.",
       description: {
         school:

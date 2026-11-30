@@ -5,7 +5,7 @@ import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import type { Mesh } from "three";
 
-import type { Structure } from "@/lib/anatomy/types";
+import type { Structure } from "@/lib/content-types";
 
 interface StructureMeshProps {
   structure: Structure;
@@ -36,17 +36,26 @@ export function StructureMesh({
 }: StructureMeshProps) {
   const ref = useRef<Mesh>(null);
   const [hovered, setHovered] = useState(false);
-  const { position, size, rotation, shape = "sphere" } = structure.placement;
+  // Entries without a placement (biochemistry, genetics, biotechnology)
+  // have no position in the body and are simply not drawn. Hooks run
+  // first so the hook order stays stable.
+  const placement = structure.placement;
+  const { position, size, rotation, shape = "sphere" } = placement ?? {
+    position: [0, 0, 0] as [number, number, number],
+    size: [0, 0, 0] as [number, number, number],
+  };
 
   // A slow pulse on the selected structure. Driven on the render loop
   // rather than by CSS so it stays in sync with the 3D transform.
   useFrame(({ clock }) => {
-    if (!ref.current) return;
+    if (!ref.current || !placement) return;
     const base = selected ? 1.12 : 1;
     const pulse = selected ? 1 + Math.sin(clock.elapsedTime * 2.4) * 0.035 : 1;
     const target = base * pulse * (hovered ? 1.05 : 1);
     ref.current.scale.set(size[0] * target, size[1] * target, size[2] * target);
   });
+
+  if (!placement) return null;
 
   const emphasis = selected ? 0.55 : hovered ? 0.3 : 0;
   const opacity = muted && !selected && !hovered ? 0.18 : selected ? 0.95 : 0.72;

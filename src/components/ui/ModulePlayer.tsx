@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { SYSTEMS, getSystem } from "@/lib/anatomy/systems";
-import { atLevel, type PhysiologyModule } from "@/lib/anatomy/types";
+import { atLevel, type PhysiologyModule } from "@/lib/content-types";
 
 const AnatomyViewer = dynamic(
   () => import("@/components/viewer/AnatomyViewer").then((m) => m.AnatomyViewer),
@@ -36,7 +36,7 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
   const [playing, setPlaying] = useState(false);
 
   const step = module.steps[index];
-  const system = getSystem(module.system);
+  const system = getSystem(module.topic);
 
   // Advance on a timer while playing. The interval is derived from the
   // step count so every module takes about the same time to watch.
@@ -54,7 +54,7 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
   // without having to list them separately.
   const shownSystems = useMemo(() => {
     const ids = new Set(module.steps.flatMap((s) => s.highlights ?? []));
-    return SYSTEMS.filter((sys) => sys.structures.some((st) => ids.has(st.id)));
+    return SYSTEMS.filter((sys) => sys.entries.some((st) => ids.has(st.id)));
   }, [module]);
 
   const readouts = Object.entries(step.readouts ?? {});

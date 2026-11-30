@@ -8,7 +8,7 @@ import {
   setStoredLevel,
   subscribe,
 } from "@/lib/level-store";
-import { LEARNING_LEVELS, LEVEL_META, type LearningLevel } from "@/lib/anatomy/types";
+import { LEARNING_LEVELS, LEVEL_META, type LearningLevel } from "@/lib/content-types";
 
 /**
  * Reads the learner's study level.

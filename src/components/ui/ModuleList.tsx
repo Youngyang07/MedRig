@@ -4,8 +4,8 @@ import Link from "next/link";
 
 import { useLevel } from "@/components/ui/useLevel";
 import { getSystem } from "@/lib/anatomy/systems";
-import { PHYSIOLOGY_MODULES } from "@/lib/anatomy/physiology";
-import { LEARNING_LEVELS, LEVEL_META, atLevel } from "@/lib/anatomy/types";
+import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
+import { LEARNING_LEVELS, LEVEL_META, atLevel } from "@/lib/content-types";
 
 export function ModuleList() {
   const { level } = useLevel();
@@ -14,7 +14,7 @@ export function ModuleList() {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {PHYSIOLOGY_MODULES.map((module) => {
-        const system = getSystem(module.system);
+        const system = getSystem(module.topic);
         // A module authored for nursing and above is still listed to a
         // school-level learner, but flagged — hiding it would make the
         // app feel broken rather than appropriately pitched.

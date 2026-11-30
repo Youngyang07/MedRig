@@ -1,4 +1,4 @@
-import type { PhysiologyModule } from "@/lib/anatomy/types";
+import type { PhysiologyModule } from "@/lib/content-types";
 
 /**
  * Physiology modules.
@@ -13,7 +13,8 @@ export const PHYSIOLOGY_MODULES: readonly PhysiologyModule[] = [
   {
     id: "cardiac-cycle",
     name: "The Cardiac Cycle",
-    system: "cardiovascular",
+    subject: "anatomy",
+    topic: "cardiovascular",
     tagline: "One heartbeat, phase by phase — pressures, volumes and valves.",
     minLevel: "school",
     overview: {
@@ -133,7 +134,8 @@ export const PHYSIOLOGY_MODULES: readonly PhysiologyModule[] = [
   {
     id: "gas-exchange",
     name: "Gas Exchange & Breathing Mechanics",
-    system: "respiratory",
+    subject: "anatomy",
+    topic: "respiratory",
     tagline: "How pressure gradients move air, and how oxygen crosses into blood.",
     minLevel: "school",
     overview: {
@@ -210,7 +212,8 @@ export const PHYSIOLOGY_MODULES: readonly PhysiologyModule[] = [
   {
     id: "nephron-function",
     name: "Nephron Function",
-    system: "urinary",
+    subject: "anatomy",
+    topic: "urinary",
     tagline: "Filter everything, then take back what you need.",
     minLevel: "nursing",
     overview: {

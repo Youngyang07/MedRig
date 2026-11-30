@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ModulePlayer } from "@/components/ui/ModulePlayer";
-import { PHYSIOLOGY_MODULES, getModule } from "@/lib/anatomy/physiology";
+import { PHYSIOLOGY_MODULES, getModule } from "@/lib/content/physiology";
 
 /** Pre-render every module: the set is small, known, and fully static. */
 export function generateStaticParams() {

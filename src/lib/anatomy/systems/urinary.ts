@@ -1,7 +1,8 @@
-import type { BodySystem } from "@/lib/anatomy/types";
+import type { Topic } from "@/lib/content-types";
 
-export const urinary: BodySystem = {
+export const urinary: Topic = {
   id: "urinary",
+  subject: "anatomy",
   name: "Urinary System",
   latin: "Systema urinarium",
   color: "#7e57c2",
@@ -14,12 +15,13 @@ export const urinary: BodySystem = {
     mbbs:
       "Each kidney has ~1 million nephrons. GFR (~125 mL/min) is set by the balance of Starling forces across the glomerular capillary and autoregulated between mean arterial pressures of ~80-180 mmHg by myogenic and tubuloglomerular feedback. Roughly two-thirds of filtered sodium and water is reabsorbed isotonically in the proximal tubule; the loop of Henle generates the medullary osmotic gradient by countercurrent multiplication, and the collecting duct sets final water excretion under ADH control.",
   },
-  structures: [
+  entries: [
     {
       id: "kidney",
       name: "Kidney",
       latin: "Ren",
-      system: "urinary",
+      subject: "anatomy",
+      topic: "urinary",
       summary: "Retroperitoneal filter; cortex, medulla and pelvis.",
       description: {
         school:
@@ -54,7 +56,8 @@ export const urinary: BodySystem = {
       id: "nephron",
       name: "Nephron",
       latin: "Nephronum",
-      system: "urinary",
+      subject: "anatomy",
+      topic: "urinary",
       summary: "The functional unit — about a million per kidney.",
       description: {
         school:
@@ -90,7 +93,8 @@ export const urinary: BodySystem = {
       id: "bladder",
       name: "Urinary Bladder",
       latin: "Vesica urinaria",
-      system: "urinary",
+      subject: "anatomy",
+      topic: "urinary",
       summary: "Distensible reservoir in the pelvis.",
       description: {
         school:

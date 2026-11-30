@@ -1,4 +1,4 @@
-import { LEARNING_LEVELS, type LearningLevel } from "@/lib/anatomy/types";
+import { LEARNING_LEVELS, type LearningLevel } from "@/lib/content-types";
 
 /**
  * Tiny external store for the learner's study level.

@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { SYSTEMS } from "@/lib/anatomy/systems";
-import { atLevel, type SystemId } from "@/lib/anatomy/types";
+import { atLevel, type AnatomyTopicId } from "@/lib/content-types";
 
 // three.js must never run during SSR, and it is the heaviest thing in the
 // bundle — so load it only in the browser, only when the explorer mounts.
@@ -24,7 +24,7 @@ const AnatomyViewer = dynamic(
 
 export function Explorer() {
   const { level } = useLevel();
-  const [activeSystems, setActiveSystems] = useState<SystemId[]>([
+  const [activeSystems, setActiveSystems] = useState<AnatomyTopicId[]>([
     "cardiovascular",
     "respiratory",
   ]);
@@ -33,7 +33,7 @@ export function Explorer() {
   const [showShell, setShowShell] = useState(true);
 
   const shown = useMemo(
-    () => SYSTEMS.filter((s) => activeSystems.includes(s.id)),
+    () => SYSTEMS.filter((s) => activeSystems.includes(s.id as AnatomyTopicId)),
     [activeSystems],
   );
 
@@ -43,12 +43,12 @@ export function Explorer() {
   const selected =
     shown
       .map((system) => {
-        const structure = system.structures.find((st) => st.id === selectedId);
+        const structure = system.entries.find((st) => st.id === selectedId);
         return structure ? { structure, system } : null;
       })
       .find((hit) => hit !== null) ?? null;
 
-  function toggleSystem(id: SystemId) {
+  function toggleSystem(id: AnatomyTopicId) {
     setActiveSystems((current) =>
       current.includes(id) ? current.filter((s) => s !== id) : [...current, id],
     );
@@ -64,13 +64,13 @@ export function Explorer() {
           </h2>
           <ul className="flex flex-wrap gap-1.5 lg:flex-col">
             {SYSTEMS.map((system) => {
-              const on = activeSystems.includes(system.id);
+              const on = activeSystems.includes(system.id as AnatomyTopicId);
               return (
                 <li key={system.id}>
                   <button
                     type="button"
                     aria-pressed={on}
-                    onClick={() => toggleSystem(system.id)}
+                    onClick={() => toggleSystem(system.id as AnatomyTopicId)}
                     className={`flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-sm transition-colors ${
                       on
                         ? "border-slate-300 bg-white font-medium text-slate-900 shadow-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"
@@ -126,7 +126,7 @@ export function Explorer() {
             </h2>
             <ul className="space-y-0.5">
               {shown.flatMap((system) =>
-                system.structures.map((st) => (
+                system.entries.map((st) => (
                   <li key={st.id}>
                     <button
                       type="button"

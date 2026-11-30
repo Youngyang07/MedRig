@@ -1,7 +1,8 @@
-import type { BodySystem } from "@/lib/anatomy/types";
+import type { Topic } from "@/lib/content-types";
 
-export const muscular: BodySystem = {
+export const muscular: Topic = {
   id: "muscular",
+  subject: "anatomy",
   name: "Muscular System",
   latin: "Systema musculare",
   color: "#c2544d",
@@ -14,12 +15,13 @@ export const muscular: BodySystem = {
     mbbs:
       "Contraction follows the sliding filament mechanism: an action potential triggers T-tubule depolarisation, dihydropyridine receptors activate ryanodine receptors, and Ca2+ release from the sarcoplasmic reticulum binds troponin C, moving tropomyosin off the actin binding sites so myosin heads can cycle. Force depends on sarcomere length (length-tension relationship), velocity (force-velocity relationship) and the number of motor units recruited, which follows the size principle — small, fatigue-resistant units first.",
   },
-  structures: [
+  entries: [
     {
       id: "biceps-brachii",
       name: "Biceps Brachii",
       latin: "Musculus biceps brachii",
-      system: "muscular",
+      subject: "anatomy",
+      topic: "muscular",
       summary: "Two-headed flexor and supinator of the forearm.",
       description: {
         school:
@@ -55,7 +57,8 @@ export const muscular: BodySystem = {
       id: "deltoid",
       name: "Deltoid",
       latin: "Musculus deltoideus",
-      system: "muscular",
+      subject: "anatomy",
+      topic: "muscular",
       summary: "Triangular shoulder abductor; the standard IM injection site.",
       description: {
         school:
@@ -89,7 +92,8 @@ export const muscular: BodySystem = {
       id: "quadriceps",
       name: "Quadriceps Femoris",
       latin: "Musculus quadriceps femoris",
-      system: "muscular",
+      subject: "anatomy",
+      topic: "muscular",
       summary: "Four-part extensor of the knee; the body's bulkiest muscle group.",
       description: {
         school:

@@ -1,9 +1,8 @@
 import Link from "next/link";
 
-import { SYSTEMS, ALL_STRUCTURES } from "@/lib/anatomy/systems";
-import { PHYSIOLOGY_MODULES } from "@/lib/anatomy/physiology";
-import { QUIZ_QUESTIONS } from "@/lib/anatomy/quiz";
-import { LEARNING_LEVELS, LEVEL_META } from "@/lib/anatomy/types";
+import { ALL_ENTRIES, ALL_TOPICS, SUBJECTS } from "@/lib/content";
+import { QUIZ_QUESTIONS } from "@/lib/content/quiz";
+import { LEARNING_LEVELS, LEVEL_META } from "@/lib/content-types";
 
 export default function HomePage() {
   return (
@@ -13,26 +12,27 @@ export default function HomePage() {
           Human anatomy &amp; physiology
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          Learn the body in three dimensions — at your level.
+          Study the life sciences — at your level.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-          MedRig is an interactive anatomy atlas and physiology trainer. Rotate the
-          body, click any structure, and read about it in the depth that matches your
-          course — whether you are sitting Class 12 biology, a nursing paper, or first
-          year MBBS.
+          MedRig covers anatomy and physiology, biochemistry, genetics and
+          biotechnology, with an interactive 3D body and spaced-repetition revision.
+          Every topic is written three times over, so the same page reads correctly
+          whether you are sitting Class 12 biology, a nursing paper, or first year
+          MBBS.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/explore"
+            href="/subjects"
             className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-slate-900"
           >
-            Start exploring
+            Browse subjects
           </Link>
           <Link
-            href="/physiology"
+            href="/study"
             className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            Physiology modules
+            Start revising
           </Link>
         </div>
       </section>
@@ -66,26 +66,34 @@ export default function HomePage() {
       {/* ------------------------------------------------------- the systems */}
       <section className="mt-14">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Systems covered
+          Subjects covered
         </h2>
         <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-          {SYSTEMS.map((system) => (
-            <li key={system.id}>
+          {SUBJECTS.map((subject) => (
+            <li key={subject.id}>
               <Link
-                href="/explore"
-                className="flex items-start gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-slate-200 hover:bg-white dark:hover:border-slate-700 dark:hover:bg-slate-900"
+                href={`/subjects/${subject.id}`}
+                className="flex h-full items-start gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-slate-200 hover:bg-white dark:hover:border-slate-700 dark:hover:bg-slate-900"
               >
                 <span
                   aria-hidden
                   className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: system.color }}
+                  style={{ backgroundColor: subject.color }}
                 />
                 <span>
                   <span className="block font-medium text-slate-900 dark:text-white">
-                    {system.name}
+                    {subject.name}
+                    {subject.hasModel && (
+                      <span className="ml-2 rounded-full bg-slate-100 px-1.5 py-0.5 align-middle text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                        3D
+                      </span>
+                    )}
                   </span>
                   <span className="block text-sm text-slate-600 dark:text-slate-400">
-                    {system.tagline}
+                    {subject.tagline}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-500">
+                    {subject.topics.map((t) => t.name.replace(" System", "")).join(" · ")}
                   </span>
                 </span>
               </Link>
@@ -94,10 +102,11 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="mt-14 grid gap-3 border-t border-slate-200 pt-8 sm:grid-cols-3 dark:border-slate-800">
+      <section className="mt-14 grid grid-cols-2 gap-3 border-t border-slate-200 pt-8 sm:grid-cols-4 dark:border-slate-800">
         {[
-          { value: ALL_STRUCTURES.length, label: "labelled structures" },
-          { value: PHYSIOLOGY_MODULES.length, label: "physiology modules" },
+          { value: SUBJECTS.length, label: "subjects" },
+          { value: ALL_TOPICS.length, label: "topics" },
+          { value: ALL_ENTRIES.length, label: "entries" },
           { value: QUIZ_QUESTIONS.length, label: "quiz questions" },
         ].map((stat) => (
           <div key={stat.label}>

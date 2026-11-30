@@ -1,7 +1,8 @@
-import type { BodySystem } from "@/lib/anatomy/types";
+import type { Topic } from "@/lib/content-types";
 
-export const nervous: BodySystem = {
+export const nervous: Topic = {
   id: "nervous",
+  subject: "anatomy",
   name: "Nervous System",
   latin: "Systema nervosum",
   color: "#f2a104",
@@ -14,12 +15,13 @@ export const nervous: BodySystem = {
     mbbs:
       "Organised hierarchically and somatotopically. Information is coded as frequency of all-or-none action potentials propagated by saltatory conduction in myelinated fibres (up to ~120 m/s). Grey matter holds cell bodies, white matter myelinated tracts. Clinical localisation rests on knowing which tract decussates where: corticospinal fibres cross at the medullary pyramids, spinothalamic fibres cross within two segments of entry, and the dorsal columns cross in the medulla — the anatomical basis of the dissociated sensory loss patterns in cord lesions.",
   },
-  structures: [
+  entries: [
     {
       id: "cerebrum",
       name: "Cerebrum",
       latin: "Cerebrum",
-      system: "nervous",
+      subject: "anatomy",
+      topic: "nervous",
       summary: "Largest part of the brain; two hemispheres, four lobes each.",
       description: {
         school:
@@ -54,7 +56,8 @@ export const nervous: BodySystem = {
       id: "cerebellum",
       name: "Cerebellum",
       latin: "Cerebellum",
-      system: "nervous",
+      subject: "anatomy",
+      topic: "nervous",
       summary: "Coordinates movement, balance and motor learning.",
       description: {
         school:
@@ -89,7 +92,8 @@ export const nervous: BodySystem = {
       id: "spinal-cord",
       name: "Spinal Cord",
       latin: "Medulla spinalis",
-      system: "nervous",
+      subject: "anatomy",
+      topic: "nervous",
       summary: "The CNS conduit in the vertebral canal; ends at L1-L2 in adults.",
       description: {
         school:

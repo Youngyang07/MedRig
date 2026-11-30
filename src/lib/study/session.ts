@@ -1,6 +1,12 @@
-import { ALL_STRUCTURES, getSystem } from "@/lib/anatomy/systems";
-import { selectQuestions } from "@/lib/anatomy/quiz";
-import type { LearningLevel, QuizQuestion, Structure, SystemId } from "@/lib/anatomy/types";
+import { ALL_ENTRIES, SUBJECTS, getSubject, getTopic } from "@/lib/content";
+import { selectQuestions } from "@/lib/content/quiz";
+import type {
+  Entry,
+  LearningLevel,
+  QuizQuestion,
+  SubjectId,
+  TopicId,
+} from "@/lib/content-types";
 import { isDue, mastery, type ItemState, type Mastery } from "@/lib/study/scheduler";
 import { getItemState, getSnapshot, type StudyData } from "@/lib/study/store";
 
@@ -15,29 +21,39 @@ import { getItemState, getSnapshot, type StudyData } from "@/lib/study/store";
  */
 
 export type StudyCard =
-  | { id: string; kind: "recall"; structure: Structure }
+  | { id: string; kind: "recall"; entry: Entry }
   | { id: string; kind: "quiz"; question: QuizQuestion };
 
-export const recallId = (structureId: string) => `structure:${structureId}`;
+export const recallId = (entryId: string) => `structure:${entryId}`;
 export const quizId = (questionId: string) => `quiz:${questionId}`;
 
 export interface SessionScope {
   level: LearningLevel;
-  /** Undefined means every system. */
-  system?: SystemId;
+  /** Undefined means every subject. */
+  subject?: SubjectId;
+  /** Narrow further to one topic within that subject. */
+  topic?: TopicId;
   /** Maximum cards in one sitting. */
   limit?: number;
 }
 
-/** Every card available in a scope, before due-filtering. */
-export function cardPool({ level, system }: SessionScope): StudyCard[] {
-  const structures = ALL_STRUCTURES.filter((s) => !system || s.system === system);
-  const recall: StudyCard[] = structures.map((structure) => ({
-    id: recallId(structure.id),
+/**
+ * Every card available in a scope, before due-filtering.
+ *
+ * Subject-agnostic: a recall card works the same whether the entry is
+ * the left ventricle or glycolysis, which is what lets one study
+ * engine serve the whole platform.
+ */
+export function cardPool({ level, subject, topic }: SessionScope): StudyCard[] {
+  const entries = ALL_ENTRIES.filter(
+    (e) => (!subject || e.subject === subject) && (!topic || e.topic === topic),
+  );
+  const recall: StudyCard[] = entries.map((entry) => ({
+    id: recallId(entry.id),
     kind: "recall",
-    structure,
+    entry,
   }));
-  const quiz: StudyCard[] = selectQuestions({ level, system }).map((question) => ({
+  const quiz: StudyCard[] = selectQuestions({ level, subject, topic }).map((question) => ({
     id: quizId(question.id),
     kind: "quiz",
     question,
@@ -137,8 +153,8 @@ export function scopeStats(
   return { total: pool.length, due, byMastery };
 }
 
-export interface SystemProgress {
-  id: SystemId;
+export interface GroupProgress {
+  id: string;
   name: string;
   color: string;
   total: number;
@@ -149,28 +165,58 @@ export interface SystemProgress {
   learning: number;
 }
 
-/** Per-system progress, for the overview grid. */
-export function systemProgress(
+function groupProgress(
+  data: StudyData,
+  scope: SessionScope,
+  now: number,
+  meta: { id: string; name: string; color: string },
+): GroupProgress {
+  const stats = scopeStats(data, scope, now);
+  const known = stats.byMastery.familiar + stats.byMastery.mastered;
+  return {
+    ...meta,
+    total: stats.total,
+    due: stats.due,
+    known: stats.total === 0 ? 0 : known / stats.total,
+    learning: stats.total === 0 ? 0 : stats.byMastery.learning / stats.total,
+  };
+}
+
+/** Progress for every subject, for the overview grid. */
+export function subjectProgress(
   data: StudyData,
   level: LearningLevel,
   now: number,
-  systems: readonly SystemId[],
-): SystemProgress[] {
-  return systems.flatMap((id) => {
-    const system = getSystem(id);
-    if (!system) return [];
-    const stats = scopeStats(data, { level, system: id }, now);
-    const known = stats.byMastery.familiar + stats.byMastery.mastered;
-    return [
-      {
-        id,
-        name: system.name.replace(" System", ""),
-        color: system.color,
-        total: stats.total,
-        due: stats.due,
-        known: stats.total === 0 ? 0 : known / stats.total,
-        learning: stats.total === 0 ? 0 : stats.byMastery.learning / stats.total,
-      },
-    ];
-  });
+): GroupProgress[] {
+  return SUBJECTS.map((subject) =>
+    groupProgress(
+      data,
+      { level, subject: subject.id },
+      now,
+      { id: subject.id, name: subject.name, color: subject.color },
+    ),
+  );
+}
+
+/** Progress for every topic within one subject. */
+export function topicProgress(
+  data: StudyData,
+  level: LearningLevel,
+  subject: SubjectId,
+  now: number,
+): GroupProgress[] {
+  return (getSubject(subject)?.topics ?? []).map((topic) =>
+    groupProgress(
+      data,
+      { level, subject, topic: topic.id },
+      now,
+      { id: topic.id, name: topic.name.replace(" System", ""), color: topic.color },
+    ),
+  );
+}
+
+/** Display name for a card's topic, used in session headers. */
+export function cardTopicName(card: StudyCard): string {
+  const id = card.kind === "recall" ? card.entry.topic : card.question.topic;
+  return getTopic(id)?.name.replace(" System", "") ?? "";
 }

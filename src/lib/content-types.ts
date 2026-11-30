@@ -42,8 +42,25 @@ export const LEVEL_META: Record<
   },
 };
 
-/** The body systems MedRig covers. */
-export type SystemId =
+/**
+ * A subject MedRig teaches.
+ *
+ * Subjects are a separate axis from `LearningLevel`. A nursing student
+ * and an MBBS student both study biochemistry; they need it at
+ * different depths, not as different subjects. So "MBBS" and "Nursing"
+ * are levels, and these are the disciplines each level studies.
+ */
+export type SubjectId = "anatomy" | "biochemistry" | "genetics" | "biotechnology";
+
+export const SUBJECT_IDS: readonly SubjectId[] = [
+  "anatomy",
+  "biochemistry",
+  "genetics",
+  "biotechnology",
+] as const;
+
+/** Topic ids, grouped by the subject that owns them. */
+export type AnatomyTopicId =
   | "skeletal"
   | "muscular"
   | "cardiovascular"
@@ -51,6 +68,28 @@ export type SystemId =
   | "nervous"
   | "digestive"
   | "urinary";
+
+export type BiochemistryTopicId =
+  | "carbohydrate-metabolism"
+  | "enzymes"
+  | "proteins"
+  | "vitamins";
+
+export type GeneticsTopicId = "molecular-genetics" | "inheritance" | "mutation";
+
+export type BiotechnologyTopicId = "core-techniques" | "genetic-engineering" | "applications";
+
+export type TopicId =
+  | AnatomyTopicId
+  | BiochemistryTopicId
+  | GeneticsTopicId
+  | BiotechnologyTopicId;
+
+/**
+ * Kept as an alias because anatomy's topics really are body systems,
+ * and the 3D viewer reads better in those terms.
+ */
+export type SystemId = AnatomyTopicId;
 
 /**
  * Text authored at each level for one structure.
@@ -90,24 +129,36 @@ export interface Placement {
   shape?: "box" | "sphere" | "capsule" | "cylinder";
 }
 
-/** One named anatomical structure. */
-export interface Structure {
+/**
+ * One studiable item: an anatomical structure, a metabolic pathway, a
+ * laboratory technique, an inheritance pattern.
+ *
+ * The same record serves every subject. Only anatomy entries carry a
+ * `placement`, which is what puts them in the 3D viewer; a glycolysis
+ * entry simply omits it and appears everywhere else unchanged.
+ */
+export interface Entry {
   id: string;
   name: string;
-  /** Latin / Terminologia Anatomica name, shown at nursing level and above. */
+  /** Latin / Terminologia Anatomica name, or an alternative name. */
   latin?: string;
-  system: SystemId;
+  subject: SubjectId;
+  topic: TopicId;
   /** One-line summary, used in lists and tooltips. */
   summary: string;
   /** Main teaching text, authored per level. */
   description: LeveledText;
   /** Function — what it does, as opposed to what it is. */
   function?: LeveledText;
-  /** Why it matters at the bedside. Shown at nursing and MBBS levels. */
+  /** Why it matters at the bedside or in the lab. Hidden at school level. */
   clinical?: LeveledText;
   /** Memory aids, mnemonics, exam pointers. */
   mnemonic?: string;
-  placement: Placement;
+  /**
+   * Where this sits in the 3D body. Present only for anatomy entries —
+   * the viewer renders exactly those and ignores the rest.
+   */
+  placement?: Placement;
   /**
    * Optional path to a glTF/GLB mesh under `public/models/`. When present
    * the viewer loads it instead of drawing the `placement` primitive.
@@ -116,17 +167,41 @@ export interface Structure {
   mesh?: string;
 }
 
-/** A body system: a group of structures plus its own overview. */
-export interface BodySystem {
-  id: SystemId;
+/** A group of related entries within a subject, plus its own overview. */
+export interface Topic {
+  id: TopicId;
   name: string;
   latin?: string;
+  subject: SubjectId;
   /** Tailwind-friendly hex, used for meshes and UI accents. */
   color: string;
   tagline: string;
   overview: LeveledText;
-  structures: Structure[];
+  entries: Entry[];
 }
+
+/** One discipline: a set of topics plus its own framing. */
+export interface Subject {
+  id: SubjectId;
+  name: string;
+  /** Short label for nav and chips. */
+  short: string;
+  tagline: string;
+  overview: LeveledText;
+  /** Accent colour for the subject as a whole. */
+  color: string;
+  /** True when the subject's entries are placed in the 3D body model. */
+  hasModel: boolean;
+  topics: Topic[];
+}
+
+/**
+ * Anatomy keeps its own vocabulary: a topic there is a body system and
+ * an entry is a structure. These aliases let the viewer and the anatomy
+ * content read naturally without forking the model.
+ */
+export type BodySystem = Topic;
+export type Structure = Entry;
 
 /* -------------------------------------------------------------------------
  * Physiology modules
@@ -155,7 +230,8 @@ export interface PhysiologyStep {
 export interface PhysiologyModule {
   id: string;
   name: string;
-  system: SystemId;
+  subject: SubjectId;
+  topic: TopicId;
   tagline: string;
   overview: LeveledText;
   /** Minimum level at which this module is shown. */
@@ -169,7 +245,8 @@ export interface PhysiologyModule {
 
 export interface QuizQuestion {
   id: string;
-  system: SystemId;
+  subject: SubjectId;
+  topic: TopicId;
   /** Levels this question is appropriate for. */
   levels: LearningLevel[];
   prompt: string;

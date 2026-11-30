@@ -4,15 +4,17 @@ import Link from "next/link";
 import { useCallback, useState, useSyncExternalStore } from "react";
 
 import { useLevel } from "@/components/ui/useLevel";
-import { SYSTEMS } from "@/lib/anatomy/systems";
-import { atLevel, type SystemId } from "@/lib/anatomy/types";
+import { SUBJECTS, getSubject } from "@/lib/content";
+import { atLevel, type SubjectId, type TopicId } from "@/lib/content-types";
 import { advanceClock, getNow, getServerNow, subscribeClock } from "@/lib/study/clock";
 import { MASTERY_LABEL, type Grade, type Mastery } from "@/lib/study/scheduler";
 import {
+  cardTopicName,
   plannedSessionSize,
   scopeStats,
   startSession,
-  systemProgress,
+  subjectProgress,
+  topicProgress,
   type ScheduledCard,
 } from "@/lib/study/session";
 import {
@@ -65,13 +67,18 @@ export function StudyRoom() {
   const { level } = useLevel();
   const data = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const [system, setSystem] = useState<SystemId | "all">("all");
+  const [subject, setSubject] = useState<SubjectId | "all">("all");
+  const [topic, setTopic] = useState<TopicId | "all">("all");
   const [queue, setQueue] = useState<ScheduledCard[] | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [done, setDone] = useState(0);
 
-  const scope = { level, system: system === "all" ? undefined : system };
+  const scope = {
+    level,
+    subject: subject === "all" ? undefined : subject,
+    topic: topic === "all" ? undefined : topic,
+  };
 
   // See `@/lib/study/clock` for why the time comes from a store rather
   // than a `Date.now()` call in the component body.
@@ -89,7 +96,7 @@ export function StudyRoom() {
     setRevealed(false);
     setPicked(null);
     setDone(0);
-  }, [scope.level, scope.system]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [scope.level, scope.subject, scope.topic]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function grade(g: Grade) {
     if (!queue || queue.length === 0) return;
@@ -118,8 +125,11 @@ export function StudyRoom() {
           >
             ‹ End session
           </button>
-          <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-            {done} done · {remaining} left
+          <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+            <span className="hidden sm:inline">{cardTopicName(card)} · </span>
+            <span className="tabular-nums">
+              {done} done · {remaining} left
+            </span>
           </p>
         </div>
 
@@ -130,11 +140,11 @@ export function StudyRoom() {
                 Recall
               </p>
               <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
-                {card.structure.name}
+                {card.entry.name}
               </h2>
-              {level !== "school" && card.structure.latin && (
+              {level !== "school" && card.entry.latin && (
                 <p className="text-xs italic text-slate-500 dark:text-slate-400">
-                  {card.structure.latin}
+                  {card.entry.latin}
                 </p>
               )}
 
@@ -155,17 +165,17 @@ export function StudyRoom() {
               ) : (
                 <div className="mt-4 space-y-3 border-t border-slate-200 pt-4 dark:border-slate-700">
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    {atLevel(card.structure.description, level)}
+                    {atLevel(card.entry.description, level)}
                   </p>
-                  {card.structure.function && (
+                  {card.entry.function && (
                     <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                       <span className="font-medium">Function. </span>
-                      {atLevel(card.structure.function, level)}
+                      {atLevel(card.entry.function, level)}
                     </p>
                   )}
-                  {level !== "school" && card.structure.clinical && (
+                  {level !== "school" && card.entry.clinical && (
                     <p className="rounded-lg border-l-2 border-amber-400 bg-amber-50/70 p-3 text-sm leading-relaxed text-slate-700 dark:border-amber-500 dark:bg-amber-950/25 dark:text-slate-300">
-                      {atLevel(card.structure.clinical, level)}
+                      {atLevel(card.entry.clinical, level)}
                     </p>
                   )}
                 </div>
@@ -285,12 +295,13 @@ export function StudyRoom() {
   }
 
   /* ----------------------------------------------------------- overview */
-  const progress = systemProgress(
-    data,
-    level,
-    now,
-    SYSTEMS.map((s) => s.id),
-  );
+  // Show subjects until one is chosen, then drill into its topics —
+  // a flat list of every topic across four subjects would be 17 rows
+  // of noise.
+  const progress =
+    subject === "all"
+      ? subjectProgress(data, level, now)
+      : topicProgress(data, level, subject, now);
 
   return (
     <div className="space-y-6">
@@ -302,7 +313,11 @@ export function StudyRoom() {
             </p>
             <p className="text-sm text-slate-600 dark:text-slate-400">
               {stats.due === 1 ? "card due" : "cards due"}
-              {system !== "all" && " in this system"}
+              {topic !== "all"
+                ? " in this topic"
+                : subject !== "all"
+                  ? " in this subject"
+                  : ""}
             </p>
           </div>
           <div className="flex gap-6 text-right">
@@ -324,22 +339,48 @@ export function StudyRoom() {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <label htmlFor="study-system" className="sr-only">
-            System
+          <label htmlFor="study-subject" className="sr-only">
+            Subject
           </label>
           <select
-            id="study-system"
-            value={system}
-            onChange={(e) => setSystem(e.target.value as SystemId | "all")}
+            id="study-subject"
+            value={subject}
+            onChange={(e) => {
+              setSubject(e.target.value as SubjectId | "all");
+              // Topics belong to a subject, so changing subject must
+              // clear a topic that no longer exists in the new scope.
+              setTopic("all");
+            }}
             className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-800"
           >
-            <option value="all">All systems</option>
-            {SYSTEMS.map((s) => (
+            <option value="all">All subjects</option>
+            {SUBJECTS.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name.replace(" System", "")}
+                {s.name}
               </option>
             ))}
           </select>
+
+          {subject !== "all" && (
+            <>
+              <label htmlFor="study-topic" className="sr-only">
+                Topic
+              </label>
+              <select
+                id="study-topic"
+                value={topic}
+                onChange={(e) => setTopic(e.target.value as TopicId | "all")}
+                className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-800"
+              >
+                <option value="all">All topics</option>
+                {(getSubject(subject)?.topics ?? []).map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name.replace(" System", "")}
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
 
           <button
             type="button"
@@ -382,16 +423,23 @@ export function StudyRoom() {
       {/* ------------------------------------------------- per-system grid */}
       <div>
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          By system
+          {subject === "all" ? "By subject" : "Topics in this subject"}
         </h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {progress.map((p) => (
             <li key={p.id}>
               <button
                 type="button"
-                onClick={() => setSystem(p.id)}
+                onClick={() => {
+                  if (subject === "all") {
+                    setSubject(p.id as SubjectId);
+                    setTopic("all");
+                  } else {
+                    setTopic(topic === p.id ? "all" : (p.id as TopicId));
+                  }
+                }}
                 className={`flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors ${
-                  system === p.id
+                  topic === p.id
                     ? "border-slate-400 bg-white dark:border-slate-500 dark:bg-slate-900"
                     : "border-slate-200 hover:bg-white dark:border-slate-700 dark:hover:bg-slate-900"
                 }`}

@@ -4,8 +4,9 @@ import { Suspense } from "react";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 
 import { BodyShell } from "@/components/viewer/BodyShell";
+import { placedEntries } from "@/lib/content";
 import { StructureMesh } from "@/components/viewer/StructureMesh";
-import type { BodySystem, Structure } from "@/lib/anatomy/types";
+import type { BodySystem, Structure } from "@/lib/content-types";
 
 /**
  * Loads a real glTF/GLB asset for a structure.
@@ -25,7 +26,10 @@ function GltfStructure({
   onSelect: (id: string) => void;
 }) {
   const { scene } = useGLTF(structure.mesh as string);
-  const { position, rotation, size } = structure.placement;
+  const { position, rotation, size } = structure.placement ?? {
+    position: [0, 0, 0] as [number, number, number],
+    size: [1, 1, 1] as [number, number, number],
+  };
   return (
     <primitive
       object={scene.clone()}
@@ -79,7 +83,9 @@ export function AnatomyScene({
       <BodyShell visible={showShell} />
 
       {systems.map((system) =>
-        system.structures.map((structure) =>
+        // Only entries with a body placement can be drawn; the rest of
+        // the platform's content lives outside the 3D model.
+        placedEntries(system).map((structure) =>
           structure.mesh ? (
             <Suspense
               key={structure.id}

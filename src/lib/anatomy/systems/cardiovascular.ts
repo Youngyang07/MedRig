@@ -1,4 +1,4 @@
-import type { BodySystem } from "@/lib/anatomy/types";
+import type { Topic } from "@/lib/content-types";
 
 /**
  * Cardiovascular system.
@@ -8,8 +8,9 @@ import type { BodySystem } from "@/lib/anatomy/types";
  * intercostal space — the arrangement students are expected to be able
  * to surface-mark, so the model should not contradict it.
  */
-export const cardiovascular: BodySystem = {
+export const cardiovascular: Topic = {
   id: "cardiovascular",
+  subject: "anatomy",
   name: "Cardiovascular System",
   latin: "Systema cardiovasculare",
   color: "#d7263d",
@@ -22,12 +23,13 @@ export const cardiovascular: BodySystem = {
     mbbs:
       "Two pumps in series separated by the pulmonary and systemic vascular beds. The left ventricle generates systemic pressures (~120/80 mmHg) against a high-resistance bed; the right ventricle generates ~25/8 mmHg against a low-resistance, high-compliance pulmonary bed, which is why its wall is ~3-5 mm against the left ventricle's ~8-12 mm. Flow obeys Q = ΔP / R, with resistance dominated by arteriolar radius (R proportional to 1/r^4, Poiseuille) — the basis of both physiological autoregulation and most antihypertensive pharmacology.",
   },
-  structures: [
+  entries: [
     {
       id: "heart",
       name: "Heart",
       latin: "Cor",
-      system: "cardiovascular",
+      subject: "anatomy",
+      topic: "cardiovascular",
       summary: "Four-chambered muscular pump in the middle mediastinum.",
       description: {
         school:
@@ -65,7 +67,8 @@ export const cardiovascular: BodySystem = {
       id: "left-ventricle",
       name: "Left Ventricle",
       latin: "Ventriculus sinister",
-      system: "cardiovascular",
+      subject: "anatomy",
+      topic: "cardiovascular",
       summary: "Thick-walled chamber that drives the systemic circulation.",
       description: {
         school:
@@ -100,7 +103,8 @@ export const cardiovascular: BodySystem = {
       id: "aorta",
       name: "Aorta",
       latin: "Aorta",
-      system: "cardiovascular",
+      subject: "anatomy",
+      topic: "cardiovascular",
       summary: "Largest artery; the trunk of the systemic arterial tree.",
       description: {
         school:
@@ -134,7 +138,8 @@ export const cardiovascular: BodySystem = {
       id: "sa-node",
       name: "Sinoatrial Node",
       latin: "Nodus sinuatrialis",
-      system: "cardiovascular",
+      subject: "anatomy",
+      topic: "cardiovascular",
       summary: "The heart's natural pacemaker, in the right atrial wall.",
       description: {
         school:
