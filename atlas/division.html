@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cell division models</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#183d39;background:#f4f4ec;font:16px/1.45 system-ui}select,button{padding:7px 12px;border:1px solid #8aa69a;border-radius:6px;background:white;color:inherit;font:inherit}button:disabled{opacity:.45}h2{font:26px Georgia;margin:12px 0 4px}svg{display:block;width:100%;height:150px;background:#fff;border-radius:10px}p{margin:8px 0}nav{display:flex;align-items:center;gap:10px}
+</style>
+<label>Process <select id="process"><option>Mitosis</option><option>Meiosis</option></select></label>
+<div aria-live="polite"><h2 id="phase"></h2><svg viewBox="0 0 640 160" role="img" aria-labelledby="phase description" id="model"></svg><p id="description"></p></div>
+<nav aria-label="Stages"><button id="previous">Previous</button><span id="count"></span><button id="next">Next</button></nav>
+<p>Each outline represents one cell. The starting cell has one homologous pair (2n = 2). Teal and orange identify the two homologs. Each line is one chromatid and a dot marks its centromere.</p>
+<script>
+const start=['Before replication','The diploid cell has two chromosomes, one inherited from each parent. Chromosomes are drawn individually here so you can follow them.','start'];
+const replication=['Interphase · DNA replication','During S phase, each chromosome is copied. The cell still has two chromosomes, now with two sister chromatids each.','copied'];
+const sequences={
+ Mitosis:[start,replication,
+ ['Prophase and prometaphase','Chromosomes condense. The nuclear envelope breaks down and spindle fibres attach to kinetochores.','condensed'],
+ ['Metaphase','The two chromosomes line up individually at the cell equator. Each sister faces a different pole.','singleFile'],
+ ['Anaphase','Sister chromatids separate. Each is now a chromosome moving toward one pole.','apart'],
+ ['Telophase and cytokinesis','Nuclei form and the cell divides. Each of the two daughter cells has both homologs and the original diploid count.','twoDiploid']],
+ Meiosis:[start,replication,
+ ['Prophase I','Homologs pair. In this example two nonsister chromatids exchange matching segments, shown by the exchanged tips.','pair'],
+ ['Metaphase I','The homologous pair aligns across the equator. Each homolog faces a different pole.','pairedLine'],
+ ['Anaphase I','The homologs move apart. Sister chromatids remain joined at their centromeres.','homologsApart'],
+ ['Telophase I and cytokinesis','The first division produces two haploid cells. Each contains one duplicated chromosome.','twoHaploid'],
+ ['Prophase II','A new spindle forms in each cell. There is no second round of DNA replication.','secondSpindle'],
+ ['Metaphase II','Each duplicated chromosome aligns at the equator of its own cell.','secondLine'],
+ ['Anaphase II','Sister chromatids separate in both cells. The exchanged tips let you follow the recombinant chromosomes.','secondApart'],
+ ['Telophase II and cytokinesis','The nuclei re-form. The four haploid products each carry one chromosome. Two carry an exchanged segment in this example.','four']]
+};
+const get=id=>document.getElementById(id);
+let step=0;
+const colors=['#006f65','#b04d17'];
+function cell(x,r){return '<ellipse cx="'+x+'" cy="80" rx="'+r+'" ry="66" fill="#f1f7f4" stroke="#78968b" stroke-width="2"/>'}
+function chromatid(x,y,h,lean,exchange){
+ const dx=lean*6;
+ return '<g transform="translate('+x+' '+y+')"><path d="M '+dx+' -19 L 0 0 L '+(-dx)+' 19" fill="none" stroke="'+colors[h]+'" stroke-width="5" stroke-linecap="round"/>'+
+ (exchange?'<path d="M '+(-dx*.65)+' 12.35 L '+(-dx)+' 19" stroke="'+colors[1-h]+'" stroke-width="5" stroke-linecap="round"/>':'')+
+ '<circle r="3" fill="#24352f"/></g>';
+}
+function duplicated(x,y,h,cross){return chromatid(x,y,h,-1,false)+chromatid(x,y,h,1,cross)}
+function equator(x){return '<path d="M '+x+' 24 v112" stroke="#849b91" stroke-dasharray="4 5"/>'}
+function diagram(stage){
+ const main=cell(320,160),two=cell(165,105)+cell(475,105);
+ switch(stage){
+ case 'start':return main+chromatid(270,68,0,-1,false)+chromatid(370,92,1,1,false);
+ case 'copied': case 'condensed':return main+duplicated(270,68,0,false)+duplicated(370,92,1,false);
+ case 'singleFile':return main+equator(320)+duplicated(320,52,0,false)+duplicated(320,108,1,false);
+ case 'apart':return main+[235,405].map(x=>chromatid(x,52,0,1,false)+chromatid(x,108,1,-1,false)).join('');
+ case 'twoDiploid':return two+[165,475].map(x=>chromatid(x-20,75,0,1,false)+chromatid(x+20,85,1,-1,false)).join('');
+ case 'pair':return main+duplicated(310,80,0,true)+duplicated(330,80,1,true);
+ case 'pairedLine':return main+equator(320)+duplicated(304,80,0,true)+duplicated(336,80,1,true);
+ case 'homologsApart':return main+duplicated(230,80,0,true)+duplicated(410,80,1,true);
+ case 'twoHaploid':case 'secondSpindle':return two+duplicated(145,80,0,true)+duplicated(495,80,1,true);
+ case 'secondLine':return two+equator(165)+equator(475)+duplicated(165,80,0,true)+duplicated(475,80,1,true);
+ case 'secondApart':return two+[165,475].map((x,h)=>chromatid(x-50,80,h,-1,false)+chromatid(x+50,80,h,1,true)).join('');
+ case 'four':return [80,240,400,560].map((x,i)=>cell(x,65)+chromatid(x,80,Math.floor(i/2),1,i%2===1)).join('');
+ }
+}
+function render(){
+ const stages=sequences[get('process').value], [title,description,stage]=stages[step];
+ get('phase').textContent=title;get('description').textContent=description;get('model').innerHTML=diagram(stage);
+ get('count').textContent=(step+1)+' of '+stages.length;get('previous').disabled=step===0;get('next').disabled=step===stages.length-1;
+}
+get('process').onchange=()=>{step=0;render()};get('previous').onclick=()=>{step--;render()};get('next').onclick=()=>{step++;render()};render();
+</script></html>
