@@ -19,6 +19,13 @@
     <div><h1 id="room-title">Study Room</h1><p id="room-deck">Study a body system, then isolate its structures in 3D.</p></div>
     <fieldset class="reference"><legend>Reference model</legend><div><button id="female" type="button" aria-pressed="true">Female</button><button id="male" type="button" aria-pressed="false">Male</button></div></fieldset>
   </div>
+  <details class="notes" id="global-curriculum" open><summary>Global Medical Curriculum</summary>
+  <div class="gallery-filters" style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0">
+    <label>Browse by<select id="curr-mode"><option>All topics</option><option>Subject areas</option><option>Organ systems</option><option>Master disciplines</option></select></label>
+    <label>Category<select id="curr-group"></select></label><label>Index<select id="curr-filter"></select></label>
+    <label>Find a topic<input type="search" id="curr-search" placeholder="Search lesson titles"></label>
+  </div><label>Lesson <select id="curr-topic" style="max-width:100%"></select></label> <small id="curr-count" role="status"></small>
+  <article id="curr-body" aria-live="polite"></article></details>
   <div class="workspace">
     <section class="studio" id="studio" aria-labelledby="view-title">
       <div class="stagehead"><div><p class="kicker" id="reference-label">Female reference</p><h2 id="view-title">Layered dissection</h2></div>
@@ -32,7 +39,7 @@
         <span id="stage-count" aria-live="polite"></span>
         <div class="tools"><button id="smaller" aria-label="Zoom out" title="Zoom out">−</button><button id="larger" aria-label="Zoom in" title="Zoom in">+</button><button id="fit" title="Restore the default camera">Reset view</button><button id="save-render" title="Download a PNG with a 3,840-pixel long edge">Save 4K PNG</button></div>
       </div>
-      <div class="model-controls"><label>System or view<select id="layer"></select></label><div class="selection"><span class="field-title">Selected structure</span><div id="selected-name">Select a surface or a gallery card.</div><small id="selected-meta"></small></div><button id="isolate" disabled>Isolate</button><button id="context" disabled>Show context</button></div>
+      <div class="model-controls"><label>3D organ<select id="organ-picker" aria-label="Choose an organ to explore"></select></label><label>System or view<select id="layer"></select></label><div class="selection"><span class="field-title">Selected structure</span><div id="selected-name">Select a surface or a gallery card.</div><small id="selected-meta"></small></div><button id="isolate" disabled>Isolate</button><button id="context" disabled>Show context</button></div>
       <p class="hint" id="gesture-hint">Drag to rotate · Shift-drag to pan · Scroll to zoom</p>
     </section>
     <aside class="panel" aria-label="Study and exploration controls">
@@ -76,4 +83,5 @@
 <script>@@RENDERER@@</script>
 <script>@@LESSONS@@</script>
 <script>@@APP@@</script>
+<script>@@CURRICULUM@@</script>
 </body></html>

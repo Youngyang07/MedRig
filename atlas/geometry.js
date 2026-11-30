@@ -64,7 +64,33 @@ const MRGeometry = (() => {
       return p;
     });
   }
+  // Organ views reuse the original vertices and their common body coordinates.
+  const organRules=[
+    ['Heart','cardiac',/.*/],['Brain','brain',/.*/],['Lungs and bronchial tree','respiratory',/bronch|lung|^hilum|pulmonary segment/i],
+    ['Trachea','respiratory',/trachea|carina/i],['Larynx','respiratory',/laryn|epiglot|arytenoid|cricoid|thyroid cartilage|corniculate/i],
+    ['Eyes','sensory',/retina|fovea|macula|optic disc|sclera|choroid|pupil|ciliary|ciliaris|lens|iris|cornea|vitreous|conjunctiva|aqueous humor|schlemm|trabecular meshwork|eyeball/i],
+    ['Lacrimal apparatus','sensory',/lacrimal/i],['External ear','sensory',/external ear|auricle of ear/i],
+    ['Skin','integumentary',/^skin$/i],['Breasts','integumentary',breastName],
+    ['Liver','digestive',/\bliver\b|hepatic duct|hepatic biliary tree|porta hepatis|quadrate lobe|caudate lobe|^(left|right) (anterolateral|superomedial|inferomedial|anterosuperior|posteroinferior|posterosuperior|anteroinferior) segment/i],['Gallbladder','digestive',/gallbladder|cystic duct/i],
+    ['Pancreas','digestive',/pancrea|uncinate process/i],['Spleen','lymphatic',/spleen|splenic pulp/i],['Lymph node','lymphatic',/lymph node|lymphatic sinus/i],
+    ['Tongue','digestive',/tongue|lingual papilla|fungiform papilla|circumvallate papilla/i],['Salivary glands','digestive',/parotid|sublingual gland|submandibular gland/i],
+    ['Oesophagus','digestive',/^(esophagus|oesophagus)|of (the )?(esophagus|oesophagus)$/i],
+    ['Stomach','digestive',/stomach|pylorus|gastric antrum/i],['Small intestine','digestive',/duoden(um|al bulb|al ampulla)|jejun|ileum/i],
+    ['Large intestine','digestive',/colon|caecum|cecum|rectum|taenia|anal canal/i],['Teeth and gingiva','digestive',/teeth|tooth|gingiva|ginviva/i],['Palate','digestive',/^(hard palate|mucosa of soft palate)$/i],['Tonsils','digestive lymphatic',/tonsil/i],['Omentum','digestive',/^omentum$/i],['Appendix','digestive',/appendix|mesoappendix/i],
+    ['Kidneys','urinary',/kidney|renal|calyx|calices/i],['Ureters','urinary',/ureter/i],['Urinary bladder','urinary',/bladder|detrusor/i],['Urethra','urinary',/urethra/i],
+    ['Adrenal glands','endocrine',/adrenal|suprarenal/i],['Pituitary gland','endocrine',/pituitary|hypophysis/i],['Pineal gland','endocrine brain',/pineal/i],
+    ['Ovaries','reproductive',/\bovary\b/i],['Uterine tubes','reproductive',/uterine tube|fallopian tube|mesosalpinx/i],
+    ['Uterus and cervix','reproductive',/uterus|^cervix$|^cornua$|uterine segment|cervical os|endometrium|myometrium/i],
+    ['Vagina','reproductive',/vagina/i],['Placenta and cord','pregnancy',/.*/],['Testes','reproductive',/testis|testicle/i],
+    ['Epididymides','reproductive',/epididym/i],['Seminal vesicles','reproductive',/seminal vesicle/i],['Prostate','reproductive',/prostate/i],
+    ['Penis','reproductive',/penis|penile|corpus cavernosum|corpus spongiosum/i],['Ductus deferens','reproductive',/deferent duct|ductus deferens/i],
+    ['Thymus','lymphatic',/thymus/i],['Thyroid gland','endocrine',/thyroid gland/i],['Spinal cord','nervous',/^spinal cord|segment of spinal cord/i]
+  ];
+  const organs=new Map(organRules.map(([name,groups,pattern])=>['organ-'+name.toLowerCase().replaceAll(' ','-'),{name,groups:groups.split(' '),pattern}]));
+  for(const [key,organ] of organs)labels[key]=organ.name;
   function inView(p,view) {
+    const organ=organs.get(view);
+    if(organ)return organ.groups.includes(p.group)&&organ.pattern.test(p.name);
     if (view==='whole') return p.group!=='pregnancy';
     if (view==='overview') return p.group!=='integumentary' && p.group!=='pregnancy';
     if (view==='breast') return p.group==='integumentary' && breastName.test(p.name);
@@ -72,7 +98,7 @@ const MRGeometry = (() => {
   }
   function views(parts) {
     const have=new Set(parts.map(p=>p.group));
-    return Object.keys(labels).filter(k=> k==='whole'||k==='overview'||have.has(k)||(k==='breast'&&parts.some(p=>inView(p,k))));
+    return Object.keys(labels).filter(k=> k==='whole'||k==='overview'||have.has(k)||(organs.has(k)&&parts.some(p=>inView(p,k)))||(k==='breast'&&parts.some(p=>inView(p,k))));
   }
   function frame(parts, w, h, yaw=0, pitch=0, zoom=1, panX=0, panY=0, margin=.87) {
     const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);

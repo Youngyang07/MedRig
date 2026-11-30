@@ -20,3 +20,12 @@ dl{margin:16px 0}dl>div{display:flex;gap:12px;justify-content:space-between;padd
 @media(max-width:760px){.workspace,.quiz{grid-template-columns:1fr}.gallery-top{align-items:stretch;flex-direction:column}.gallery-filters label{flex:1}.panel{padding:18px}.panel-head{margin-bottom:10px}.viewport{height:clamp(340px,54svh,550px)}.stagefoot{flex-wrap:nowrap}.tile .thumb{width:60px;min-width:60px;flex-basis:60px}.quiz{gap:10px}.gallery{margin-top:16px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.source-grid{grid-template-columns:1fr}.intro{align-items:center}}
 @media(max-width:510px){.topinner,.page,footer{padding-left:12px;padding-right:12px}.topinner{gap:15px;min-height:54px}.rooms{gap:11px}.rooms button,.source-link{font-size:12px}.brand{font-size:20px;gap:6px}.monogram{width:27px;height:29px;font-size:21px}.intro{align-items:start;flex-direction:column;gap:12px;padding:19px 0 13px}.intro h1{font-size:40px}.intro p{font-size:13px;margin-top:5px}.reference{display:flex;align-items:center;gap:8px;min-width:0}.reference legend{float:left;margin:7px 8px 0 0}.reference button{padding:5px 12px;font-size:13px}.stagehead{padding:11px 12px}.stagefoot{flex-wrap:wrap;gap:6px;padding:8px 10px}.tools button{font-size:11px;padding:5px 7px}.model-controls{padding:12px 12px 0}.model-controls label{min-width:140px;flex:1 1 140px}.hint{padding-left:12px}.gallery-filters{gap:7px}.gallery-filters label:first-child{max-width:40%}.tile{flex-direction:column;align-items:stretch}.tile .thumb{width:100%;flex:0 0 auto;height:auto;aspect-ratio:1}.tile .cardcopy{padding:7px}.tile strong{font-size:13px}.panel-head h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.study-model{background:#f2f5ee;border:1px solid #b9c9bd;padding:clamp(12px,2vw,22px);border-radius:12px;margin:12px 0;max-width:820px}
+.study-model svg{display:block;height:150px;max-width:100%;margin:8px auto}
+.study-model p{line-height:1.55;margin:.6rem 0}.study-model output{display:block}
+.model-choices{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.model-choices button[aria-pressed=true]{background:#224d41;color:#fff}
+.model-flow{counter-reset:phase}.model-flow button{counter-increment:phase}.model-flow button:before{content:counter(phase) ". "}
+
+.evidence-flow{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;margin:0}.evidence-flow li{display:flex;align-items:center;gap:8px;font-weight:600}.evidence-flow li+li:before{content:'→';color:#64877a}

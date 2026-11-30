@@ -12,6 +12,7 @@ const pakoPath=path.dirname(require.resolve('pako/package.json'));
 const pako=read(pakoPath,'dist/pako_inflate.min.js')+'\n/*\n'+read(pakoPath,'LICENSE').replace(/\*\//g,'* /')+'\n*/';
 const esc=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const slots={
+  CURRICULUM:read(__dirname,'curriculum.js'),
   ACTIVITIES:read(__dirname,'activities.html').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),
   PHYSIOLOGY:read(__dirname,'physiology.html').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),
   DIVISION:read(__dirname,'division.html').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),

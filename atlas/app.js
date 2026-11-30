@@ -119,6 +119,7 @@
   function setButtons(){
     const selected=parts[state.chosen],solo=state.solo&&selected;
     $('female').setAttribute('aria-pressed',String(state.sex==='female'));$('male').setAttribute('aria-pressed',String(state.sex==='male'));
+    $('organ-picker').value=state.layer.startsWith('organ-')?state.layer:'';
     $('reference-label').textContent=refName()+' reference';
     $('view-title').textContent=solo?selected.name:G.labels[state.layer];
     $('selected-name').textContent=selected?selected.name:'Select a surface or a gallery card.';
@@ -147,11 +148,39 @@
     state.chosen=i;state.solo=solo;scene(solo);
     if(bring){const box=$('studio').getBoundingClientRect();if(box.top< -75||box.top>innerHeight*.65)$('studio').scrollIntoView({block:'start'})}
   }
+  document.addEventListener('medrig-inspect',event=>{
+    const {name,body}=event.detail;
+    if(state.sex!==body)$(body).click();
+    const i=parts.findIndex(part=>part.name===name);
+    if(i>=0){setRoom('atlas');focus(i,true,true)}
+  });
+  let organAvailability;
+  function updateOrganPicker(){
+    if(!organAvailability){
+      organAvailability={};
+      for(const body of ['female','male']){
+        const rows=JSON.parse($('index-'+body).textContent).map(p=>({...p,group:G.category(p)}));
+        for(const key of G.views(rows).filter(key=>key.startsWith('organ-'))){
+          (organAvailability[key] ||= []).push(body);
+        }
+      }
+    }
+    const entries=Object.entries(organAvailability).sort(([a],[b])=>G.labels[a].localeCompare(G.labels[b]));
+    optionList($('organ-picker'),[['','Choose an organ'],...entries.map(([key,bodies])=>[key,G.labels[key]+(bodies.includes(state.sex)?'':' ('+bodies[0]+' reference)')])],state.layer.startsWith('organ-')?state.layer:'');
+  }
+  $('organ-picker').onchange=()=>{
+    const key=$('organ-picker').value;if(!key)return;
+    const bodies=organAvailability[key];state.room='atlas';state.topic='survey';state.layer=key;
+    state.filter=key;state.query='';state.chosen=-1;state.solo=false;state.page=0;
+    if(!bodies.includes(state.sex)){openModel(bodies[0]);return}
+    renderer.home();$('orientation').value='anterior';prepareControls();
+  };
   function prepareControls(){
     const views=G.views(parts);
     if(!views.includes(state.layer))state.layer='overview';
     if(!topics[state.topic])state.topic='survey';
     if(state.room==='study'&&state.topic!=='survey')state.layer=topics[state.topic].view;
+    updateOrganPicker();
     optionList($('layer'),views.map(k=>[k,G.labels[k]]),state.layer);
     optionList($('topic'),Object.entries(topics).map(([k,v])=>[k,v.title]),state.topic);
     if(state.filter!=='all'&&!views.includes(state.filter))state.filter='all';
