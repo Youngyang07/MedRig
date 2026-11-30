@@ -19,6 +19,7 @@ export const anatomy: Subject = {
   id: "anatomy",
   name: "Anatomy & Physiology",
   short: "Anatomy",
+  kind: "subject",
   color: "#d7263d",
   hasModel: true,
   tagline: "The structure of the body and how each part works.",

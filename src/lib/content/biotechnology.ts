@@ -237,6 +237,7 @@ export const biotechnology: Subject = {
   id: "biotechnology",
   name: "Biotechnology",
   short: "Biotech",
+  kind: "subject",
   color: "#2fa39a",
   hasModel: false,
   tagline: "The techniques behind modern diagnostics, medicines and vaccines.",

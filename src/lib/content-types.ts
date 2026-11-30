@@ -50,14 +50,34 @@ export const LEVEL_META: Record<
  * different depths, not as different subjects. So "MBBS" and "Nursing"
  * are levels, and these are the disciplines each level studies.
  */
-export type SubjectId = "anatomy" | "biochemistry" | "genetics" | "biotechnology";
+export type SubjectId =
+  | "anatomy"
+  | "biochemistry"
+  | "genetics"
+  | "biotechnology"
+  | "mbbs"
+  | "nursing";
 
 export const SUBJECT_IDS: readonly SubjectId[] = [
   "anatomy",
   "biochemistry",
   "genetics",
   "biotechnology",
+  "mbbs",
+  "nursing",
 ] as const;
+
+/**
+ * Whether an area is a discipline or a course of study.
+ *
+ * The dashboard shows all six as peers, which is how students think
+ * about them. Underneath, a *subject* is a body of knowledge
+ * (biochemistry) and a *programme* is a course that studies several
+ * subjects plus material of its own (MBBS). Keeping the distinction
+ * lets a programme recommend topics from the subjects rather than
+ * duplicating them.
+ */
+export type AreaKind = "subject" | "programme";
 
 /** Topic ids, grouped by the subject that owns them. */
 export type AnatomyTopicId =
@@ -79,11 +99,17 @@ export type GeneticsTopicId = "molecular-genetics" | "inheritance" | "mutation";
 
 export type BiotechnologyTopicId = "core-techniques" | "genetic-engineering" | "applications";
 
+export type MbbsTopicId = "clinical-foundations" | "pharmacology-basics";
+
+export type NursingTopicId = "fundamentals-of-care" | "medication-administration";
+
 export type TopicId =
   | AnatomyTopicId
   | BiochemistryTopicId
   | GeneticsTopicId
-  | BiotechnologyTopicId;
+  | BiotechnologyTopicId
+  | MbbsTopicId
+  | NursingTopicId;
 
 /**
  * Kept as an alias because anatomy's topics really are body systems,
@@ -180,19 +206,27 @@ export interface Topic {
   entries: Entry[];
 }
 
-/** One discipline: a set of topics plus its own framing. */
+/** One area of the dashboard: a discipline, or a course of study. */
 export interface Subject {
   id: SubjectId;
   name: string;
   /** Short label for nav and chips. */
   short: string;
+  /** Discipline or course. Both appear as peers on the dashboard. */
+  kind: AreaKind;
   tagline: string;
   overview: LeveledText;
-  /** Accent colour for the subject as a whole. */
+  /** Accent colour for the area as a whole. */
   color: string;
-  /** True when the subject's entries are placed in the 3D body model. */
+  /** True when the area's entries are placed in the 3D body model. */
   hasModel: boolean;
   topics: Topic[];
+  /**
+   * For a programme: topics from other subjects that it draws on.
+   * Rendered as a reading pathway rather than copied, so there is one
+   * canonical version of every topic.
+   */
+  pathway?: { subject: SubjectId; topics: TopicId[]; note: string }[];
 }
 
 /**

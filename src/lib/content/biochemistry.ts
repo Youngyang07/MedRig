@@ -351,6 +351,7 @@ export const biochemistry: Subject = {
   id: "biochemistry",
   name: "Biochemistry",
   short: "Biochem",
+  kind: "subject",
   color: "#e0803a",
   hasModel: false,
   tagline: "The chemistry of life — metabolism, enzymes, proteins and vitamins.",

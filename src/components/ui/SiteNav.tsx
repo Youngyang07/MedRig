@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { LevelSwitcher } from "@/components/ui/useLevel";
 
 const LINKS = [
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/subjects", label: "Subjects" },
   { href: "/explore", label: "3D Body" },
   { href: "/physiology", label: "Physiology" },

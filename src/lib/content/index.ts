@@ -4,6 +4,8 @@ import { anatomy } from "@/lib/content/anatomy";
 import { biochemistry } from "@/lib/content/biochemistry";
 import { biotechnology } from "@/lib/content/biotechnology";
 import { genetics } from "@/lib/content/genetics";
+import { mbbs } from "@/lib/content/mbbs";
+import { nursing } from "@/lib/content/nursing";
 
 /**
  * Every subject MedRig teaches, in syllabus order rather than
@@ -12,10 +14,22 @@ import { genetics } from "@/lib/content/genetics";
  */
 export const SUBJECTS: readonly Subject[] = [
   anatomy,
+  mbbs,
+  nursing,
   biochemistry,
   genetics,
   biotechnology,
 ] as const;
+
+/** Disciplines only — the areas that hold canonical topic content. */
+export const DISCIPLINES: readonly Subject[] = SUBJECTS.filter(
+  (s) => s.kind === "subject",
+);
+
+/** Courses of study, which draw on the disciplines via their pathway. */
+export const PROGRAMMES: readonly Subject[] = SUBJECTS.filter(
+  (s) => s.kind === "programme",
+);
 
 const SUBJECT_BY_ID = new Map<SubjectId, Subject>(SUBJECTS.map((s) => [s.id, s]));
 
@@ -77,4 +91,4 @@ export function searchEntries(query: string): Entry[] {
   );
 }
 
-export { anatomy, biochemistry, biotechnology, genetics };
+export { anatomy, biochemistry, biotechnology, genetics, mbbs, nursing };

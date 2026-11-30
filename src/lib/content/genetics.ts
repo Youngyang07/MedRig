@@ -208,6 +208,7 @@ export const genetics: Subject = {
   id: "genetics",
   name: "Genetics",
   short: "Genetics",
+  kind: "subject",
   color: "#3f7fd0",
   hasModel: false,
   tagline: "From the double helix to the family tree — and what goes wrong.",

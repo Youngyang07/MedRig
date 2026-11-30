@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { StructurePanel } from "@/components/ui/StructurePanel";
+import { getSubject, getTopic } from "@/lib/content";
 import { atLevel, type Subject } from "@/lib/content-types";
 
 /**
@@ -88,6 +89,50 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
           </article>
         ) : (
           <p className="text-sm text-slate-500">Pick a topic to start reading.</p>
+        )}
+
+        {/* A programme points at the subjects it draws on instead of
+            copying their topics, so there is one canonical version of
+            each and a student sees the same page from either route. */}
+        {subject.pathway && subject.pathway.length > 0 && (
+          <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+            <h3 className="mb-1 text-sm font-semibold text-slate-900 dark:text-white">
+              Science behind this course
+            </h3>
+            <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
+              These topics live in their own subjects, written at your level.
+            </p>
+            <ul className="space-y-3">
+              {subject.pathway.map((step) => {
+                const from = getSubject(step.subject);
+                return (
+                  <li key={step.subject}>
+                    <Link
+                      href={`/subjects/${step.subject}`}
+                      className="text-sm font-medium text-slate-900 hover:underline dark:text-white"
+                    >
+                      {from?.name}
+                    </Link>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">{step.note}</p>
+                    <ul className="mt-1 flex flex-wrap gap-1.5">
+                      {step.topics.map((topicId) => {
+                        const t = getTopic(topicId);
+                        if (!t) return null;
+                        return (
+                          <li
+                            key={topicId}
+                            className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                          >
+                            {t.name.replace(" System", "")}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         )}
 
         <p className="text-xs text-slate-500 dark:text-slate-400">
