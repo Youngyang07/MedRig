@@ -23,11 +23,11 @@ const serif = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "MedRig — Interactive Human Anatomy & Physiology",
+    default: "MedRig — 3D Models & Simulations for the Life Sciences",
     template: "%s · MedRig",
   },
   description:
-    "An interactive 3D human anatomy and physiology atlas for high school, nursing and MBBS students. Explore body systems, walk through physiological processes, and test yourself at your own level.",
+    "A dynamic education platform built on 3D models and simulations. Explore the human body in three dimensions, step through physiological processes as they happen, and revise at school, nursing or MBBS level.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
