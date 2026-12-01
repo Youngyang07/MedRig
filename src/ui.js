@@ -288,6 +288,11 @@ export class UI {
       link.href = `https://www.ebi.ac.uk/ols4/search?q=${encodeURIComponent(p.fma.replace('_', ':'))}`;
       link.hidden = false;
     } else link.hidden = true;
+    const q = encodeURIComponent(base.replace(/\s*\((left|right)\)$/i, ''));
+    $('inspDeep').href = './deep.html?q=' + q;
+    const ex = $('inspEx');
+    ex.hidden = p.s !== 'muscles';
+    ex.href = './muscles.html?q=' + q;
     this.#refreshIsolateBtn();
   }
 

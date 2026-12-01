@@ -2,7 +2,7 @@
 
 **An interactive 3D atlas of the human body — explore it in your browser, from the whole body down to a single tendon.**
 
-Male and female models · 15 organ systems · 27 regional close-ups · searchable structures · study room with lessons and quizzes
+Male and female models · 15 organ systems · a 3,900-structure Deep Atlas · muscles with 1,300+ exercises · learning modules · the Spot It anatomy game
 
 ![Your MedRig overview: full-body anatomy with system toggles, search and explode slider](docs/screenshots/overview.png)
 
@@ -17,6 +17,10 @@ Male and female models · 15 organ systems · 27 regional close-ups · searchabl
 | 📖 | **Structure descriptions** | Click any structure for its location, attachments, actions and a sport and health note. |
 | 🧩 | **Exploded view** | Drag the slider from the assembled body, to separated systems, to an inventory of every piece. |
 | 🎓 | **Study room** | Learning tracks with lessons and quizzes, plus a small 3D explorer. |
+| 🔬 | **Deep Atlas** (`deep.html`) | About 3,900 structures from Z-Anatomy with English and Latin names — every bone, muscle part, vessel, nerve, brain gyrus and lung segment. Search, focus, hide, isolate and see-through modes; shareable links to any structure. |
+| 💪 | **Muscles & Exercises** (`muscles.html`) | Pick a muscle group on a detailed 3D muscle model and browse 1,300+ exercises with steps and photos; the main and supporting muscles light up on the body. |
+| 📚 | **Learn** (`learn.html`) | Digestive, respiratory and lymphatic & immune modules: readings, flashcards, quizzes, fill-in-the-blank and a glossary that jumps to the 3D body. Progress is saved on your device. |
+| 🎯 | **Spot It** (`spot.html`) — *only in Your MedRig* | A 3D anatomy game. *Find it*: click the named part on the body. *Name it*: identify the highlighted part. Five decks (bones, muscles, organs, heart & vessels, brain & nerves), personal bests, a "practise my misses" round, and a challenge link that gives a friend the same ten questions. |
 
 ![Female model](docs/screenshots/female.png)
 ![Structure inspector](docs/screenshots/inspect.png)
@@ -53,10 +57,13 @@ This repository includes a workflow at `.github/workflows/pages.yml`. In the rep
 
 ## Data and licensing
 
-Application code and original text are licensed under the [MIT License](LICENSE). The adapted 3D anatomical data is licensed separately under **CC BY 4.0** — keep the credits in [public/ATTRIBUTION.md](public/ATTRIBUTION.md) when you redistribute the models or deploy a copy.
+Application code and original text are licensed under the [MIT License](LICENSE). Data and media keep their own licences — keep the credits in [public/ATTRIBUTION.md](public/ATTRIBUTION.md) when you redistribute them or deploy a copy.
 
 - **BodyParts3D**, © The Database Center for Life Science (DBCLS) — base anatomical geometry, CC BY 4.0.
 - **Human Reference Atlas / HuBMAP** — female reference organs and registration references, CC BY 4.0.
+- **Z-Anatomy** (Gauthier Kervyn, Marcin Zielinski; based on BodyParts3D) — Deep Atlas and muscle models, **CC BY-SA 4.0**; brain surfaces from Brain for Blender (Anderson M. Winkler), CC BY-SA 3.0. Files in `public/deep/` and `public/muscles/`, and anything adapted from them, must be shared under the same licence.
+- **Exercise data** by Hasan Emir Yıldırım (MIT) and **Free Exercise DB** photographs (Unlicense).
+- **Learning modules** from human-atlas-enhanced by PrejudiceNeutrino (MIT).
 - **Inter** typeface — SIL Open Font License 1.1.
 
 Your MedRig is built on two open-source projects, both MIT licensed: **Human Atlas 3D** by Zihan Wang (viewer, data pipeline, models and close-ups) and **Human Atlas** by ashemag (the original single-file build and study room). Their copyright notices are kept in [LICENSE](LICENSE). The structure and region descriptions were translated from Chinese into English for this edition.

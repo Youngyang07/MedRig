@@ -24,6 +24,16 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 The MIT License above covers the application code and original text only.
-The 3D anatomical data in public/data/ is licensed separately under
-CC BY 4.0 — see public/ATTRIBUTION.md. The Inter font is under the SIL Open
-Font License 1.1 — see public/licenses/Inter-OFL.txt.
+Data and media are licensed separately — see public/ATTRIBUTION.md:
+
+  public/data/       3D anatomy (BodyParts3D + HRA)          CC BY 4.0
+  public/deep/       Deep Atlas models (Z-Anatomy)            CC BY-SA 4.0
+                     (brain surfaces: Brain for Blender, CC BY-SA 3.0)
+  public/muscles/    Muscle model (Z-Anatomy)                 CC BY-SA 4.0
+  public/exercises/  Exercise text and metadata               MIT (Hasan Emir Yildirim)
+                     Exercise photographs (free-exercise-db)  Unlicense
+  public/learn/      Learning modules (human-atlas-enhanced)  MIT
+
+Anything you build from the files in public/deep/ or public/muscles/ must
+also be shared under CC BY-SA 4.0 with the same credits. The Inter font is
+under the SIL Open Font License 1.1 — see public/licenses/Inter-OFL.txt.

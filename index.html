@@ -20,6 +20,15 @@
       <div class="sub"><span id="pieceCount">—</span> modeled pieces <span class="sep">·</span> BodyParts3D + HRA</div>
     </header>
 
+    <!-- MedRig sections -->
+    <nav class="sitenav card" aria-label="Your MedRig sections">
+      <a href="./index.html" class="on" aria-current="page">Atlas</a>
+      <a href="./deep.html">Deep Atlas</a>
+      <a href="./muscles.html">Muscles &amp; Exercises</a>
+      <a href="./learn.html">Learn</a>
+      <a href="./spot.html">Spot It</a>
+    </nav>
+
     <!-- sex switch -->
     <div class="sex-switch card" role="radiogroup" aria-label="Sex">
       <button class="sex-btn active" data-sex="male" role="radio" aria-checked="true"><span class="sym">♂</span>Male</button>
@@ -91,6 +100,10 @@
         <div class="insp-meta">
           <div><label>Atlas reference</label><span id="inspRef">—</span></div>
           <div><label>Selected pieces</label><span id="inspCount">1</span></div>
+        </div>
+        <div class="insp-jump">
+          <a id="inspDeep" href="./deep.html">Open in Deep Atlas →</a>
+          <a id="inspEx" href="./muscles.html" hidden>Exercises for this muscle →</a>
         </div>
         <a class="insp-link" id="inspLink" target="_blank" rel="noopener">View anatomical source ↗</a>
       </div>

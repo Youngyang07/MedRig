@@ -1,0 +1,35 @@
+[
+ {
+  "id": "digestive",
+  "title": "Digestive system",
+  "counts": {
+   "readings": 6,
+   "flashcards": 101,
+   "mcq": 111,
+   "fib": 55,
+   "concepts": 194
+  }
+ },
+ {
+  "id": "respiratory",
+  "title": "Respiratory system",
+  "counts": {
+   "readings": 6,
+   "flashcards": 114,
+   "mcq": 106,
+   "fib": 67,
+   "concepts": 192
+  }
+ },
+ {
+  "id": "lymphoid",
+  "title": "Lymphatic & immune system",
+  "counts": {
+   "readings": 6,
+   "flashcards": 117,
+   "mcq": 104,
+   "fib": 66,
+   "concepts": 206
+  }
+ }
+]

@@ -357,3 +357,13 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .study-sub { font-size: 12px; color: #6b737b; margin-top: 3px; }
 .study-head .close { position: static; }
 #studyFrame { flex: 1; width: 100%; border: 0; border-radius: 12px; background: #f5f1e8; }
+
+/* ---------------------------------------------------------------- site nav + jump links */
+.sitenav { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; z-index: 5; }
+.sitenav a { font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 7px 11px; border-radius: 8px; white-space: nowrap; }
+.sitenav a:hover { color: var(--ink); background: #f0f0ee; }
+.sitenav a.on { background: var(--slate); color: #fff; }
+.insp-jump { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.insp-jump a { font-size: 11.5px; font-weight: 600; color: var(--slate); text-decoration: none; padding: 8px 10px; border: 1px solid #e3e4e2; border-radius: 8px; }
+.insp-jump a:hover { background: #f4f4f2; }
+@media (max-width: 900px) { .sitenav { top: auto; bottom: 74px; max-width: 94vw; overflow-x: auto; } }
