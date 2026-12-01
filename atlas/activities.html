@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Genetics and biochemistry lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:16px;background:#f5f4eb;color:#183d39;font:16px/1.45 system-ui}h2{font:26px Georgia;margin:14px 0 8px}p{margin:8px 0}select,button,input{font:inherit;color:inherit}select,button{padding:6px 10px;border:1px solid #91a69a;background:white;border-radius:5px}label{display:inline-block;margin:4px}table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid #97aba2;padding:5px;text-align:center}th{background:#dfebe3}output{display:block;font-weight:600;margin:10px 0}svg{max-width:100%;height:160px;background:white}button{cursor:pointer}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;padding:16px;background:#f5f4eb;color:#183d39;font:16px/1.45 system-ui}h2{font:26px Georgia;margin:14px 0 8px}p{margin:8px 0}select,button,input{font:inherit;color:inherit}select,button{padding:6px 10px;border:1px solid #91a69a;background:white;border-radius:5px}label{display:inline-block;margin:4px}table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid #97aba2;padding:5px;text-align:center}th{background:#dfebe3}output{display:block;font-weight:600;margin:10px 0}svg{max-width:100%;height:160px;background:white}button{cursor:pointer}
+select,input,table{max-width:100%}label{max-width:100%;margin-inline:0} th,td{overflow-wrap:anywhere}
 </style>
 <label>Activity <select id="activity"><option value="cross">Punnett square</option><option value="translate">DNA → RNA → protein</option><option value="enzyme">Enzyme activity</option></select></label>
 <section id="cross"><h2>Predict an inheritance pattern</h2><p>For a simple autosomal recessive trait, Aa is a carrier and aa expresses the trait. Choose each parent’s genotype, predict the chance of aa, then fill each box with one allele from each parent.</p>
@@ -19,6 +20,10 @@
 <script>
 const el=id=>document.getElementById(id);
 el('activity').onchange=()=>{for(const section of document.querySelectorAll('section'))section.hidden=section.id!==el('activity').value};
+const activity = new URLSearchParams(location.search).get('activity');
+if (['cross','translate','enzyme'].includes(activity)) {
+ el('activity').value=activity;el('activity').onchange();el('activity').closest('label').hidden=true;
+}
 const genotypes=['AA','Aa','aa'];
 function fill(select,options){select.replaceChildren(...options.map(value=>new Option(value,value)))}
 for(const id of ['p1','p2']){fill(el(id),genotypes);el(id).value='Aa';el(id).onchange=resetCross}

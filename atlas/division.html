@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cell division models</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#183d39;background:#f4f4ec;font:16px/1.45 system-ui}select,button{padding:7px 12px;border:1px solid #8aa69a;border-radius:6px;background:white;color:inherit;font:inherit}button:disabled{opacity:.45}h2{font:26px Georgia;margin:12px 0 4px}svg{display:block;width:100%;height:150px;background:#fff;border-radius:10px}p{margin:8px 0}nav{display:flex;align-items:center;gap:10px}
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#183d39;background:#f4f4ec;font:16px/1.45 system-ui}select,button{padding:7px 12px;border:1px solid #8aa69a;border-radius:6px;background:white;color:inherit;font:inherit}button:disabled{opacity:.45}h2{font:26px Georgia;margin:12px 0 4px}svg{display:block;width:100%;height:150px;background:#fff;border-radius:10px}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 </style>
 <label>Process <select id="process"><option>Mitosis</option><option>Meiosis</option></select></label>
 <div aria-live="polite"><h2 id="phase"></h2><svg viewBox="0 0 640 160" role="img" aria-labelledby="phase description" id="model"></svg><p id="description"></p></div>
@@ -58,6 +58,10 @@ function render(){
  const stages=sequences[get('process').value], [title,description,stage]=stages[step];
  get('phase').textContent=title;get('description').textContent=description;get('model').innerHTML=diagram(stage);
  get('count').textContent=(step+1)+' of '+stages.length;get('previous').disabled=step===0;get('next').disabled=step===stages.length-1;
+}
+const processName=new URLSearchParams(location.search).get('process');
+if (Object.hasOwn(sequences,processName)) {
+ get('process').value=processName;get('process').closest('label').hidden=true;
 }
 get('process').onchange=()=>{step=0;render()};get('previous').onclick=()=>{step--;render()};get('next').onclick=()=>{step++;render()};render();
 </script></html>

@@ -1,18 +1,4 @@
-// Multiple indexes point into one set of lessons.
-(() => {
-const groups = {
-'A. Foundational Medical Sciences':'Human Anatomy|Histology|Embryology|Human Physiology|Medical Biochemistry|Molecular Biology|Medical Genetics|Cell Biology|Medical Biophysics|Medical Nutrition',
-'B. Disease Sciences':'General and Systemic Pathology|Haematopathology|Medical Microbiology|Immunology|Parasitology|Virology|Medical Mycology|Bacteriology|Pharmacology and Therapeutics|Toxicology',
-'C. Clinical Medicine':'Internal Medicine|Cardiology|Pulmonology|Gastroenterology|Hepatology|Nephrology|Endocrinology|Neurology|Haematology|Rheumatology|Infectious Diseases|Oncology|Geriatric Medicine|Dermatology|Psychiatry',
-'D. Surgery and Allied Sciences':'General Surgery|Orthopaedics|Neurosurgery|Urology|Cardiothoracic Surgery|Paediatric Surgery|Plastic and Reconstructive Surgery|Vascular Surgery|Anaesthesiology|Perioperative Medicine',
-'E. Maternal and Child Health':'Obstetrics|Gynaecology|Reproductive Medicine|Paediatrics|Neonatology|Adolescent Medicine',
-'F. Special Clinical Disciplines':'Ophthalmology|Otorhinolaryngology (ENT)|Dentistry and Oral Health|Radiology and Medical Imaging|Emergency Medicine|Critical Care Medicine|Physical Medicine and Rehabilitation|Palliative Care|Pain Medicine|Sports Medicine',
-'G. Community and Population Health':'Community Medicine|Public Health|Epidemiology|Biostatistics|Preventive Medicine|Family Medicine|Primary Healthcare|Occupational Health|Environmental Health|Global Health|Health Economics|Health Systems and Policy|Disaster Medicine|Tropical Medicine|One Health',
-'H. Professional and Applied Medicine':'Forensic Medicine|Medical Ethics|Medical Jurisprudence|Communication Skills|Professionalism|Medical Psychology|Behavioural Sciences|Evidence-Based Medicine|Research Methodology|Patient Safety|Healthcare Quality Improvement|Medical Informatics|Digital Health and AI in Medicine',
-'I. Clinical Skills and Competencies':'History Taking|Physical Examination|Clinical Reasoning|Differential Diagnosis|Laboratory Interpretation|Imaging Interpretation|Clinical Procedures|Resuscitation|Prescribing Skills|Infection Prevention and Control|OSCE Preparation|Internship Competencies'
-};
-const systems='Cardiovascular|Respiratory|Nervous system|Musculoskeletal|Gastrointestinal|Renal and urinary|Endocrine|Reproductive|Haematological|Immune and lymphatic|Integumentary|Special senses'.split('|');
-const disciplines='Anatomy|Physiology|Biochemistry|Pathology|Pharmacology|Microbiology|Clinical Medicine|Surgery'.split('|');
+const MedRigLessons = (() => {
 const lenses=['Normal anatomy','Physiology','Biochemistry','Disease mechanism','Diagnostic investigations','Pharmacology','Clinical management','Surgical principles','Prevention'];
 // An integrated case has one teaching passage for each lens, followed by a retrieval question.
 const cases=[
@@ -30,10 +16,15 @@ const cases=[
 ['Conductive hearing loss','Otorhinolaryngology (ENT)|Paediatrics|Physical Examination','The tympanic membrane and ossicles transmit sound to the oval window.|Middle-ear motion couples airborne sound to cochlear fluid.|Inner-ear hair cells use ion flow to convert motion into a receptor potential.|Middle-ear fluid can reduce transmission while cochlear transduction remains intact.|Audiometry compares air and bone conduction. Tympanometry assesses middle-ear mechanics.|Antibiotic decisions depend on evidence of acute bacterial infection; fluid alone does not establish it.|Duration, hearing impact and language development matter in children.|Ventilation tubes can aerate the middle ear in selected cases.|Hearing surveillance can detect persistent impairment during language development.','Why might bone conduction be better preserved than air conduction?','Bone vibration can stimulate the cochlea while bypassing much of the middle-ear transmission pathway.']
 ];
 const lessons=[];
-function add(title,areas,fields,organs,body){lessons.push({title,areas:areas.split('|'),fields:fields.split('|'),organs,body})}
+function lessonId(title) {
+  return title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+}
+function add(course, section, title, keywords, body, atlasTopic) {
+  lessons.push({id: lessonId(title), course, section, title, keywords, body, atlasTopic});
+}
 const make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 function recall(q,a){
- const d=document.createElement('details');d.append(make('summary','Reveal explanation'),make('p',a));return [make('h4',q),d];
+ const d=document.createElement('details');d.append(make('summary','Reveal explanation'),make('p',a));return [make('h2',q),d];
 }
 // Each scene compares two states of the same anatomical relationship.
 const caseScenes = [
@@ -61,37 +52,15 @@ function choices(labels,update){
  labels.forEach((label,i)=>{const btn=make('button',label);btn.type='button';btn.onclick=()=>{for(const b of nav.children)b.setAttribute('aria-pressed',String(b===btn));update(i)};nav.append(btn)});
  nav.firstChild.click();return nav;
 }
-const caseLandmarks=[
- ['Aortic valve','Anterior cusp of aortic valve'],['Trachea','Trachea'],['Left scaphoid','Left scaphoid'],
- ['Femur (left)','Left femur'],['Gallbladder','Gallbladder'],['Left ureter','Left ureter'],
- ['Body of pancreas','Pancreas'],['Ampulla of uterine tube (left)',null],['Hilum of spleen','Spleen'],
- ['Capsule of lymph node',null],['Skin','Skin'],['Left temporal bone','Left temporal bone']
-];
+const caseLandmarks = ["Aortic valve", "Trachea", "Left scaphoid", "Femur (left)", "Gallbladder", "Left ureter", "Body of pancreas", "Ampulla of uterine tube (left)", "Hilum of spleen", "Capsule of lymph node", "Skin", "Left temporal bone"];
 function caseModel(i){
  const [first,second,normal,changed,draw]=caseScenes[i],panel=modelPanel(),figure=make('div',''),caption=make('p','');
  const buttons=choices([first,second],s=>{figure.innerHTML='<svg viewBox="0 0 240 145" aria-hidden="true">'+draw(s)+'</svg>';caption.textContent=s?changed:normal});
- const names=caseLandmarks[i];
- const open=make('button','Inspect a related landmark in 3D');
- open.type='button';open.onclick=()=>{
-   const male=byId('male').getAttribute('aria-pressed')==='true'&&names[1];
-   document.dispatchEvent(new CustomEvent('medrig-inspect',{detail:{name:names[male?1:0],body:male?'male':'female'}}));
- };
+ const open=make('a','Inspect the landmark in 3D');
+ const params=new URLSearchParams({body:'female',landmark:caseLandmarks[i],course:'mbbs',lesson:lessonId(cases[i][0])});
+ open.href='MedRig-Atlas.html?'+params;
  panel.append(buttons,figure,caption,open);return panel;
 }
-const phaseLabels = [
- 'Disturbance|Sensor|Effector','ATP-driven pump|Ion gradient|Cotransport','Tonicity change|Water flux|Cell volume',
- 'Plasma|Haemoglobin|Tissues','Injury|Platelet plug|Fibrin','Antigen|Clonal expansion|Memory',
- 'Threshold|Upstroke|Repolarisation','Motor end plate|Calcium release|Cross-bridges','Single unit|Recruitment|Summation',
- 'Distension|Local reflex|Propulsion','Acidic chyme|Bicarbonate|Enzymes','Micelles|Enterocyte|Lacteal',
- 'Filling|Isovolumetric contraction|Ejection|Relaxation','P wave|AV delay|QRS and T','Pooling|Baroreceptors|Compensation',
- 'Expansion|Pressure change|Inflow','Alveolus|Capillary|Diffusion','CO₂ rise|Chemoreceptors|Ventilation',
- 'Filtration|Tubular transport|Excretion','Proximal tubule|Loop of Henle|Collecting duct','Buffer|Lungs|Kidneys',
- 'TRH|TSH|Feedback','Fed state|Storage|Fasting','Low calcium|Kidney|Intestine','Medulla|Pituitary|Cortex',
- 'Follicle|Ovulation|Corpus luteum','GnRH|Leydig cells|Sertoli cells','Placenta|Birth|Suckling',
- 'Stretch|Spinal relay|Muscle response','Dorsal column|Medullary crossing|Spinothalamic comparison','Ganglion|Parasympathetic|Sympathetic','Sleep pressure|Sleep cycles|Memory',
- 'Focus|Phototransduction|Retinal output','Middle ear|Cochlea|Hair cells','Taste receptors|Brainstem|Olfactory bulb',
- 'Muscle demand|Cardiac output|Perfusion','Altitude|Ventilation|Acclimatisation','First breaths|Atrial pressure|Ageing'
-];
 function processModel(labels,descriptions){
  const panel=modelPanel(),detail=make('p',''),heading=make('strong','');detail.setAttribute('aria-live','polite');
  const nav=choices(labels,(i)=>{heading.textContent='Step '+(i+1)+' of '+labels.length;detail.textContent=descriptions[i]});
@@ -161,85 +130,72 @@ function riskModel(){
 }
 
 cases.forEach(([title,tags,content,q,a],i)=>{
- const fields=disciplines.filter(f=>f!=='Microbiology'||i===9);
- add(title,tags+'|Human Anatomy|Human Physiology|Medical Biochemistry|General and Systemic Pathology|Pharmacology and Therapeutics|Internal Medicine|Clinical Reasoning',fields.join('|'),[systems[i]],()=>{
+ add('mbbs','Clinical cases',title,tags,()=>{
  const selector=document.createElement('select'),label=make('label','Explore the case '),text=make('p','');label.append(selector);
  lenses.forEach((v,j)=>selector.add(new Option(v,j)));const passages=content.split('|');selector.onchange=()=>text.textContent=passages[selector.selectedIndex];selector.onchange();
  return [caseModel(i),label,text,...recall(q,a)];
  });
 });
 const notes=[
-['Histology|General and Systemic Pathology','Pathology','Gastrointestinal','Architecture and sampling','Why does the orientation of a biopsy matter?','Correct orientation lets the reader compare surface, glands and deeper layers. A tangential section can distort their apparent relationships.'],
-['Virology|Bacteriology|Medical Microbiology|Infectious Diseases','Microbiology','Respiratory','Interpreting a respiratory test','Does detecting microbial nucleic acid establish that it caused the symptoms?','Interpret the result alongside symptoms, timing and specimen quality. Detection can persist after illness and may be incidental.'],
-['Medical Mycology|Medical Microbiology|Dermatology','Microbiology','Integumentary','Skin scale microscopy','What does seeing fungal hyphae in a skin scraping contribute?','It supports a fungal cause in a compatible lesion. Microscopic appearance alone often cannot identify the species.'],
-['Parasitology|Tropical Medicine|Medical Microbiology|Global Health','Microbiology','Haematological','Malaria and red cells','Why can malaria produce anaemia?','Loss of infected and uninfected erythrocytes and impaired erythropoiesis can all contribute. Exposure history helps put laboratory findings in context.'],
-['Toxicology|Occupational Health|Environmental Health|Medical Biophysics','Clinical Medicine','Respiratory','Carbon monoxide and oxygen carriage','Why can a normal arterial oxygen partial pressure coexist with impaired oxygen delivery?','Partial pressure reflects dissolved oxygen. Carbon monoxide occupies haemoglobin binding sites and impairs unloading from the remaining sites.'],
-['Rheumatology|Differential Diagnosis|History Taking','Clinical Medicine','Musculoskeletal','Characterising joint pain','Which details help distinguish inflammatory from mechanical joint pain?','Ask about prolonged morning stiffness, swelling, activity, rest and functional change. Interpret the pattern with examination rather than using a single symptom.'],
-['Psychiatry|Medical Psychology|Behavioural Sciences|Adolescent Medicine|Communication Skills','Clinical Medicine','Nervous system','Exploring functional change','A learner reports persistent low mood. What does asking about daily activities add?','It reveals changes in sleep, concentration, relationships and participation. Open questions allow the person to describe their priorities.'],
-['Paediatric Surgery|General Surgery|Neonatology','Surgery','Gastrointestinal','Recognising an obstructive pattern in infancy','Why is green bilious vomiting in a newborn concerning?','Bile can enter vomit when intestinal passage beyond the bile duct opening is obstructed. The finding calls for urgent assessment.'],
-['Vascular Surgery|Cardiology|Physical Examination','Surgery','Cardiovascular','Localising reduced limb perfusion','Why compare pulses at more than one level of a limb?','A change between palpable proximal and diminished distal pulses can help localise impaired arterial supply.'],
-['Anaesthesiology|Perioperative Medicine|Prescribing Skills|Patient Safety','Pharmacology','Cardiovascular','Preoperative medication reconciliation','What information is lost if a list records only drug names?','Dose, route, timing, indication and last administration affect interpretation. Confirm the list and document unresolved discrepancies.'],
-['Ophthalmology|Medical Biophysics','Physiology','Special senses','Localising visual blur','Why can looking through a pinhole improve blur from a refractive error?','A narrow aperture reduces the contribution of peripheral rays, shrinking the blur circle on the retina.'],
-['Dentistry and Oral Health|Preventive Medicine','Microbiology','Gastrointestinal','Acid production in dental plaque','How does frequent sugar exposure favour caries?','Plaque bacteria ferment carbohydrate and lower local pH. Repeated acid exposure favours enamel mineral loss.'],
-['Emergency Medicine|Critical Care Medicine|Resuscitation|Clinical Procedures','Clinical Medicine','Cardiovascular','Recognising loss of perfusion','Why can organised electrical activity coexist with circulatory arrest?','An electrical rhythm does not guarantee effective mechanical contraction or forward blood flow. Recognition and resuscitation skills require supervised practice.'],
-['Palliative Care|Pain Medicine|Family Medicine|Communication Skills','Clinical Medicine','Nervous system','A patient-defined symptom goal','Why ask what pain prevents a person from doing?','Functional impact and individual priorities help define a meaningful goal and evaluate benefit alongside adverse effects.'],
-['Community Medicine|Public Health|Epidemiology|Biostatistics|Research Methodology|Evidence-Based Medicine','Clinical Medicine','','Comparing risks','In two comparable groups, an outcome occurs in 10 of 100 versus 5 of 100. What are the absolute and relative reductions?','The absolute reduction is 5 percentage points and the relative reduction is 50%. Study design and uncertainty matter when interpreting causation.'],
-['Primary Healthcare|Health Economics|Health Systems and Policy|Preventive Medicine','Clinical Medicine','','Evaluating a screening programme','Why look beyond test accuracy when planning screening?','Benefit also depends on access to confirmation and effective care. False positives, opportunity costs and unequal access can change the balance.'],
-['Disaster Medicine|Public Health|Healthcare Quality Improvement','Clinical Medicine','','Learning from a disaster drill','Which observation helps distinguish a staffing problem from a communication failure?','Trace one simulated referral from request to receipt. Record the handoff, timing, available staff and acknowledgement to locate the delay.'],
-['One Health|Environmental Health|Infectious Diseases','Microbiology','','Investigating shared exposures','Why compare human, animal and environmental histories in a cluster of illness?','Patterns across these sources can reveal a common exposure or transmission route that human case counts alone cannot identify.'],
-['Forensic Medicine|Medical Jurisprudence|Medical Ethics|Professionalism','Clinical Medicine','','Documenting an observation','How should an account distinguish an observed injury from a reported event?','Record the finding objectively, attribute the history to its source and identify uncertainty. Applicable reporting and consent requirements depend on jurisdiction.'],
-['Medical Informatics|Digital Health and AI in Medicine|Patient Safety','Clinical Medicine','','Evaluating a diagnostic algorithm','Why can performance change when a model moves to a new hospital?','Case mix, measurement methods and missing data can differ. Evaluate discrimination, calibration and subgroup performance in the intended population.'],
-['OSCE Preparation|Internship Competencies|History Taking|Clinical Reasoning','Clinical Medicine','','A concise clinical handover','What makes a pending test actionable at handover?','State why it was ordered, who will review it, when it is expected and how the team should escalate a concerning result.'],
-['Cell Biology|Molecular Biology|Medical Genetics','Biochemistry','','From gene to protein','Can changing one base leave the peptide unchanged?','Yes. Multiple codons can specify the same amino acid. Follow a coding-strand example in the protein synthesis activity.']
+['mbbs','Clinical practice','Histology|General and Systemic Pathology','Pathology','Gastrointestinal','Architecture and sampling','Why does the orientation of a biopsy matter?','Correct orientation lets the reader compare surface, glands and deeper layers. A tangential section can distort their apparent relationships.'],
+['mbbs','Clinical practice','Virology|Bacteriology|Medical Microbiology|Infectious Diseases','Microbiology','Respiratory','Interpreting a respiratory test','Does detecting microbial nucleic acid establish that it caused the symptoms?','Interpret the result alongside symptoms, timing and specimen quality. Detection can persist after illness and may be incidental.'],
+['mbbs','Clinical practice','Medical Mycology|Medical Microbiology|Dermatology','Microbiology','Integumentary','Skin scale microscopy','What does seeing fungal hyphae in a skin scraping contribute?','It supports a fungal cause in a compatible lesion. Microscopic appearance alone often cannot identify the species.'],
+['mbbs','Clinical practice','Parasitology|Tropical Medicine|Medical Microbiology|Global Health','Microbiology','Haematological','Malaria and red cells','Why can malaria produce anaemia?','Loss of infected and uninfected erythrocytes and impaired erythropoiesis can all contribute. Exposure history helps put laboratory findings in context.'],
+['mbbs','Clinical practice','Toxicology|Occupational Health|Environmental Health|Medical Biophysics','Clinical Medicine','Respiratory','Carbon monoxide and oxygen carriage','Why can a normal arterial oxygen partial pressure coexist with impaired oxygen delivery?','Partial pressure reflects dissolved oxygen. Carbon monoxide occupies haemoglobin binding sites and impairs unloading from the remaining sites.'],
+['mbbs','Clinical practice','Rheumatology|Differential Diagnosis|History Taking','Clinical Medicine','Musculoskeletal','Characterising joint pain','Which details help distinguish inflammatory from mechanical joint pain?','Ask about prolonged morning stiffness, swelling, activity, rest and functional change. Interpret the pattern with examination rather than using a single symptom.'],
+['nursing','Patient assessment','Psychiatry|Medical Psychology|Behavioural Sciences|Adolescent Medicine|Communication Skills','Clinical Medicine','Nervous system','Exploring functional change','A learner reports persistent low mood. What does asking about daily activities add?','It reveals changes in sleep, concentration, relationships and participation. Open questions allow the person to describe their priorities.'],
+['mbbs','Clinical practice','Paediatric Surgery|General Surgery|Neonatology','Surgery','Gastrointestinal','Recognising an obstructive pattern in infancy','Why is green bilious vomiting in a newborn concerning?','Bile can enter vomit when intestinal passage beyond the bile duct opening is obstructed. The finding calls for urgent assessment.'],
+['mbbs','Clinical practice','Vascular Surgery|Cardiology|Physical Examination','Surgery','Cardiovascular','Localising reduced limb perfusion','Why compare pulses at more than one level of a limb?','A change between palpable proximal and diminished distal pulses can help localise impaired arterial supply.'],
+['nursing','Safety and handover','Anaesthesiology|Perioperative Medicine|Prescribing Skills|Patient Safety','Pharmacology','Cardiovascular','Preoperative medication reconciliation','What information is lost if a list records only drug names?','Dose, route, timing, indication and last administration affect interpretation. Confirm the list and document unresolved discrepancies.'],
+['mbbs','Clinical practice','Ophthalmology|Medical Biophysics','Physiology','Special senses','Localising visual blur','Why can looking through a pinhole improve blur from a refractive error?','A narrow aperture reduces the contribution of peripheral rays, shrinking the blur circle on the retina.'],
+['biochemistry','Applied biochemistry','Dentistry and Oral Health|Preventive Medicine','Microbiology','Gastrointestinal','Acid production in dental plaque','How does frequent sugar exposure favour caries?','Plaque bacteria ferment carbohydrate and lower local pH. Repeated acid exposure favours enamel mineral loss.'],
+['mbbs','Clinical practice','Emergency Medicine|Critical Care Medicine|Resuscitation|Clinical Procedures','Clinical Medicine','Cardiovascular','Recognising loss of perfusion','Why can organised electrical activity coexist with circulatory arrest?','An electrical rhythm does not guarantee effective mechanical contraction or forward blood flow. Recognition and resuscitation skills require supervised practice.'],
+['nursing','Patient assessment','Palliative Care|Pain Medicine|Family Medicine|Communication Skills','Clinical Medicine','Nervous system','A patient-defined symptom goal','Why ask what pain prevents a person from doing?','Functional impact and individual priorities help define a meaningful goal and evaluate benefit alongside adverse effects.'],
+['mbbs','Clinical practice','Community Medicine|Public Health|Epidemiology|Biostatistics|Research Methodology|Evidence-Based Medicine','Clinical Medicine','','Comparing risks','In two comparable groups, an outcome occurs in 10 of 100 versus 5 of 100. What are the absolute and relative reductions?','The absolute reduction is 5 percentage points and the relative reduction is 50%. Study design and uncertainty matter when interpreting causation.'],
+['mbbs','Clinical practice','Primary Healthcare|Health Economics|Health Systems and Policy|Preventive Medicine','Clinical Medicine','','Evaluating a screening programme','Why look beyond test accuracy when planning screening?','Benefit also depends on access to confirmation and effective care. False positives, opportunity costs and unequal access can change the balance.'],
+['nursing','Safety and handover','Disaster Medicine|Public Health|Healthcare Quality Improvement','Clinical Medicine','','Learning from a disaster drill','Which observation helps distinguish a staffing problem from a communication failure?','Trace one simulated referral from request to receipt. Record the handoff, timing, available staff and acknowledgement to locate the delay.'],
+['mbbs','Clinical practice','One Health|Environmental Health|Infectious Diseases','Microbiology','','Investigating shared exposures','Why compare human, animal and environmental histories in a cluster of illness?','Patterns across these sources can reveal a common exposure or transmission route that human case counts alone cannot identify.'],
+['nursing','Patient assessment','Forensic Medicine|Medical Jurisprudence|Medical Ethics|Professionalism','Clinical Medicine','','Documenting an observation','How should an account distinguish an observed injury from a reported event?','Record the finding objectively, attribute the history to its source and identify uncertainty. Applicable reporting and consent requirements depend on jurisdiction.'],
+['mbbs','Clinical practice','Medical Informatics|Digital Health and AI in Medicine|Patient Safety','Clinical Medicine','','Evaluating a diagnostic algorithm','Why can performance change when a model moves to a new hospital?','Case mix, measurement methods and missing data can differ. Evaluate discrimination, calibration and subgroup performance in the intended population.'],
+['nursing','Safety and handover','OSCE Preparation|Internship Competencies|History Taking|Clinical Reasoning','Clinical Medicine','','A concise clinical handover','What makes a pending test actionable at handover?','State why it was ordered, who will review it, when it is expected and how the team should escalate a concerning result.'],
+['biotechnology','Gene expression','Cell Biology|Molecular Biology|Medical Genetics','Biochemistry','','From gene to protein','Can changing one base leave the peptide unchanged?','Yes. Multiple codons can specify the same amino acid. Follow a coding-strand example in the protein synthesis activity.']
 ];
-notes.forEach(([areas,field,system,title,q,a],i)=>add(title,areas,field,system?[system]:[],()=>[title==='Comparing risks'?riskModel():observationModel(i),...recall(q,a)]));
-const byId=id=>document.getElementById(id);
-function launch(section,controls=[]){
- const panel=byId(section);panel.open=true;panel.scrollIntoView({block:'start'});const frame=panel.querySelector('iframe');
- function set(){for(const [id,value] of controls){const select=frame.contentDocument.getElementById(id);select.value=value;select.dispatchEvent(new Event('change'))}}
- if(controls.length){if(frame.contentDocument?.getElementById(controls[0][0]))set();else frame.addEventListener('load',set,{once:true})}
+function activityFrame(file, key, value, title) {
+  const frame = document.createElement('iframe');
+  frame.className = 'activity-frame';
+  frame.title = title;
+  frame.src = 'atlas/' + file + '?' + new URLSearchParams({[key]: value});
+  return frame;
 }
-function action(text,callback){const btn=make('button',text);btn.type='button';btn.onclick=callback;return [btn]}
-const physSystems=[[],[systems[8],systems[9]],[systems[2],systems[3]],[systems[4]],[systems[0]],[systems[1]],[systems[5]],[systems[6]],[systems[7]],[systems[2]],[systems[11]],[systems[0],systems[10]]];
-const sourceFrame=byId('physiology').querySelector('iframe');
-const data=JSON.parse(new DOMParser().parseFromString(sourceFrame.srcdoc,'text/html').getElementById('physiology-data').textContent);
-let sequenceIndex=0;
-Object.entries(data).forEach(([group,units],i)=>units.forEach(([title,objective,sequence,q,a])=>{
- const labels=phaseLabels[sequenceIndex++].split('|');
- add(title,'Human Physiology','Physiology',physSystems[i],()=>[make('p',objective),processModel(labels,sequence.split('|')),...recall(q,a),...action('Open step-by-step model',()=>launch('physiology',[['system',group],['process',title]]))]);
-}));
-for(const [title,areas,field,panel,id,value] of [
- ['Punnett square','Medical Genetics','Biochemistry','science-lab','activity','cross'],['DNA to RNA to protein','Molecular Biology|Medical Genetics','Biochemistry','science-lab','activity','translate'],['Enzyme activity','Medical Biochemistry','Biochemistry','science-lab','activity','enzyme'],['Mitosis','Cell Biology|Histology','Physiology','division','process','Mitosis'],['Meiosis','Cell Biology|Medical Genetics|Reproductive Medicine','Physiology','division','process','Meiosis']]){
- add(title,areas,field,title==='Meiosis'?[systems[7]]:[],()=>action('Open interactive activity',()=>launch(panel,[[id,value]])));
+notes.forEach(([course, section, areas, field, system, title, q, a], i) => {
+  add(course, section, title, [areas, field, system].join('|'), () => {
+    const model = title === 'Comparing risks' ? riskModel() : observationModel(i);
+    const content = [model, ...recall(q, a)];
+    if (title === 'From gene to protein') {
+      content.push(activityFrame('activities.html', 'activity', 'translate', 'DNA to RNA to protein'));
+    }
+    return content;
+  });
+});
+for (const [system, units] of Object.entries(MedRigPhysiology)) {
+  for (const [title, objective, sequence, question, answer, phases] of units) {
+    add('mbbs', 'Physiology', title, system, () => [
+      make('p', objective), processModel(phases.split('|'), sequence.split('|')), ...recall(question, answer)
+    ]);
+  }
 }
-for(const [id,title,areas,field,organs,female] of [
- ['heart','Heart and circulation','Human Anatomy|Cardiology','Anatomy',[systems[0]]],
- ['lung','Breathing and gas exchange','Human Anatomy|Pulmonology','Physiology',[systems[1]]],
- ['kidney','Kidneys and urine flow','Human Anatomy|Nephrology','Anatomy',[systems[5]]],
- ['reproductive','Reproductive anatomy','Human Anatomy|Reproductive Medicine','Anatomy',[systems[7]]],
- ['breast','Breast anatomy','Human Anatomy|Obstetrics','Anatomy',[systems[7]],true],
- ['pregnancy','Placenta and cord','Embryology|Obstetrics','Anatomy',[systems[7]],true],
- ['biochemistry','Enzymes in digestion','Medical Biochemistry','Biochemistry',[systems[4]]],
- ['genetics','Reading an inheritance pattern','Medical Genetics','Biochemistry',[systems[1]]],
- ['biotechnology','Recombinant insulin','Molecular Biology|Medical Biochemistry','Biochemistry',[systems[6]]]
-]){
- add(title,areas,field,organs,()=>action('Open guided lesson',()=>{
- if(female)byId('female').click();
- byId('nav-study').click();byId('topic').value=id;byId('topic').dispatchEvent(new Event('change'));byId('studio').scrollIntoView();
- }));
+for (const [course, section, title, file, key, value] of [
+  ['genetics', 'Inheritance', 'Punnett square', 'activities.html', 'activity', 'cross'],
+  ['biochemistry', 'Enzymes', 'Enzyme activity', 'activities.html', 'activity', 'enzyme'],
+  ['genetics', 'Cell division', 'Mitosis', 'division.html', 'process', 'Mitosis'],
+  ['genetics', 'Cell division', 'Meiosis', 'division.html', 'process', 'Meiosis']
+]) {
+  add(course, section, title, '', () => [activityFrame(file, key, value, title)]);
 }
-const browse=byId('curr-mode'),group=byId('curr-group'),filter=byId('curr-filter'),topic=byId('curr-topic');
-function options(select,items){select.replaceChildren(...items.map(v=>new Option(v,v)))}
-function refresh(){
- const query=byId('curr-search').value.trim().toLowerCase();
- const matches=lessons.filter(l=>(browse.value==='All topics'||(browse.value==='Organ systems'?l.organs:browse.value==='Master disciplines'?l.fields:l.areas).includes(filter.value))&&l.title.toLowerCase().includes(query));
- options(topic,matches.map(l=>l.title));topic.disabled=!matches.length;
- byId('curr-count').textContent=matches.length+' '+(matches.length===1?'topic':'topics');
- function show(){const l=matches[topic.selectedIndex];byId('curr-body').replaceChildren(...(l?[make('h3',l.title),...l.body()]:[make('p',query?'No matching topics.':'No lessons indexed here yet.')]))}topic.onchange=show;show();
+for (const [course, {guides}] of Object.entries(MedRigCourses)) {
+  for (const [topic, title] of Object.entries(guides)) {
+    add(course, 'Guided atlas lessons', title, '3D anatomy', null, topic);
+  }
 }
-function filters(){
- const subjects=browse.value==='Subject areas';group.parentElement.hidden=!subjects;filter.parentElement.hidden=browse.value==='All topics';
- options(filter,subjects?groups[group.value].split('|'):browse.value==='Organ systems'?systems:disciplines);refresh();
-}
-options(group,Object.keys(groups));browse.onchange=filters;group.onchange=filters;filter.onchange=refresh;byId('curr-search').oninput=refresh;filters();
+return lessons;
 })();

@@ -1,13 +1,25 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id), G=MRGeometry;
-  const params=new URLSearchParams(location.search), hashes=location.hash.toLowerCase();
+  const params = new URLSearchParams(location.search);
+  const requestedTopic = params.get('topic');
+  const owner = Object.keys(MedRigCourses).find(id => Object.hasOwn(MedRigCourses[id].guides, requestedTopic));
+  const course = owner || (Object.hasOwn(MedRigCourses, params.get('course')) ? params.get('course') : null);
   const state={sex:params.get('body')==='male'?'male':'female',
-    room:params.get('room')==='atlas'||hashes==='#whole'?'atlas':'study',topic:params.get('topic')||'survey',
+    room:owner?'study':'atlas', topic:owner?requestedTopic:'survey',
     layer:params.get('system')||'overview',chosen:-1,solo:false,filter:'all',query:'',page:0};
+  if (course) {
+    const back = $('return-course');
+    const url = new URL('index.html', location.href);
+    url.searchParams.set('course', course);
+    if (params.has('lesson')) url.searchParams.set('lesson', params.get('lesson'));
+    back.href = url.href;
+    back.textContent = '← ' + MedRigCourses[course].name + (params.has('lesson') ? ' lesson' : ' lessons');
+    back.hidden = false;
+  }
   const renderer=new MedRigRenderer($('gpu'),$('software')), indexes={},art={},pageSize=12;
   const format=n=>n.toLocaleString('en-US'), refName=()=>state.sex==='female'?'Female':'Male';
-  let parts=[],topics={},loaded=false,generation=0,sceneParts=[],queue=0,fastRequest=false,initialId=params.get('part');
+  let parts=[],topics={},loaded=false,generation=0,sceneParts=[],queue=0,fastRequest=false,initialId=params.get('part'),initialLandmark=params.get('landmark');
   const poses={anterior:[0,0],posterior:[Math.PI,0],left:[-Math.PI/2,0],right:[Math.PI/2,0],oblique:[-.42,.12]};
   const coreAnchors={
     skeletal:['Sternum','Body of sternum','Sacrum','Left femur','Femur (left)','Left humerus'],
@@ -31,10 +43,11 @@
   }
   function updateAddress(){
     const url=new URL(location.href);
-    for(const [k,v] of Object.entries({room:state.room,body:state.sex,topic:state.room==='study'&&state.topic!=='survey'?state.topic:null,system:state.layer!=='overview'?state.layer:null,part:state.solo?parts[state.chosen]?.id:null})){
+    for(const [k,v] of Object.entries({course,body:state.sex,topic:state.room==='study'&&state.topic!=='survey'?state.topic:null,system:state.layer!=='overview'?state.layer:null,part:state.solo?parts[state.chosen]?.id:null})){
       if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
     }
-    url.hash='';
+    url.searchParams.delete('room');
+    url.searchParams.delete('landmark');
     try{history.replaceState(null,'',url)}catch{}
   }
   function gallery(reset=false){
@@ -69,18 +82,14 @@
   function make(tag,text,css){const el=document.createElement(tag);el.textContent=text;if(css)el.className=css;return el}
   let practiceUnit;
   function lesson(){
-    const studying=state.room==='study',unit=topics[state.topic],guided=studying&&state.topic!=='survey';
-    $('nav-study').toggleAttribute('aria-current',studying);$('nav-atlas').toggleAttribute('aria-current',!studying);
-    $(studying?'nav-study':'nav-atlas').setAttribute('aria-current','page');
-    $('room-title').textContent=studying?'Study Room':'Anatomy atlas';
-    $('room-deck').textContent=studying?'Study a body system, then isolate its structures in 3D.':'Explore each reference body by system, surface or structure.';
-    $('study-controls').hidden=!studying;$('atlas-controls').hidden=studying;$('schematics').hidden=!studying;
+    const unit=topics[state.topic], guided=state.room==='study' && state.topic!=='survey';
+    const title=guided?MedRigCourses[course].guides[state.topic]:'Anatomy atlas';
+    $('room-title').textContent=title;
+    document.title=title+' · MedRig';
+    $('room-deck').textContent=guided?'Explore the landmarks and answer the practice questions.':'Explore each reference body by system, surface or structure.';
+    $('study-controls').hidden=!guided;$('atlas-controls').hidden=guided;
     $('question-field').hidden=!guided;$('quiz').hidden=!guided;
     const copy=$('lesson-text');copy.replaceChildren();
-    if(studying&&!guided){
-      copy.append(make('p','Choose a guided lesson to explore its landmarks and practice questions.'));
-      copy.append(make('p','Choose a system beneath the model. Select a landmark or a card in the structure index to study it in isolation. Use Show context to put it back in place.'));
-    }
     if(guided){
       if(unit.heading)copy.append(make('h3',unit.heading));
       copy.append(make('p',unit.intro));if(unit.route)copy.append(make('p',unit.route,'route'));
@@ -114,7 +123,6 @@
       const el=make('button',p.name);el.dataset.mesh=p.id;el.setAttribute('aria-pressed',String(p.index===state.chosen));
       el.onclick=()=>focus(p.index,true,true);return el;
     }));
-    document.title='MedRig · '+refName()+' anatomy · '+(studying?'Study Room':'Atlas');
   }
   function setButtons(){
     const selected=parts[state.chosen],solo=state.solo&&selected;
@@ -148,12 +156,6 @@
     state.chosen=i;state.solo=solo;scene(solo);
     if(bring){const box=$('studio').getBoundingClientRect();if(box.top< -75||box.top>innerHeight*.65)$('studio').scrollIntoView({block:'start'})}
   }
-  document.addEventListener('medrig-inspect',event=>{
-    const {name,body}=event.detail;
-    if(state.sex!==body)$(body).click();
-    const i=parts.findIndex(part=>part.name===name);
-    if(i>=0){setRoom('atlas');focus(i,true,true)}
-  });
   let organAvailability;
   function updateOrganPicker(){
     if(!organAvailability){
@@ -182,7 +184,8 @@
     if(state.room==='study'&&state.topic!=='survey')state.layer=topics[state.topic].view;
     updateOrganPicker();
     optionList($('layer'),views.map(k=>[k,G.labels[k]]),state.layer);
-    optionList($('topic'),Object.entries(topics).map(([k,v])=>[k,v.title]),state.topic);
+    const guides=course?Object.entries(MedRigCourses[course].guides).filter(([id])=>Object.hasOwn(topics,id)):[];
+    optionList($('topic'),guides,state.topic);
     if(state.filter!=='all'&&!views.includes(state.filter))state.filter='all';
     const systems=views.filter(k=>!['overview','whole'].includes(k));
     optionList($('index-filter'),[['all','All systems'],...systems.map(k=>[k,G.labels[k]])],state.filter);
@@ -203,8 +206,8 @@
     const metadata=readIndex(sex);parts=metadata;topics=MRStudy.library(sex);
     if(!topics[state.topic]){state.topic='survey';state.layer='overview'}
     if(state.topic!=='survey'&&state.room==='study')state.filter=topics[state.topic].view;
-    if(initialId){const selected=parts.find(p=>p.id===initialId);if(selected){state.chosen=selected.index;state.solo=true;
-      if(!G.inView(selected,state.layer)){state.layer=selected.group;state.topic='survey'}}initialId=null}
+    if(initialId||initialLandmark){const selected=parts.find(p=>initialId?p.id===initialId:p.name===initialLandmark);if(selected){state.chosen=selected.index;state.solo=true;
+      if(!G.inView(selected,state.layer)){state.layer=selected.group;state.topic='survey'}}initialId=null;initialLandmark=null}
     $('poster').src=art[sex].poster;$('poster').alt='Anterior dissection of the '+sex+' reference model';$('poster').hidden=false;
     $('gpu').style.visibility='hidden';$('software').style.visibility='hidden';$('loading').hidden=false;$('viewport').setAttribute('aria-busy','true');
     $('loading').textContent='Opening the '+sex+' model…';prepareControls();
@@ -225,12 +228,6 @@
       $('loading').textContent='3D could not open. The rendered structure index is available below.';console.error(error);setButtons();
     }
   }
-  function setRoom(room){
-    state.room=room;
-    if(room==='study'&&state.topic!=='survey'&&state.layer!==topics[state.topic].view)state.topic='survey';
-    $('topic').value=state.topic;lesson();scene(false);
-  }
-  $('nav-study').onclick=$('enter-study').onclick=()=>setRoom('study');$('nav-atlas').onclick=()=>setRoom('atlas');
   for(const sex of ['female','male'])$(sex).onclick=()=>{if(state.sex!==sex){state.filter='all';state.query='';openModel(sex)}};
   $('layer').onchange=()=>{state.layer=$('layer').value;if(state.topic!=='survey'&&state.layer!==topics[state.topic].view)state.topic='survey';
     $('topic').value=state.topic;state.chosen=-1;state.solo=false;state.filter=['whole','overview'].includes(state.layer)?'all':state.layer;
@@ -294,5 +291,6 @@
     else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')$('fit').click();else zoom(e.key==='-'?1/1.2:1.2)}
   };
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>schedule()).observe(vp);else addEventListener('resize',()=>schedule());
+  if (['#sources','#schematics'].includes(location.hash)) $(location.hash.slice(1)).open=true;
   openModel(state.sex);
 })();
