@@ -1,8 +1,14 @@
 # MedRig
 
-A life-sciences study platform for **high school biology, nursing, and
-MBBS students**, covering **anatomy & physiology, biochemistry, genetics
-and biotechnology**.
+A dynamic education platform for the life sciences, built on **3D models
+and simulations**, for **high school biology, nursing, and MBBS
+students**.
+
+Rotate a real 3D body and open any organ; run a physiological process
+one phase at a time while the model follows along; then keep what you
+learned with spaced-repetition revision. Covers **anatomy & physiology,
+biochemistry, genetics and biotechnology**, with every topic written at
+three levels.
 
 The same material, explained at the depth your course needs. A Class 12
 student reading about the left ventricle gets "the strongest chamber,

@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { ModuleList } from "@/components/ui/ModuleList";
 
 export const metadata: Metadata = {
-  title: "Physiology",
+  title: "Simulations",
   description:
-    "Step through physiological processes — the cardiac cycle, gas exchange, nephron function — with a 3D model that follows along.",
+    "Step through a physiological process one phase at a time — the cardiac cycle, digestion, the stress response, the menstrual cycle and more — with the 3D model highlighting whatever is happening.",
 };
 
 export default function PhysiologyPage() {
@@ -13,12 +13,12 @@ export default function PhysiologyPage() {
     <div className="mx-auto max-w-5xl px-4 py-6">
       <div className="mb-5">
         <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-          Physiology modules
+          Simulations
         </h1>
         <p className="mt-0.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-          Anatomy tells you what a structure is. These walk you through what it
-          actually does, one step at a time, with the model highlighting whatever is
-          happening right then.
+          Anatomy tells you what a structure is. A simulation shows you what it
+          does — scrub through a process one phase at a time and watch the 3D model
+          highlight whatever is happening right then, with the numbers that go with it.
         </p>
       </div>
       <ModuleList />

@@ -20,7 +20,7 @@ const TOOLS = [
   { href: "/study", name: "Study room" },
   { href: "/quiz", name: "Quiz" },
   { href: "/explore", name: "3D body" },
-  { href: "/physiology", name: "Physiology" },
+  { href: "/physiology", name: "Simulations" },
 ] as const;
 
 function greeting(now: number): string {

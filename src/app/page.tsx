@@ -9,30 +9,37 @@ export default function HomePage() {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-16">
       <section className="max-w-2xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-          Human anatomy &amp; physiology
+          3D models &amp; simulations
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          Study the life sciences — at your level.
+          See it, run it, then remember it.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-          MedRig covers anatomy and physiology, biochemistry, genetics and
-          biotechnology, with an interactive 3D body and spaced-repetition revision.
-          Every topic is written three times over, so the same page reads correctly
-          whether you are sitting Class 12 biology, a nursing paper, or first year
-          MBBS.
+          MedRig is a dynamic education platform for the life sciences. Rotate a real
+          3D body and open any organ; run a process — a heartbeat, a meal, a cycle —
+          one phase at a time while the model follows along; then keep what you
+          learned with spaced-repetition revision. Every topic is written three times
+          over, so the same page reads correctly whether you are sitting Class 12
+          biology, a nursing paper, or first year MBBS.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/subjects"
+            href="/explore"
             className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-slate-900"
           >
-            Browse subjects
+            Open the 3D body
           </Link>
           <Link
-            href="/study"
+            href="/physiology"
             className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            Start revising
+            Run a simulation
+          </Link>
+          <Link
+            href="/subjects"
+            className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            Browse subjects
           </Link>
         </div>
       </section>
