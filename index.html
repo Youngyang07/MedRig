@@ -1,24 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MedRig Anatomy Atlas</title>
-<style>
-body{max-width:670px;margin:10vh auto;padding:20px;color:#173d37;background:#f4f4ec;font:16px/1.5 system-ui}
-h1{font:42px Georgia}a{color:inherit}nav{display:grid;gap:10px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23244f42'/%3E%3Ctext x='16' y='25' text-anchor='middle' fill='%23fffef8' font-family='serif' font-style='italic' font-size='26'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f4f4ec">
+  <title>Course library · MedRig</title>
+  <link rel="stylesheet" href="atlas/style.css">
+  <link rel="stylesheet" href="atlas/library.css">
+  <script src="atlas/entry.js"></script>
+  <script defer src="atlas/courses.js"></script>
+  <script defer src="atlas/physiology-data.js"></script>
+  <script defer src="atlas/curriculum.js"></script>
+  <script defer src="atlas/library.js"></script>
 </head>
-<body>
-<h1>MedRig Anatomy Atlas</h1>
-<nav aria-label="Open MedRig">
-  <a href="MedRig-Study-Room.html?room=study">Open the shared Study Room</a>
-  <a href="MedRig-Study-Room.html?room=atlas&amp;body=female">Female anatomy model</a>
-  <a href="MedRig-Study-Room.html?room=atlas&amp;body=male">Male anatomy model</a>
-</nav>
-<script>
-const target=new URL('MedRig-Study-Room.html',location.href);
-target.search=location.search;target.hash=location.hash;
-if(!target.searchParams.has('room')) target.searchParams.set('room',target.searchParams.has('body')?'atlas':'study');
-location.replace(target.href);
-</script>
-</body></html>
+<body class="library">
+  <header class="topbar">
+    <div class="topinner">
+      <a class="brand" href="index.html" aria-label="MedRig course library"><span class="monogram" aria-hidden="true">M</span>MedRig</a>
+      <nav class="rooms" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Courses</a>
+        <a href="MedRig-Atlas.html" id="atlas-link">Anatomy atlas</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <p id="route-notice" role="status" hidden></p>
+    <section id="directory" aria-labelledby="library-title">
+      <div class="library-intro">
+        <div class="intro-copy">
+          <h1 id="library-title">Course library</h1>
+          <p>Choose your course to explore its lessons, guided models and practice questions.</p>
+        </div>
+        <aside class="atlas-preview" aria-labelledby="model-title">
+          <div class="atlas-copy">
+            <h2 id="model-title">3D anatomy atlas</h2>
+            <p>Select a reference body to explore its organs and structures.</p>
+          </div>
+          <div class="models">
+            <a href="MedRig-Atlas.html?body=female"><img src="atlas/female-reference.webp" alt="" width="680" height="846"><span>Female <span aria-hidden="true">→</span></span></a>
+            <a href="MedRig-Atlas.html?body=male"><img src="atlas/male-reference.webp" alt="" width="680" height="846"><span>Male <span aria-hidden="true">→</span></span></a>
+          </div>
+        </aside>
+      </div>
+      <div class="row-legend" aria-hidden="true"><span>Course</span><span>Focus</span><span>Lessons</span></div>
+      <ul id="course-list" class="directory-list" aria-label="Courses"></ul>
+    </section>
+    <section id="course-page" hidden aria-labelledby="course-title">
+      <a class="back" href="index.html">← All courses</a>
+      <div class="course-intro">
+        <div class="intro-copy"><h1 id="course-title"></h1><p id="course-focus"></p></div>
+        <label class="lesson-search">Find a lesson<input type="search" id="lesson-search" placeholder="Search this course" autocomplete="off"></label>
+      </div>
+      <p id="lesson-count" class="count" role="status"></p>
+      <div id="lesson-list"></div>
+    </section>
+    <article id="reader" hidden aria-labelledby="lesson-title">
+      <a class="back" id="back-to-course" href="index.html"></a>
+      <header class="reader-head"><p class="section-name" id="lesson-section"></p><h1 id="lesson-title"></h1></header>
+      <div id="lesson-content"></div>
+    </article>
+    <noscript><p>Enable JavaScript to browse course lessons and use the interactive models.</p></noscript>
+  </main>
+</body>
+</html>

@@ -2,30 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23244f42'/%3E%3Ctext x='16' y='25' text-anchor='middle' fill='%23fffef8' font-family='serif' font-style='italic' font-size='26'%3EM%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#eff2e9">
-<title>MedRig · Anatomy Study Room</title>
+<title>MedRig · Anatomy atlas</title>
 <style>@@STYLE@@</style>
 </head>
 <body>
 <header class="topbar">
   <div class="topinner">
-    <a class="brand" href="?room=study" aria-label="MedRig Study Room"><span class="monogram" aria-hidden="true">M</span>MedRig</a>
-    <nav class="rooms" aria-label="Workspace"><button id="nav-atlas" type="button">Anatomy atlas</button><button id="nav-study" type="button" aria-current="page">Study Room</button></nav>
+    <a class="brand" href="index.html" aria-label="MedRig course library"><span class="monogram" aria-hidden="true">M</span>MedRig</a>
+    <nav class="rooms" aria-label="Main navigation"><a href="index.html">Courses</a><a href="MedRig-Atlas.html" aria-current="page">Anatomy atlas</a></nav>
     <button class="source-link" id="open-sources" type="button">Sources</button>
   </div>
 </header>
 <main class="page">
+  <a id="return-course" class="return-course" href="index.html" hidden></a>
   <div class="intro">
-    <div><h1 id="room-title">Study Room</h1><p id="room-deck">Study a body system, then isolate its structures in 3D.</p></div>
+    <div><h1 id="room-title">Anatomy atlas</h1><p id="room-deck">Explore each reference body by system, surface or structure.</p></div>
     <fieldset class="reference"><legend>Reference model</legend><div><button id="female" type="button" aria-pressed="true">Female</button><button id="male" type="button" aria-pressed="false">Male</button></div></fieldset>
   </div>
-  <details class="notes" id="global-curriculum" open><summary>Global Medical Curriculum</summary>
-  <div class="gallery-filters" style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0">
-    <label>Browse by<select id="curr-mode"><option>All topics</option><option>Subject areas</option><option>Organ systems</option><option>Master disciplines</option></select></label>
-    <label>Category<select id="curr-group"></select></label><label>Index<select id="curr-filter"></select></label>
-    <label>Find a topic<input type="search" id="curr-search" placeholder="Search lesson titles"></label>
-  </div><label>Lesson <select id="curr-topic" style="max-width:100%"></select></label> <small id="curr-count" role="status"></small>
-  <article id="curr-body" aria-live="polite"></article></details>
   <div class="workspace">
     <section class="studio" id="studio" aria-labelledby="view-title">
       <div class="stagehead"><div><p class="kicker" id="reference-label">Female reference</p><h2 id="view-title">Layered dissection</h2></div>
@@ -49,13 +44,10 @@
         <label id="question-field">Practice question<select id="question-number"></select></label>
         <div id="lesson-text"></div>
       </div>
-      <div id="atlas-controls" hidden><div class="panel-head"><h2>Model guide</h2></div><p id="coverage"></p><dl id="stats"></dl><button id="enter-study" class="primary">Open Study Room</button></div>
+      <div id="atlas-controls" hidden><div class="panel-head"><h2>Model guide</h2></div><p id="coverage"></p><dl id="stats"></dl></div>
       <section class="landmark-block"><h3 id="landmark-title">Landmarks</h3><div id="landmarks"></div></section>
     </aside>
   </div>
-<details id="physiology" class="notes"><summary>MBBS physiology · systems and processes</summary><iframe title="MBBS physiology study guide" loading="lazy" style="width:100%;height:490px;border:0" srcdoc="@@PHYSIOLOGY@@"></iframe></details>
-<details id="science-lab" class="notes"><summary>Punnett square, protein synthesis and enzyme activity</summary><iframe title="Genetics and biochemistry lab" loading="lazy" style="width:100%;height:555px;border:0" srcdoc="@@ACTIVITIES@@"></iframe></details>
-<details id="division" class="notes"><summary>Mitosis and meiosis models</summary><iframe title="Step through mitosis and meiosis" loading="lazy" style="width:100%;height:510px;border:0" srcdoc="@@DIVISION@@"></iframe></details>
   <section id="quiz" class="quiz" hidden><div><p class="kicker">Active recall</p><h2 id="quiz-q"></h2></div><div><div id="quiz-options"></div><p id="quiz-response" role="status"></p></div></section>
   <section class="gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="gallery-top"><div><h2 id="gallery-title">Structure index</h2><p id="gallery-count" aria-live="polite"></p></div>
@@ -82,6 +74,7 @@
 <script>@@GEOMETRY@@</script>
 <script>@@RENDERER@@</script>
 <script>@@LESSONS@@</script>
+<script>@@COURSES@@</script>
 <script>@@APP@@</script>
-<script>@@CURRICULUM@@</script>
+
 </body></html>
