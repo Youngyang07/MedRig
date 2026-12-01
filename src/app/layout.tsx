@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { Archivo, Newsreader } from "next/font/google";
+
+import { SiteNav } from "@/components/ui/SiteNav";
+import "./globals.css";
+
+/**
+ * Two voices. Newsreader is the textbook — it carries headings, area
+ * names and anything being taught. Archivo is the instrument — every
+ * number, count and control, with the even numerals a revision queue
+ * needs so figures line up down a column.
+ */
+const sans = Archivo({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+const serif = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "MedRig — Interactive Human Anatomy & Physiology",
+    template: "%s · MedRig",
+  },
+  description:
+    "An interactive 3D human anatomy and physiology atlas for high school, nursing and MBBS students. Explore body systems, walk through physiological processes, and test yourself at your own level.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${sans.variable} ${serif.variable} h-full antialiased`}
+    >
+      <body
+        className="flex min-h-full flex-col"
+        style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
+      >
+        <SiteNav />
+        <main className="flex-1">{children}</main>
+        <footer className="border-t border-slate-200 px-4 py-6 dark:border-slate-800">
+          <div className="mx-auto max-w-7xl space-y-1 text-xs text-slate-500 dark:text-slate-400">
+            <p>
+              <strong className="font-semibold text-slate-600 dark:text-slate-300">
+                For study only.
+              </strong>{" "}
+              MedRig is an educational tool. It is not a clinical reference and must
+              not be used to diagnose or treat anyone. Always check your prescribed
+              textbook and your institution&apos;s protocols.
+            </p>
+            <p>
+              3D anatomy is derived from{" "}
+              <a
+                href="https://lifesciencedb.jp/bp3d/"
+                className="underline hover:text-slate-700 dark:hover:text-slate-300"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                BodyParts3D
+              </a>
+              , &copy; The Database Center for Life Science, licensed{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                className="underline hover:text-slate-700 dark:hover:text-slate-300"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                CC BY 4.0
+              </a>
+              . Structures the model does not yet include are drawn as approximate
+              shapes and labelled as such.
+            </p>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}
