@@ -89,6 +89,7 @@ export const NAV = [
   { href: './muscles.html', label: 'Muscles & Exercises', id: 'muscles' },
   { href: './learn.html', label: 'Learn', id: 'learn' },
   { href: './spot.html', label: 'Spot It', id: 'spot' },
+  { href: './MedRig-Study-Room.html', label: 'Study Room', id: 'room' },
 ];
 
 export function renderTopbar(current, extra = '') {

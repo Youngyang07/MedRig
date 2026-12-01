@@ -26,6 +26,10 @@ Male and female models · 15 organ systems · a 3,900-structure Deep Atlas · mu
 ![Structure inspector](docs/screenshots/inspect.png)
 ![Knee close-up](docs/screenshots/region-knee.png)
 
+## Shared Study Room
+
+`MedRig-Study-Room.html` is the self-contained study room with the physiology curriculum, interactive lessons and male/female organ views. It is served from `public/` at `/MedRig-Study-Room.html`; downloadable models are at `/MedRig-Male.glb` and `/MedRig-Female.glb`. Rebuild it with the scripts in `atlas/` (`prepare.cjs`, then `bundle.cjs`), which read the classic pages in `public/classic/` and write into `public/`.
+
 ## Classic single-file version
 
 The earlier single-file MedRig atlas (male and female) is kept in [public/classic/](public/classic/index.html). Once deployed it is at `/classic/` on the site, and each file also works offline when opened directly.
