@@ -12,13 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // The GitHub Pages site merged in from the other history. It is
-    // hand-written browser JS and CommonJS build scripts, not part of the
-    // Next app, so the app's TypeScript rules do not apply to it.
-    "atlas/**",
-    // The site's own Node test suite, CommonJS by design. Scoped to .cjs so
-    // any future TypeScript tests in tests/ are still linted.
-    "tests/**/*.cjs",
   ]),
 ]);
 
