@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eff2e9">
+<title>MedRig · Anatomy Study Room</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topinner">
+    <a class="brand" href="?room=study" aria-label="MedRig Study Room"><span class="monogram" aria-hidden="true">M</span>MedRig</a>
+    <nav class="rooms" aria-label="Workspace"><button id="nav-atlas" type="button">Anatomy atlas</button><button id="nav-study" type="button" aria-current="page">Study Room</button></nav>
+    <button class="source-link" id="open-sources" type="button">Sources</button>
+  </div>
+</header>
+<main class="page">
+  <div class="intro">
+    <div><h1 id="room-title">Study Room</h1><p id="room-deck">Study a body system, then isolate its structures in 3D.</p></div>
+    <fieldset class="reference"><legend>Reference model</legend><div><button id="female" type="button" aria-pressed="true">Female</button><button id="male" type="button" aria-pressed="false">Male</button></div></fieldset>
+  </div>
+  <details class="notes" id="global-curriculum" open><summary>Global Medical Curriculum</summary>
+  <div class="gallery-filters" style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0">
+    <label>Browse by<select id="curr-mode"><option>All topics</option><option>Subject areas</option><option>Organ systems</option><option>Master disciplines</option></select></label>
+    <label>Category<select id="curr-group"></select></label><label>Index<select id="curr-filter"></select></label>
+    <label>Find a topic<input type="search" id="curr-search" placeholder="Search lesson titles"></label>
+  </div><label>Lesson <select id="curr-topic" style="max-width:100%"></select></label> <small id="curr-count" role="status"></small>
+  <article id="curr-body" aria-live="polite"></article></details>
+  <div class="workspace">
+    <section class="studio" id="studio" aria-labelledby="view-title">
+      <div class="stagehead"><div><p class="kicker" id="reference-label">Female reference</p><h2 id="view-title">Layered dissection</h2></div>
+      <label class="orientation">Orientation<select id="orientation"><option value="anterior">Anterior</option><option value="posterior">Posterior</option><option value="left">Left lateral</option><option value="right">Right lateral</option><option value="oblique">Oblique</option><option value="custom" hidden>Custom</option></select></label></div>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="3D anatomy. Drag or use arrow keys to rotate. Shift-drag to pan. Plus and minus zoom. Home resets." aria-describedby="gesture-hint">
+        <canvas id="gpu" aria-label="Interactive anatomical surfaces"></canvas><canvas id="software" hidden aria-label="Interactive anatomical surfaces"></canvas>
+        <img id="poster" src="@@FIRST_POSTER@@" alt="Anterior dissection of the female reference model">
+        <div class="load-state" id="loading" role="status">Opening the female model…</div>
+      </div>
+      <div class="stagefoot">
+        <span id="stage-count" aria-live="polite"></span>
+        <div class="tools"><button id="smaller" aria-label="Zoom out" title="Zoom out">−</button><button id="larger" aria-label="Zoom in" title="Zoom in">+</button><button id="fit" title="Restore the default camera">Reset view</button><button id="save-render" title="Download a PNG with a 3,840-pixel long edge">Save 4K PNG</button></div>
+      </div>
+      <div class="model-controls"><label>3D organ<select id="organ-picker" aria-label="Choose an organ to explore"></select></label><label>System or view<select id="layer"></select></label><div class="selection"><span class="field-title">Selected structure</span><div id="selected-name">Select a surface or a gallery card.</div><small id="selected-meta"></small></div><button id="isolate" disabled>Isolate</button><button id="context" disabled>Show context</button></div>
+      <p class="hint" id="gesture-hint">Drag to rotate · Shift-drag to pan · Scroll to zoom</p>
+    </section>
+    <aside class="panel" aria-label="Study and exploration controls">
+      <div id="study-controls">
+        <div class="panel-head"><h2>Study guide</h2></div>
+        <label>Lesson<select id="topic"></select></label>
+        <label id="question-field">Practice question<select id="question-number"></select></label>
+        <div id="lesson-text"></div>
+      </div>
+      <div id="atlas-controls" hidden><div class="panel-head"><h2>Model guide</h2></div><p id="coverage"></p><dl id="stats"></dl><button id="enter-study" class="primary">Open Study Room</button></div>
+      <section class="landmark-block"><h3 id="landmark-title">Landmarks</h3><div id="landmarks"></div></section>
+    </aside>
+  </div>
+<details id="physiology" class="notes"><summary>MBBS physiology · systems and processes</summary><iframe title="MBBS physiology study guide" loading="lazy" style="width:100%;height:490px;border:0" srcdoc="@@PHYSIOLOGY@@"></iframe></details>
+<details id="science-lab" class="notes"><summary>Punnett square, protein synthesis and enzyme activity</summary><iframe title="Genetics and biochemistry lab" loading="lazy" style="width:100%;height:555px;border:0" srcdoc="@@ACTIVITIES@@"></iframe></details>
+<details id="division" class="notes"><summary>Mitosis and meiosis models</summary><iframe title="Step through mitosis and meiosis" loading="lazy" style="width:100%;height:510px;border:0" srcdoc="@@DIVISION@@"></iframe></details>
+  <section id="quiz" class="quiz" hidden><div><p class="kicker">Active recall</p><h2 id="quiz-q"></h2></div><div><div id="quiz-options"></div><p id="quiz-response" role="status"></p></div></section>
+  <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-top"><div><h2 id="gallery-title">Structure index</h2><p id="gallery-count" aria-live="polite"></p></div>
+    <div class="gallery-filters"><label>System<select id="index-filter"></select></label><label>Find a structure<input id="search" type="search" placeholder="Search by name or mesh ID" autocomplete="off"></label></div></div>
+    <div id="cards"></div><p id="empty" hidden>No structures match this search.</p>
+    <div class="paging"><button id="previous">Previous</button><span id="page-number" aria-live="polite"></span><button id="next">Next</button></div>
+  </section>
+  <details id="schematics" class="notes"><summary>Teaching schematics</summary><p>Explore the original MedRig organ, tissue and cell diagrams.</p><div id="schematic-frame"></div></details>
+  <details id="sources" class="notes"><summary>Sources and model coverage</summary>
+    <div class="source-grid">
+      <div><h3>Female reference</h3><p>Kristen Browne and Heidi Schlehlein, HuBMAP Human Reference Atlas, using the U.S. National Library of Medicine Visible Human Project. The model also includes fitted BodyParts3D bones and cartilage and lower-limb muscle surfaces from Andreassen et al. (2023). Skeletal and muscular coverage is partial. The pregnancy reference contains eight placental and umbilical surfaces.</p><p><a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP 3D reference library</a> · <a href="https://doi.org/10.1038/s41597-022-01905-2" target="_blank" rel="noopener">Lower-limb geometry</a></p></div>
+      <div><h3>Male reference</h3><p>BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. The male reference includes 2,234 individually indexed surfaces. Several surfaces can represent parts of one anatomical concept.</p><p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D attribution and license</a></p></div>
+      <div><h3>MedRig renderings</h3><p>Human Atlas prepared the source meshes. MedRig uses the packaged geometry at its supplied resolution, groups and colors the surfaces, and generates each gallery image from its corresponding mesh. Some source groups have been adjusted for display. Each GLB retains the original mesh and concept identifiers. The female GLB stores the pregnancy reference as a second scene.</p><p><a href="https://github.com/slorksmo/Human-Atlas/blob/main/public/ATTRIBUTION.md" target="_blank" rel="noopener">Full sources and adaptations</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></div>
+      <div><h3>Study material</h3><p>Each lesson links to the selected reference body and includes practice questions for everyone. The tissue and cell diagrams are shared teaching schematics.</p><p><a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">OpenStax Anatomy and Physiology 2e</a></p></div>
+    </div>
+  </details>
+</main>
+<footer>MedRig <span>Human anatomy reference</span></footer>
+<noscript><p>Enable JavaScript to interact with the anatomy models in this file.</p></noscript>
+<script type="application/json" id="core-lessons">@@CORE_LESSONS@@</script>
+<script type="application/json" id="schematic-doc">@@SCHEMATIC@@</script>
+@@ASSETS@@
+<script>@@INFLATE@@</script>
+<script>@@GEOMETRY@@</script>
+<script>@@RENDERER@@</script>
+<script>@@LESSONS@@</script>
+<script>@@APP@@</script>
+<script>@@CURRICULUM@@</script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Genetics and biochemistry lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#f5f4eb;color:#183d39;font:16px/1.45 system-ui}h2{font:26px Georgia;margin:14px 0 8px}p{margin:8px 0}select,button,input{font:inherit;color:inherit}select,button{padding:6px 10px;border:1px solid #91a69a;background:white;border-radius:5px}label{display:inline-block;margin:4px}table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid #97aba2;padding:5px;text-align:center}th{background:#dfebe3}output{display:block;font-weight:600;margin:10px 0}svg{max-width:100%;height:160px;background:white}button{cursor:pointer}
+</style>
+<label>Activity <select id="activity"><option value="cross">Punnett square</option><option value="translate">DNA → RNA → protein</option><option value="enzyme">Enzyme activity</option></select></label>
+<section id="cross"><h2>Predict an inheritance pattern</h2><p>For a simple autosomal recessive trait, Aa is a carrier and aa expresses the trait. Choose each parent’s genotype, predict the chance of aa, then fill each box with one allele from each parent.</p>
+<label>Parent 1 <select id="p1"></select></label><label>Parent 2 <select id="p2"></select></label><label>Chance of aa <select id="prediction"><option value="">Predict…</option><option>0%</option><option>25%</option><option>50%</option><option>75%</option><option>100%</option></select></label>
+<table aria-label="Parent 1 alleles across the columns and parent 2 alleles down the rows"><thead id="columns"></thead><tbody id="rows"></tbody></table>
+<button id="check">Check my work</button> <button id="reveal">Reveal answer</button><output id="result" aria-live="polite"></output>
+<p><strong>Teach-back</strong> For Aa × Aa, how would you explain to a family why one affected child leaves the chance for the next pregnancy at one in four?</p></section>
+<section id="translate" hidden><h2>Change one DNA base</h2><p>This short coding-strand example starts at ATG and ends at TAA. Edit the middle codon, then follow the change into messenger RNA and the peptide.</p>
+<label>Position in middle codon <select id="position"><option>1</option><option>2</option><option selected>3</option></select></label><label>New base <select id="base"></select></label>
+<table><tbody><tr><th>Coding DNA (5′ → 3′)</th><td id="dna"></td></tr><tr><th>mRNA (5′ → 3′)</th><td id="rna"></td></tr><tr><th>Peptide (N → C)</th><td id="peptide"></td></tr></tbody></table><output id="effect" aria-live="polite"></output><p>Each edit is compared with the original middle codon GAA, which specifies glutamate. A stop codon ends translation.</p></section>
+<section id="enzyme" hidden><h2>When does an enzyme run out of capacity?</h2><p>Keep enzyme amount constant. Predict what happens when substrate increases from 1 to 2 mM, then move the slider to test it.</p>
+<label>My prediction <select id="rateGuess"><option value="">Choose…</option><option>Rate doubles</option><option>Rate rises by less than double</option><option>Rate stays constant</option></select></label><br>
+<label>Substrate (mM) <input type="range" id="substrate" min="0" max="20" step="0.5" value="1"></label>
+<output id="rate"></output><svg viewBox="0 0 310 130" role="img" aria-label="Reaction rate rises steeply at low substrate concentrations and approaches a maximum"><path d="M32 12V104H300" fill="none" stroke="#415e55"/><path d="M32 18H294" stroke="#82978d" stroke-dasharray="3 4"/><text x="2" y="22" font-size="10">100</text><text x="18" y="107" font-size="10">0</text><text x="99" y="124" font-size="11">Substrate (0–20 mM)</text><path id="curve" fill="none" stroke="#32705f" stroke-width="3"/><circle id="point" r="5" fill="#a24821"/></svg>
+<p id="interpret" aria-live="polite"></p><p>This example uses Michaelis–Menten kinetics with a maximum initial rate of 100 µmol/min and Kₘ of 2 mM. At high substrate concentrations, most active sites are occupied.</p></section>
+<script>
+const el=id=>document.getElementById(id);
+el('activity').onchange=()=>{for(const section of document.querySelectorAll('section'))section.hidden=section.id!==el('activity').value};
+const genotypes=['AA','Aa','aa'];
+function fill(select,options){select.replaceChildren(...options.map(value=>new Option(value,value)))}
+for(const id of ['p1','p2']){fill(el(id),genotypes);el(id).value='Aa';el(id).onchange=resetCross}
+let expected=[],shown=false;
+function clearAnswer(){shown=false;el('reveal').textContent='Reveal answer';el('result').textContent=''}
+function resetCross(){
+ const across=el('p1').value.split(''),down=el('p2').value.split('');
+ expected=[];clearAnswer();el('prediction').value='';el('columns').innerHTML='<tr><th>↓ P2 / P1 →</th>'+across.map(a=>'<th scope="col">'+a+'</th>').join('')+'</tr>';
+ el('rows').replaceChildren();
+ down.forEach((a,i)=>{const row=el('rows').insertRow();const head=document.createElement('th');head.scope='row';head.textContent=a;row.append(head);
+ across.forEach((b,j)=>{expected.push([a,b].sort().join(''));const select=document.createElement('select');fill(select,['',...genotypes]);select.setAttribute('aria-label','Genotype row '+(i+1)+', column '+(j+1));select.onchange=clearAnswer;row.insertCell().append(select)})});
+}
+const percent=g=>expected.filter(x=>x===g).length*25+'%';
+el('prediction').onchange=clearAnswer;
+el('check').onclick=()=>{clearAnswer();const answers=[...el('rows').querySelectorAll('select')].map(x=>x.value);if(answers.includes('')||!el('prediction').value){el('result').textContent='Choose a prediction and fill all four boxes first.';return}
+ el('result').textContent=answers.filter((v,i)=>v===expected[i]).length+' of 4 boxes correct. '+(el('prediction').value===percent('aa')?'Your probability is correct.':'Recount the aa boxes out of four equally likely outcomes.')};
+el('reveal').onclick=()=>{if(shown){clearAnswer();return}shown=true;el('reveal').textContent='Hide answer';el('result').textContent='Rows from left to right: '+expected.slice(0,2).join(', ')+' / '+expected.slice(2).join(', ')+'. '+genotypes.map(g=>g+' '+percent(g)).join(' · ')+'. Each box represents one equally likely pairing of parental alleles.'};
+resetCross();
+const products={GAA:'Glu',GAG:'Glu',GAC:'Asp',GAT:'Asp',AAA:'Lys',CAA:'Gln',TAA:'Stop',GCA:'Ala',GGA:'Gly',GTA:'Val'};
+fill(el('base'),['A','C','G','T']);
+function translate(){const bases=[...'GAA'];bases[Number(el('position').value)-1]=el('base').value;const codon=bases.join(''),amino=products[codon];
+ el('dna').textContent='ATG '+codon+' TAA';el('rna').textContent=el('dna').textContent.replaceAll('T','U');el('peptide').textContent=amino==='Stop'?'Met':'Met – '+amino;
+ el('effect').textContent=codon==='GAA'?'Original sequence.':amino==='Glu'?'Synonymous change. The peptide sequence stays the same.':amino==='Stop'?'Nonsense change. Translation stops after methionine.':'Missense change. '+amino+' replaces Glu in the peptide.'}
+el('position').onchange=()=>{el('base').value='GAA'[Number(el('position').value)-1];translate()};el('base').onchange=translate;translate();
+const speed=s=>100*s/(2+s),x=s=>32+13*s,y=v=>104-.86*v;
+el('curve').setAttribute('d',Array.from({length:101},(_,i)=>(i?'L':'M')+x(i/5)+' '+y(speed(i/5))).join(' '));
+function rate(){const s=Number(el('substrate').value),v=speed(s);el('point').setAttribute('cx',x(s));el('point').setAttribute('cy',y(v));el('rate').textContent=s+' mM · Initial rate '+v.toFixed(1)+' µmol/min';
+ el('interpret').textContent=s===2&&el('rateGuess').value?(el('rateGuess').selectedIndex===2?'Correct. ':'Compare the two rates. ')+'The rate rises from 33.3 to 50.0 µmol/min, a 50% increase.':''}
+el('substrate').oninput=rate;el('rateGuess').onchange=rate;rate();
+</script></html>

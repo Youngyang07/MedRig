@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedRig Anatomy Atlas</title>
+<style>
+body{max-width:670px;margin:10vh auto;padding:20px;color:#173d37;background:#f4f4ec;font:16px/1.5 system-ui}
+h1{font:42px Georgia}a{color:inherit}nav{display:grid;gap:10px}
+</style>
+</head>
+<body>
+<h1>MedRig Anatomy Atlas</h1>
+<nav aria-label="Open MedRig">
+  <a href="MedRig-Study-Room.html?room=study">Open the shared Study Room</a>
+  <a href="MedRig-Study-Room.html?room=atlas&amp;body=female">Female anatomy model</a>
+  <a href="MedRig-Study-Room.html?room=atlas&amp;body=male">Male anatomy model</a>
+</nav>
+<script>
+const target=new URL('MedRig-Study-Room.html',location.href);
+target.search=location.search;target.hash=location.hash;
+if(!target.searchParams.has('room')) target.searchParams.set('room',target.searchParams.has('body')?'atlas':'study');
+location.replace(target.href);
+</script>
+</body></html>
