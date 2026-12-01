@@ -10,15 +10,7 @@ export const metadata: Metadata = {
 
 export default function DashboardPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6">
-      <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-          Learning dashboard
-        </h1>
-        <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-          Everything you study, in one place.
-        </p>
-      </div>
+    <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
       <Dashboard />
     </div>
   );

@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Newsreader } from "next/font/google";
 
 import { SiteNav } from "@/components/ui/SiteNav";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+/**
+ * Two voices. Newsreader is the textbook — it carries headings, area
+ * names and anything being taught. Archivo is the instrument — every
+ * number, count and control, with the even numerals a revision queue
+ * needs so figures line up down a column.
+ */
+const sans = Archivo({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+const serif = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
 
 export const metadata: Metadata = {
   title: {
@@ -20,9 +34,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <body
+        className="flex min-h-full flex-col"
+        style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
+      >
         <SiteNav />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-slate-200 px-4 py-6 dark:border-slate-800">

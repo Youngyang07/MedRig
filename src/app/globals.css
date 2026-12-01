@@ -24,3 +24,49 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* --------------------------------------------------------------------------
+   MedRig type and surface tokens.
+
+   Two families: Newsreader for anything being taught, Archivo for anything
+   being measured. The paper is a cool near-white rather than a cream, so the
+   body-system colours the app already uses stay the only warmth on screen.
+   -------------------------------------------------------------------------- */
+:root {
+  --font-body: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+
+  --paper: #fcfcfa;
+  --ink: #14191b;
+  --muted: #5a6670;
+  --rule: #e2e6e4;
+  --accent: #0e7c6b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1416;
+    --ink: #e9edeb;
+    --muted: #93a0a3;
+    --rule: #222d30;
+    --accent: #3fb8a0;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f1416;
+  --ink: #e9edeb;
+  --muted: #93a0a3;
+  --rule: #222d30;
+  --accent: #3fb8a0;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
