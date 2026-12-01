@@ -1,0 +1,42 @@
+name: Prepare MedRig organ publication
+on:
+  push:
+    branches: [render-anatomy-ed931378]
+    paths:
+      - '.github/workflows/prepare-medrig-organs.yml'
+      - '.github/medrig-build/**'
+      - 'anatomy/*.cjs'
+      - 'anatomy/*.js'
+      - 'anatomy/*.json'
+      - 'anatomy/index.html'
+      - 'atlas/app.js'
+      - 'atlas/layout.html'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install rendering and browser dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/medrig-deps" --no-save --no-package-lock sharp@0.34.5 playwright-core@1.56.1
+          echo "NODE_PATH=$RUNNER_TEMP/medrig-deps/node_modules" >> "$GITHUB_ENV"
+      - name: Check course routes
+        run: node --test tests/courses.test.cjs
+      - name: Render every organ from the reference bodies
+        run: node anatomy/build.cjs
+      - name: Verify the 122 models, images and browser routes
+        run: node .github/medrig-build/check.cjs
+      - name: Stage the verified static site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- MedRig-Atlas.html anatomy/catalog.js anatomy/female anatomy/male
+          git commit -m 'Build and verify 122 printable organ renders and interactive 3D models'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

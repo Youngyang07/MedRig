@@ -1,0 +1,1127 @@
+{
+  "source": "https://github.com/slorksmo/Human-Atlas/tree/5bb5713aab18d7fe9380c3339eb09f173491ea06/public/models",
+  "organs": [
+    {
+      "id": "heart", "name": "Heart", "system": "Cardiovascular",
+      "female": {
+        "concepts": ["HRA:heart","HRA:cardiac_vein"],
+        "meshes": [
+          "HRAF0615", "HRAF0616", "HRAF0617", "HRAF0618", "HRAF0619", "HRAF0620", "HRAF0621", "HRAF0622", "HRAF0623", "HRAF0624", "HRAF0625", "HRAF0626",
+          "HRAF0627", "HRAF0628", "HRAF0706", "HRAF0707", "HRAF0708", "HRAF0709", "HRAF0710", "HRAF0711", "HRAF0712", "HRAF0713"
+        ],
+        "coverage": "Chambers, septum, valves, papillary muscles and cardiac veins."
+      },
+      "male": {
+        "concepts": ["FMA7088"],
+        "meshes": [
+          "FJ2417", "FJ2418", "FJ2419", "FJ2420", "FJ2421", "FJ2422", "FJ2423", "FJ2424", "FJ2425", "FJ2426", "FJ2427", "FJ2428",
+          "FJ2429", "FJ2430", "FJ2431", "FJ2432", "FJ2433", "FJ2434", "FJ2435", "FJ2436", "FJ2437", "FJ2438", "FJ2439", "FJ2631",
+          "FJ2632", "FJ2633", "FJ2634", "FJ2635", "FJ2636", "FJ2637", "FJ2638", "FJ2639", "FJ2640", "FJ2641", "FJ2642", "FJ2643",
+          "FJ2644", "FJ2645", "FJ2646", "FJ2647", "FJ2648", "FJ2649", "FJ2650", "FJ2651", "FJ2652", "FJ2653", "FJ2654", "FJ2655",
+          "FJ2656", "FJ2667", "FJ2668", "FJ2670", "FJ2671", "FJ2672", "FJ2673", "FJ2674", "FJ2675", "FJ2676", "FJ2677", "FJ2692",
+          "FJ2693", "FJ2694", "FJ2695", "FJ2696", "FJ2697", "FJ2698", "FJ2699", "FJ2700", "FJ2714", "FJ2715", "FJ2716", "FJ2717",
+          "FJ2718", "FJ2719", "FJ2720", "FJ2721", "FJ2722", "FJ2723", "FJ2724", "FJ2727", "FJ2728", "FJ2729", "FJ2731", "FJ2737"
+        ],
+        "coverage": "Chambers, myocardium, valves and coronary vessels."
+      }
+    },
+    {
+      "id": "aorta", "name": "Aorta", "system": "Cardiovascular",
+      "female": {
+        "concepts": ["HRA:aorta"],
+        "meshes": [
+          "HRAF0729", "HRAF0730", "HRAF0731", "HRAF0732", "HRAF0733", "HRAF0734", "HRAF0735", "HRAF0736", "HRAF0737", "HRAF0738"
+        ],
+        "coverage": "Arch, ascending and descending segments, and the modeled arch branches."
+      },
+      "male": {
+        "concepts": ["FMA3734"],
+        "meshes": [
+          "FJ1931", "FJ1932", "FJ3411", "FJ3413", "FJ3427"
+        ]
+      }
+    },
+    {
+      "id": "brain", "name": "Brain", "system": "Nervous",
+      "female": {
+        "concepts": ["HRA:brain"],
+        "meshes": [
+          "HRAF0070", "HRAF0071", "HRAF0072", "HRAF0073", "HRAF0074", "HRAF0075", "HRAF0076", "HRAF0077", "HRAF0078", "HRAF0079", "HRAF0080", "HRAF0081",
+          "HRAF0082", "HRAF0083", "HRAF0084", "HRAF0085", "HRAF0086", "HRAF0087", "HRAF0088", "HRAF0089", "HRAF0090", "HRAF0091", "HRAF0092", "HRAF0093",
+          "HRAF0094", "HRAF0095", "HRAF0096", "HRAF0097", "HRAF0098", "HRAF0099", "HRAF0100", "HRAF0101", "HRAF0102", "HRAF0103", "HRAF0104", "HRAF0105",
+          "HRAF0106", "HRAF0107", "HRAF0108", "HRAF0109", "HRAF0110", "HRAF0111", "HRAF0112", "HRAF0113", "HRAF0114", "HRAF0115", "HRAF0116", "HRAF0117",
+          "HRAF0118", "HRAF0119", "HRAF0120", "HRAF0121", "HRAF0122", "HRAF0123", "HRAF0124", "HRAF0125", "HRAF0126", "HRAF0127", "HRAF0128", "HRAF0129",
+          "HRAF0130", "HRAF0131", "HRAF0132", "HRAF0133", "HRAF0134", "HRAF0135", "HRAF0136", "HRAF0137", "HRAF0138", "HRAF0139", "HRAF0140", "HRAF0141",
+          "HRAF0142", "HRAF0143", "HRAF0144", "HRAF0145", "HRAF0146", "HRAF0147", "HRAF0148", "HRAF0149", "HRAF0150", "HRAF0151", "HRAF0152", "HRAF0153",
+          "HRAF0154", "HRAF0155", "HRAF0156", "HRAF0157", "HRAF0158", "HRAF0159", "HRAF0160", "HRAF0161", "HRAF0162", "HRAF0163", "HRAF0164", "HRAF0165",
+          "HRAF0166", "HRAF0167", "HRAF0168", "HRAF0169", "HRAF0170", "HRAF0171", "HRAF0172", "HRAF0173", "HRAF0174", "HRAF0175", "HRAF0176", "HRAF0177",
+          "HRAF0178", "HRAF0179", "HRAF0180", "HRAF0181", "HRAF0182", "HRAF0183", "HRAF0184", "HRAF0185", "HRAF0186", "HRAF0187", "HRAF0188", "HRAF0189",
+          "HRAF0190", "HRAF0191", "HRAF0192", "HRAF0193", "HRAF0194", "HRAF0195", "HRAF0196", "HRAF0197", "HRAF0198", "HRAF0199", "HRAF0200", "HRAF0201",
+          "HRAF0202", "HRAF0203", "HRAF0204", "HRAF0205", "HRAF0206", "HRAF0207", "HRAF0208", "HRAF0209", "HRAF0210", "HRAF0211", "HRAF0212", "HRAF0213",
+          "HRAF0214", "HRAF0215", "HRAF0216", "HRAF0217", "HRAF0218", "HRAF0219", "HRAF0220", "HRAF0221", "HRAF0222", "HRAF0223", "HRAF0224", "HRAF0225",
+          "HRAF0226", "HRAF0227", "HRAF0228", "HRAF0229", "HRAF0230", "HRAF0231", "HRAF0232", "HRAF0233", "HRAF0234", "HRAF0235", "HRAF0236", "HRAF0237",
+          "HRAF0238", "HRAF0239", "HRAF0240", "HRAF0241", "HRAF0242", "HRAF0243", "HRAF0244", "HRAF0245", "HRAF0246", "HRAF0247", "HRAF0248", "HRAF0249",
+          "HRAF0250", "HRAF0251", "HRAF0252", "HRAF0253", "HRAF0254", "HRAF0255", "HRAF0256", "HRAF0257", "HRAF0258", "HRAF0259", "HRAF0260", "HRAF0261",
+          "HRAF0262", "HRAF0263", "HRAF0264", "HRAF0265", "HRAF0266", "HRAF0267", "HRAF0268", "HRAF0269", "HRAF0270", "HRAF0271", "HRAF0272", "HRAF0273",
+          "HRAF0274", "HRAF0275", "HRAF0276", "HRAF0277", "HRAF0278", "HRAF0279", "HRAF0280", "HRAF0281", "HRAF0282", "HRAF0283", "HRAF0284", "HRAF0285",
+          "HRAF0286", "HRAF0287", "HRAF0288", "HRAF0289", "HRAF0290", "HRAF0291", "HRAF0292", "HRAF0293", "HRAF0294", "HRAF0295", "HRAF0296", "HRAF0297",
+          "HRAF0298", "HRAF0299", "HRAF0300", "HRAF0301", "HRAF0302", "HRAF0303", "HRAF0304", "HRAF0305", "HRAF0306", "HRAF0307", "HRAF0308", "HRAF0309",
+          "HRAF0310", "HRAF0311", "HRAF0312", "HRAF0313", "HRAF0314", "HRAF0315", "HRAF0316", "HRAF0317", "HRAF0318", "HRAF0319", "HRAF0320", "HRAF0321",
+          "HRAF0322", "HRAF0323", "HRAF0324", "HRAF0325", "HRAF0326", "HRAF0327", "HRAF0328", "HRAF0329", "HRAF0330", "HRAF0331", "HRAF0332", "HRAF0333",
+          "HRAF0334", "HRAF0335", "HRAF0336", "HRAF0337", "HRAF0338", "HRAF0339", "HRAF0340", "HRAF0341", "HRAF0342", "HRAF0343", "HRAF0344", "HRAF0345",
+          "HRAF0346", "HRAF0347", "HRAF0348", "HRAF0349", "HRAF0350", "HRAF0351", "HRAF0352"
+        ],
+        "coverage": "Cerebral hemispheres, brainstem, cerebellar structures and ventricles."
+      },
+      "male": {
+        "concepts": ["FMA50801","FMA79876","FMA61992","FMA67687"],
+        "meshes": [
+          "FJ1730", "FJ1731", "FJ1732", "FJ1733", "FJ1734", "FJ1735", "FJ1736", "FJ1738", "FJ1739", "FJ1740", "FJ1741", "FJ1742",
+          "FJ1743", "FJ1744", "FJ1745", "FJ1746", "FJ1747", "FJ1748", "FJ1749", "FJ1750", "FJ1751", "FJ1753", "FJ1754", "FJ1755",
+          "FJ1756", "FJ1757", "FJ1758", "FJ1759", "FJ1760", "FJ1761", "FJ1762", "FJ1763", "FJ1764", "FJ1766", "FJ1767", "FJ1768",
+          "FJ1769", "FJ1770", "FJ1771", "FJ1773", "FJ1774", "FJ1775", "FJ1776", "FJ1777", "FJ1778", "FJ1779", "FJ1780", "FJ1781",
+          "FJ1782", "FJ1783", "FJ1784", "FJ1785", "FJ1786", "FJ1787", "FJ1788", "FJ1789", "FJ1790", "FJ1791", "FJ1792", "FJ1793",
+          "FJ1794", "FJ1795", "FJ1797", "FJ1798", "FJ1799", "FJ1800", "FJ1801", "FJ1802", "FJ1803", "FJ1804", "FJ1805", "FJ1806",
+          "FJ1807", "FJ1808", "FJ1809", "FJ1810", "FJ1811", "FJ1812", "FJ1813", "FJ1814", "FJ1815", "FJ1816", "FJ1816M", "FJ1817",
+          "FJ1818", "FJ1820", "FJ1821", "FJ1822", "FJ1823", "FJ1824", "FJ1825", "FJ1826", "FJ1827", "FJ1828", "FJ1829", "FJ1830",
+          "FJ1831", "FJ1832", "FJ1833", "FJ1834", "FJ1835", "FJ1836", "FJ1837", "FJ1838", "FJ1839", "FJ1840", "FJ1841", "FJ1842"
+        ],
+        "coverage": "Cerebral, cerebellar and brainstem structures with the modeled ventricular spaces."
+      }
+    },
+    {
+      "id": "spinal-cord", "name": "Spinal cord", "system": "Nervous",
+      "female": {
+        "concepts": ["HRA:spinal_cord"],
+        "meshes": [
+          "HRAF0353", "HRAF0354", "HRAF0355", "HRAF0356", "HRAF0357", "HRAF0358", "HRAF0359", "HRAF0360", "HRAF0361", "HRAF0362", "HRAF0363", "HRAF0364",
+          "HRAF0365", "HRAF0366", "HRAF0367", "HRAF0368", "HRAF0369", "HRAF0370", "HRAF0371", "HRAF0372", "HRAF0373", "HRAF0374", "HRAF0375", "HRAF0376",
+          "HRAF0377", "HRAF0378", "HRAF0379", "HRAF0380", "HRAF0381"
+        ],
+        "coverage": "Cervical, thoracic, lumbar and sacral segments."
+      },
+      "male": {
+        "concepts": ["FMA7647"],
+        "meshes": [
+          "FJ1737"
+        ],
+        "coverage": "Partial model. This reference contains the central canal of the spinal cord."
+      }
+    },
+    {
+      "id": "left-lung", "name": "Left lung", "system": "Respiratory",
+      "female": {
+        "concepts": ["HRA:left_lungs_L","HRA:bronchi_L","HRA:left_main_bronchus"],
+        "meshes": [
+          "HRAF0739", "HRAF0740", "HRAF0741", "HRAF0742", "HRAF0743", "HRAF0744", "HRAF0745", "HRAF0746", "HRAF0747", "HRAF0748", "HRAF0749", "HRAF0750",
+          "HRAF0751", "HRAF0778", "HRAF0779", "HRAF0780", "HRAF0781", "HRAF0782", "HRAF0783", "HRAF0784", "HRAF0785", "HRAF0786", "HRAF0787", "HRAF0788",
+          "HRAF0789", "HRAF0790", "HRAF0791", "HRAF0792", "HRAF0793"
+        ],
+        "coverage": "Bronchopulmonary segments, hilar surfaces and bronchial branches."
+      },
+      "male": {
+        "concepts": ["FMA7310","FMA7396"],
+        "meshes": [
+          "FJ2441", "FJ2442", "FJ2443", "FJ2444", "FJ2445", "FJ2446", "FJ2447", "FJ2448", "FJ2450", "FJ2460", "FJ2461", "FJ2462",
+          "FJ2463", "FJ2464", "FJ2465", "FJ2466", "FJ2467", "FJ2468", "FJ2469", "FJ2471", "FJ2472", "FJ2473", "FJ2474", "FJ2475",
+          "FJ2476", "FJ2477", "FJ2478", "FJ2479", "FJ2480", "FJ2482", "FJ2483", "FJ2484", "FJ2485", "FJ2527", "FJ2528", "FJ2529",
+          "FJ2530", "FJ2531", "FJ2532", "FJ2533", "FJ2534", "FJ2535", "FJ2536", "FJ2537", "FJ2538", "FJ2540", "FJ2881", "FJ2882",
+          "FJ2883", "FJ2884", "FJ2885", "FJ2886", "FJ2887", "FJ2888", "FJ2889", "FJ2890", "FJ2891", "FJ2892", "FJ2893", "FJ2894",
+          "FJ2895", "FJ2896", "FJ2897", "FJ2898", "FJ2899", "FJ2900", "FJ2901", "FJ2902", "FJ2903", "FJ2904", "FJ2905", "FJ2906",
+          "FJ2907", "FJ2908", "FJ2909", "FJ2910", "FJ2911", "FJ2912", "FJ2913", "FJ2914", "FJ2915", "FJ2916", "FJ2917", "FJ2918",
+          "FJ2919", "FJ2920", "FJ2921", "FJ2922", "FJ2923", "FJ2926", "FJ2927", "FJ2928", "FJ2929", "FJ2930", "FJ2931", "FJ2932",
+          "FJ2934", "FJ2935", "FJ2936", "FJ2937", "FJ2938", "FJ2939", "FJ2940", "FJ2941", "FJ2942", "FJ2943", "FJ2945", "FJ2946",
+          "FJ2947", "FJ2948", "FJ2949", "FJ2951", "FJ2952", "FJ2953", "FJ2954", "FJ2956", "FJ2957", "FJ2958", "FJ2959", "FJ2960",
+          "FJ2961", "FJ2962", "FJ2963", "FJ2964", "FJ2965"
+        ],
+        "coverage": "Partial model. Bronchial and pulmonary vascular trees represent this lung."
+      }
+    },
+    {
+      "id": "right-lung", "name": "Right lung", "system": "Respiratory",
+      "female": {
+        "concepts": ["HRA:lungs_R","HRA:bronchi_R","HRA:right_main_bronchus"],
+        "meshes": [
+          "HRAF0752", "HRAF0753", "HRAF0754", "HRAF0755", "HRAF0756", "HRAF0757", "HRAF0758", "HRAF0759", "HRAF0760", "HRAF0761", "HRAF0762", "HRAF0763",
+          "HRAF0764", "HRAF0765", "HRAF0776", "HRAF0777", "HRAF0794", "HRAF0795", "HRAF0796", "HRAF0797", "HRAF0798", "HRAF0799", "HRAF0800", "HRAF0801",
+          "HRAF0802", "HRAF0803", "HRAF0804", "HRAF0805", "HRAF0806", "HRAF0807", "HRAF0808"
+        ],
+        "coverage": "Bronchopulmonary segments, hilar surfaces and bronchial branches."
+      },
+      "male": {
+        "concepts": ["FMA7309","FMA7395"],
+        "meshes": [
+          "FJ2041", "FJ2044", "FJ2449", "FJ2451", "FJ2452", "FJ2453", "FJ2454", "FJ2455", "FJ2456", "FJ2457", "FJ2458", "FJ2459",
+          "FJ2470", "FJ2481", "FJ2486", "FJ2487", "FJ2488", "FJ2489", "FJ2490", "FJ2491", "FJ2492", "FJ2493", "FJ2494", "FJ2495",
+          "FJ2496", "FJ2497", "FJ2498", "FJ2499", "FJ2500", "FJ2501", "FJ2502", "FJ2503", "FJ2504", "FJ2505", "FJ2506", "FJ2507",
+          "FJ2508", "FJ2509", "FJ2510", "FJ2511", "FJ2512", "FJ2513", "FJ2514", "FJ2515", "FJ2516", "FJ2517", "FJ2518", "FJ2519",
+          "FJ2520", "FJ2521", "FJ2522", "FJ2523", "FJ2524", "FJ2525", "FJ2526", "FJ2539", "FJ2967", "FJ2968", "FJ2969", "FJ2970",
+          "FJ2971", "FJ2972", "FJ2973", "FJ2974", "FJ2975", "FJ2976", "FJ2977", "FJ2978", "FJ2979", "FJ2980", "FJ2981", "FJ2982",
+          "FJ2983", "FJ2984", "FJ2985", "FJ2986", "FJ2987", "FJ2988", "FJ2989", "FJ2990", "FJ2991", "FJ2992", "FJ2993", "FJ2994",
+          "FJ2995", "FJ2996", "FJ2997", "FJ2998", "FJ2999", "FJ3000", "FJ3001", "FJ3002", "FJ3003", "FJ3004", "FJ3005", "FJ3006",
+          "FJ3007", "FJ3008", "FJ3009", "FJ3010", "FJ3011", "FJ3012", "FJ3013", "FJ3014", "FJ3015", "FJ3016", "FJ3017", "FJ3018",
+          "FJ3021", "FJ3022", "FJ3023", "FJ3024", "FJ3025", "FJ3026", "FJ3027", "FJ3028", "FJ3029", "FJ3030", "FJ3031", "FJ3032",
+          "FJ3033", "FJ3034", "FJ3035", "FJ3036", "FJ3037", "FJ3038", "FJ3039", "FJ3041", "FJ3042", "FJ3043", "FJ3044", "FJ3045",
+          "FJ3046", "FJ3047", "FJ3048", "FJ3049", "FJ3050", "FJ3051", "FJ3052", "FJ3053", "FJ3054", "FJ3055", "FJ3056", "FJ3057",
+          "FJ3058", "FJ3059", "FJ3060", "FJ3061", "FJ3062", "FJ3063", "FJ3064", "FJ3065", "FJ3066", "FJ3067", "FJ3068", "FJ3069",
+          "FJ3070"
+        ],
+        "coverage": "Partial model. Bronchial and pulmonary vascular trees represent this lung."
+      }
+    },
+    {
+      "id": "trachea", "name": "Trachea", "system": "Respiratory",
+      "female": {
+        "concepts": ["HRA:trachea"],
+        "meshes": [
+          "HRAF0773", "HRAF0774", "HRAF0775"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7394"],
+        "meshes": [
+          "FJ2541"
+        ]
+      }
+    },
+    {
+      "id": "larynx", "name": "Larynx", "system": "Respiratory",
+      "female": {
+        "concepts": ["HRA:larynx"],
+        "meshes": [
+          "HRAF0766", "HRAF0767", "HRAF0768", "HRAF0769", "HRAF0770", "HRAF0771", "HRAF0772"
+        ],
+        "coverage": "Partial model. The seven source meshes show the laryngeal cartilages."
+      },
+      "male": {
+        "concepts": ["FMA55108","FMA55130","FMA55226","FMA55131","FMA55244"],
+        "meshes": [
+          "FJ2440", "FJ2769", "FJ2770", "FJ2771", "FJ2773", "FJ2775", "FJ2776", "FJ2778", "FJ2780", "FJ2782", "FJ2784", "FJ2785",
+          "FJ2787", "FJ2788", "FJ2792", "FJ2793", "FJ2795", "FJ2796", "FJ2798", "FJ2800", "FJ2802", "FJ2803", "FJ2805", "FJ2806",
+          "FJ2807", "FJ2808", "FJ2809"
+        ],
+        "coverage": "Laryngeal cartilages, epiglottis, intrinsic muscles and ligaments."
+      }
+    },
+    {
+      "id": "pharynx", "name": "Pharynx", "system": "Respiratory",
+      "male": {
+        "concepts": ["FMA46619","FMA55077"],
+        "meshes": [
+          "FJ2740", "FJ2742", "FJ2743", "FJ2745", "FJ2746", "FJ2747", "FJ2749", "FJ2752", "FJ2754", "FJ2755", "FJ2757", "FJ2758",
+          "FJ2759"
+        ],
+        "coverage": "Partial model. The source represents the pharyngeal wall with muscles and the median raphe."
+      }
+    },
+    {
+      "id": "nose", "name": "Nose", "system": "Respiratory",
+      "female": {
+        "concepts": ["BORROWED:FJ3272","BORROWED:FJ3378"],
+        "meshes": [
+          "BM0007", "BM0015"
+        ],
+        "coverage": "Partial model. The two fitted nasal bones are the available reference surfaces."
+      },
+      "male": {
+        "concepts": ["FMA46472"],
+        "meshes": [
+          "FJ2554", "FJ2555", "FJ2556", "FJ2557", "FJ2558", "FJ3263", "FJ3272", "FJ3369", "FJ3378", "FJ3395"
+        ],
+        "coverage": "Partial model. Nasal bones, septal and alar cartilages, conchae and vomer."
+      }
+    },
+    {
+      "id": "tongue", "name": "Tongue", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:tongue"],
+        "meshes": [
+          "HRAF0458", "HRAF0459", "HRAF0460", "HRAF0461", "HRAF0462"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA54640"],
+        "meshes": [
+          "FJ2761"
+        ]
+      }
+    },
+    {
+      "id": "oesophagus", "name": "Oesophagus", "system": "Digestive",
+      "male": {
+        "concepts": ["FMA7131"],
+        "meshes": [
+          "FJ2563"
+        ]
+      }
+    },
+    {
+      "id": "stomach", "name": "Stomach", "system": "Digestive",
+      "male": {
+        "concepts": ["FMA7148"],
+        "meshes": [
+          "FJ2564"
+        ]
+      }
+    },
+    {
+      "id": "liver", "name": "Liver", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:liver","HRA:ducts_of_liver"],
+        "meshes": [
+          "HRAF0467", "HRAF0468", "HRAF0469", "HRAF0470", "HRAF0471", "HRAF0472", "HRAF0473", "HRAF0474", "HRAF0475", "HRAF0476", "HRAF0477", "HRAF0478",
+          "HRAF0479", "HRAF0480", "HRAF0481", "HRAF0482", "HRAF0483", "HRAF0484", "HRAF0485", "HRAF0486", "HRAF0487", "HRAF0488", "HRAF0489", "HRAF0490",
+          "HRAF0491", "HRAF0492", "HRAF0498", "HRAF0499", "HRAF0500"
+        ],
+        "coverage": "Lobes, segments, external landmarks, ligaments and hepatic ducts."
+      },
+      "male": {
+        "concepts": ["FMA7197"],
+        "meshes": [
+          "FJ1883", "FJ1893", "FJ1913", "FJ1914", "FJ1916", "FJ2386", "FJ2404", "FJ2405", "FJ2409", "FJ2415", "FJ2416", "FJ2816",
+          "FJ2818", "FJ2819", "FJ2820", "FJ2821", "FJ2822", "FJ2823", "FJ2824", "FJ3071", "FJ3072", "FJ3073", "FJ3074", "FJ3075",
+          "FJ3076", "FJ3077", "FJ3081", "FJ3083", "FJ3086", "FJ3088", "FJ3089", "FJ3090", "FJ3091", "FJ3092", "FJ3093", "FJ3095",
+          "FJ3096", "FJ3102", "FJ3103", "FJ3104", "FJ3105", "FJ3106", "FJ3107", "FJ3108", "FJ3109", "FJ3110", "FJ3111", "FJ3112",
+          "FJ3113", "FJ3114", "FJ3115", "FJ3116", "FJ3117", "FJ3122", "FJ3123", "FJ3124", "FJ3125", "FJ3126", "FJ3127", "FJ3128"
+        ],
+        "coverage": "Caudate lobe, hepatovenous segments, and branching hepatic vessels and ducts."
+      }
+    },
+    {
+      "id": "gallbladder", "name": "Gallbladder", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:gallbladder","HRA:cystic_duct"],
+        "meshes": [
+          "HRAF0505", "HRAF0527"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7202","FMA14539"],
+        "meshes": [
+          "FJ2817", "FJ3080"
+        ]
+      }
+    },
+    {
+      "id": "pancreas", "name": "Pancreas", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:pancreas","HRA:dorsal_pancreatic_duct","HRA:ventral_pancreatic_duct"],
+        "meshes": [
+          "HRAF0493", "HRAF0494", "HRAF0495", "HRAF0496", "HRAF0497", "HRAF0502", "HRAF0504"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7198"],
+        "meshes": [
+          "FJ1895", "FJ1896", "FJ2629", "FJ2630"
+        ]
+      }
+    },
+    {
+      "id": "biliary-tract", "name": "Biliary tract", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:ducts_of_liver","HRA:common_bile_duct","HRA:cystic_duct","HRA:hepatopancreatic_ampulla"],
+        "meshes": [
+          "HRAF0498", "HRAF0499", "HRAF0500", "HRAF0501", "HRAF0503", "HRAF0505"
+        ],
+        "coverage": "Hepatic and cystic ducts, common bile duct and terminal ampulla."
+      },
+      "male": {
+        "concepts": ["FMA14665"],
+        "meshes": [
+          "FJ1883", "FJ3071", "FJ3072", "FJ3079", "FJ3080", "FJ3088", "FJ3089", "FJ3090", "FJ3096", "FJ3103", "FJ3104", "FJ3105",
+          "FJ3108", "FJ3109", "FJ3110", "FJ3123"
+        ],
+        "coverage": "Intrahepatic branches with hepatic and cystic ducts."
+      }
+    },
+    {
+      "id": "small-intestine", "name": "Small intestine", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:small_intestine"],
+        "meshes": [
+          "HRAF0506", "HRAF0507", "HRAF0508", "HRAF0509", "HRAF0510", "HRAF0511", "HRAF0512", "HRAF0513", "HRAF0514"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7200"],
+        "meshes": [
+          "FJ2573", "FJ2574", "FJ2575", "FJ2576", "FJ2577", "FJ2578", "FJ2579", "FJ2580", "FJ2581", "FJ2582", "FJ2583", "FJ2584",
+          "FJ2585", "FJ2586", "FJ2587", "FJ2588", "FJ2589", "FJ2590", "FJ2591", "FJ2592", "FJ2593", "FJ2594", "FJ2595", "FJ2596",
+          "FJ2597", "FJ2598", "FJ2599", "FJ2600", "FJ2601", "FJ2602", "FJ2603", "FJ2604", "FJ2605", "FJ2606", "FJ2607", "FJ2608",
+          "FJ2609", "FJ2610", "FJ2611", "FJ2612", "FJ2613", "FJ2614", "FJ2615", "FJ2616", "FJ2617", "FJ2618", "FJ2619", "FJ2620",
+          "FJ2621", "FJ2622", "FJ2623", "FJ2624", "FJ2625", "FJ2626", "FJ2627", "FJ2628"
+        ]
+      }
+    },
+    {
+      "id": "duodenum", "name": "Duodenum", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:duodenum"],
+        "meshes": [
+          "HRAF0506", "HRAF0507", "HRAF0508", "HRAF0509", "HRAF0510", "HRAF0511"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7206"],
+        "meshes": [
+          "FJ2573"
+        ]
+      }
+    },
+    {
+      "id": "jejunum", "name": "Jejunum", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:jejenum"],
+        "meshes": [
+          "HRAF0512"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7207"],
+        "meshes": [
+          "FJ2606", "FJ2607", "FJ2608", "FJ2609", "FJ2610", "FJ2611", "FJ2612", "FJ2613", "FJ2614", "FJ2615", "FJ2616", "FJ2617",
+          "FJ2618", "FJ2619", "FJ2620", "FJ2621", "FJ2622", "FJ2623", "FJ2624", "FJ2625", "FJ2626", "FJ2627", "FJ2628"
+        ]
+      }
+    },
+    {
+      "id": "ileum", "name": "Ileum", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:ileum"],
+        "meshes": [
+          "HRAF0513", "HRAF0514"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7208"],
+        "meshes": [
+          "FJ2574", "FJ2575", "FJ2576", "FJ2577", "FJ2578", "FJ2579", "FJ2580", "FJ2581", "FJ2582", "FJ2583", "FJ2584", "FJ2585",
+          "FJ2586", "FJ2587", "FJ2588", "FJ2589", "FJ2590", "FJ2591", "FJ2592", "FJ2593", "FJ2594", "FJ2595", "FJ2596", "FJ2597",
+          "FJ2598", "FJ2599", "FJ2600", "FJ2601", "FJ2602", "FJ2603", "FJ2604", "FJ2605"
+        ]
+      }
+    },
+    {
+      "id": "large-intestine", "name": "Large intestine", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:colon"],
+        "meshes": [
+          "HRAF0517", "HRAF0518", "HRAF0519", "HRAF0520", "HRAF0521", "HRAF0522", "HRAF0523", "HRAF0524", "HRAF0525", "HRAF0526"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7201","FMA14542"],
+        "meshes": [
+          "FJ2565", "FJ2566", "FJ2567", "FJ2568", "FJ2569", "FJ2570", "FJ2571", "FJ2572", "FJ2599"
+        ],
+        "coverage": "Partial model. Ascending, transverse and descending colon, taeniae, ileocecal junction, appendix and rectum."
+      }
+    },
+    {
+      "id": "caecum", "name": "Caecum", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:caecum","HRA:ileocecal_valve"],
+        "meshes": [
+          "HRAF0522", "HRAF0523"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA14541"],
+        "meshes": [
+          "FJ2599"
+        ],
+        "coverage": "Partial model. The available surface represents the ileocecal junction."
+      }
+    },
+    {
+      "id": "appendix", "name": "Appendix", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:vermiform_appendix"],
+        "meshes": [
+          "HRAF0520"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA14542"],
+        "meshes": [
+          "FJ2565"
+        ]
+      }
+    },
+    {
+      "id": "rectum", "name": "Rectum", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:rectum"],
+        "meshes": [
+          "HRAF0524"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA14544"],
+        "meshes": [
+          "FJ2571"
+        ]
+      }
+    },
+    {
+      "id": "teeth-and-gingiva", "name": "Teeth and gingiva", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:tooth_row","HRA:gingiva"],
+        "meshes": [
+          "HRAF0456", "HRAF0457", "HRAF0465", "HRAF0466"
+        ],
+        "coverage": "Upper and lower tooth rows and gingival surfaces."
+      },
+      "male": {
+        "concepts": ["FMA12516","FMA59762"],
+        "meshes": [
+          "FJ1252", "FJ1253", "FJ1254", "FJ1255", "FJ1256", "FJ1257", "FJ1258", "FJ1259", "FJ1260", "FJ1261", "FJ1262", "FJ1263",
+          "FJ1264", "FJ1265", "FJ1266", "FJ1267", "FJ1268", "FJ1269", "FJ1270", "FJ1271", "FJ1272", "FJ1273", "FJ1274", "FJ1275",
+          "FJ1276", "FJ1277", "FJ1278", "FJ1279", "FJ1280", "FJ1281"
+        ],
+        "coverage": "Individually modeled teeth and gingiva from the upper and lower arches."
+      }
+    },
+    {
+      "id": "palate", "name": "Palate", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:secondary_palate"],
+        "meshes": [
+          "HRAF0463", "HRAF0464"
+        ],
+        "coverage": "Hard palate and soft-palate mucosa."
+      },
+      "male": {
+        "concepts": ["FMA55021"],
+        "meshes": [
+          "FJ2741", "FJ2748", "FJ2753", "FJ2760", "FJ2762"
+        ],
+        "coverage": "Partial model. The available structures are the muscles of the soft palate."
+      }
+    },
+    {
+      "id": "lip", "name": "Lip", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:frenulum_of_lip"],
+        "meshes": [
+          "HRAF0453", "HRAF0454"
+        ],
+        "coverage": "Partial model. The upper and lower labial frenula are included."
+      },
+      "male": {
+        "concepts": ["FMA59816"],
+        "meshes": [
+          "FJ2814"
+        ]
+      }
+    },
+    {
+      "id": "oral-cavity", "name": "Oral cavity", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:buccal_mucosa","HRA:mouth_floor","HRA:tongue","HRA:secondary_palate","HRA:tooth_row","HRA:gingiva","HRA:frenulum_of_lip"],
+        "meshes": [
+          "HRAF0452", "HRAF0453", "HRAF0454", "HRAF0455", "HRAF0456", "HRAF0457", "HRAF0458", "HRAF0459", "HRAF0460", "HRAF0461", "HRAF0462", "HRAF0463",
+          "HRAF0464", "HRAF0465", "HRAF0466"
+        ],
+        "coverage": "Mucosa, floor of mouth, tongue, palate, teeth and gingiva."
+      },
+      "male": {
+        "concepts": ["FMA49184","FMA12516","FMA59762"],
+        "meshes": [
+          "FJ1252", "FJ1253", "FJ1254", "FJ1255", "FJ1256", "FJ1257", "FJ1258", "FJ1259", "FJ1260", "FJ1261", "FJ1262", "FJ1263",
+          "FJ1264", "FJ1265", "FJ1266", "FJ1267", "FJ1268", "FJ1269", "FJ1270", "FJ1271", "FJ1272", "FJ1273", "FJ1274", "FJ1275",
+          "FJ1276", "FJ1277", "FJ1278", "FJ1279", "FJ1280", "FJ1281", "FJ2741", "FJ2748", "FJ2753", "FJ2760", "FJ2761", "FJ2762",
+          "FJ2766", "FJ2768", "FJ3289"
+        ],
+        "coverage": "Selected oral structures, including teeth, mandible, tongue and palatal muscles."
+      }
+    },
+    {
+      "id": "left-parotid-gland", "name": "Left parotid gland", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:parotid_gland_L"],
+        "meshes": [
+          "HRAF0449"
+        ]
+      }
+    },
+    {
+      "id": "right-parotid-gland", "name": "Right parotid gland", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:parotid_gland_R"],
+        "meshes": [
+          "HRAF0448"
+        ]
+      }
+    },
+    {
+      "id": "left-submandibular-gland", "name": "Left submandibular gland", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:submandibular_gland_L"],
+        "meshes": [
+          "HRAF0446"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA59803"],
+        "meshes": [
+          "FJ2766"
+        ]
+      }
+    },
+    {
+      "id": "right-submandibular-gland", "name": "Right submandibular gland", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:submandibular_gland_R"],
+        "meshes": [
+          "HRAF0447"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA59802"],
+        "meshes": [
+          "FJ2768"
+        ]
+      }
+    },
+    {
+      "id": "left-sublingual-gland", "name": "Left sublingual gland", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:sublingual_gland_L"],
+        "meshes": [
+          "HRAF0451"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA59805"],
+        "meshes": [
+          "FJ2765"
+        ]
+      }
+    },
+    {
+      "id": "right-sublingual-gland", "name": "Right sublingual gland", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:sublingual_gland_R"],
+        "meshes": [
+          "HRAF0450"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA59804"],
+        "meshes": [
+          "FJ2767"
+        ]
+      }
+    },
+    {
+      "id": "omentum", "name": "Omentum", "system": "Digestive",
+      "female": {
+        "concepts": ["HRA:omentum"],
+        "meshes": [
+          "HRAF0444"
+        ]
+      }
+    },
+    {
+      "id": "mesentery", "name": "Mesentery", "system": "Digestive",
+      "male": {
+        "concepts": ["FMA14643","FMA14647","FMA16549"],
+        "meshes": [
+          "FJ3396", "FJ3397", "FJ3398"
+        ]
+      }
+    },
+    {
+      "id": "left-kidney", "name": "Left kidney", "system": "Urinary",
+      "female": {
+        "concepts": ["HRA:left_kidney","HRA:kidney_calyx_L","HRA:renal_pelvis_L"],
+        "meshes": [
+          "HRAF0528", "HRAF0529", "HRAF0530", "HRAF0531", "HRAF0532", "HRAF0533", "HRAF0534", "HRAF0535", "HRAF0536", "HRAF0537", "HRAF0538", "HRAF0539",
+          "HRAF0540", "HRAF0541", "HRAF0542", "HRAF0543", "HRAF0544", "HRAF0545", "HRAF0546", "HRAF0547", "HRAF0548", "HRAF0549", "HRAF0550", "HRAF0551",
+          "HRAF0552", "HRAF0553", "HRAF0593", "HRAF0594", "HRAF0595", "HRAF0596", "HRAF0597", "HRAF0598", "HRAF0599", "HRAF0600", "HRAF0601", "HRAF0602",
+          "HRAF0603", "HRAF0604", "HRAF0605", "HRAF0606", "HRAF0607"
+        ],
+        "coverage": "Capsule, cortex, medulla and renal collecting system."
+      },
+      "male": {
+        "concepts": ["FMA7205"],
+        "meshes": [
+          "FJ3145"
+        ],
+        "coverage": "External renal surface."
+      }
+    },
+    {
+      "id": "left-ureter", "name": "Left ureter", "system": "Urinary",
+      "female": {
+        "concepts": ["HRA:left_ureter"],
+        "meshes": [
+          "HRAF0608"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA15572"],
+        "meshes": [
+          "FJ3144"
+        ]
+      }
+    },
+    {
+      "id": "right-kidney", "name": "Right kidney", "system": "Urinary",
+      "female": {
+        "concepts": ["HRA:right_kidney","HRA:renal_calyx_R","HRA:renal_pelvis_R"],
+        "meshes": [
+          "HRAF0554", "HRAF0555", "HRAF0556", "HRAF0557", "HRAF0558", "HRAF0559", "HRAF0560", "HRAF0561", "HRAF0562", "HRAF0563", "HRAF0564", "HRAF0565",
+          "HRAF0566", "HRAF0567", "HRAF0568", "HRAF0569", "HRAF0570", "HRAF0571", "HRAF0572", "HRAF0573", "HRAF0574", "HRAF0575", "HRAF0576", "HRAF0577",
+          "HRAF0578", "HRAF0579", "HRAF0580", "HRAF0581", "HRAF0582", "HRAF0583", "HRAF0584", "HRAF0585", "HRAF0586", "HRAF0587", "HRAF0588", "HRAF0589",
+          "HRAF0590", "HRAF0591"
+        ],
+        "coverage": "Capsule, cortex, medulla and renal collecting system."
+      },
+      "male": {
+        "concepts": ["FMA7204"],
+        "meshes": [
+          "FJ3147"
+        ],
+        "coverage": "External renal surface."
+      }
+    },
+    {
+      "id": "right-ureter", "name": "Right ureter", "system": "Urinary",
+      "female": {
+        "concepts": ["HRA:right_ureter"],
+        "meshes": [
+          "HRAF0592"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA15571"],
+        "meshes": [
+          "FJ3146"
+        ]
+      }
+    },
+    {
+      "id": "urinary-bladder", "name": "Urinary bladder", "system": "Urinary",
+      "female": {
+        "concepts": ["HRA:urinary_bladder"],
+        "meshes": [
+          "HRAF0609", "HRAF0610", "HRAF0611", "HRAF0612", "HRAF0613", "HRAF0614"
+        ],
+        "coverage": "Fundus, neck, trigone and ureteral orifices."
+      },
+      "male": {
+        "concepts": ["FMA15900"],
+        "meshes": [
+          "FJ3149"
+        ]
+      }
+    },
+    {
+      "id": "urethra", "name": "Urethra", "system": "Urinary",
+      "male": {
+        "concepts": ["FMA19667"],
+        "meshes": [
+          "FJ3148"
+        ]
+      }
+    },
+    {
+      "id": "pituitary-gland", "name": "Pituitary gland", "system": "Endocrine",
+      "male": {
+        "concepts": ["FMA13889"],
+        "meshes": [
+          "FJ1796"
+        ]
+      }
+    },
+    {
+      "id": "pineal-gland", "name": "Pineal gland", "system": "Endocrine",
+      "female": {
+        "concepts": ["HRA:pineal_body_L","HRA:pineal_body_R"],
+        "meshes": [
+          "HRAF0113", "HRAF0248"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA62033"],
+        "meshes": [
+          "FJ1795"
+        ]
+      }
+    },
+    {
+      "id": "left-adrenal-gland", "name": "Left adrenal gland", "system": "Endocrine",
+      "male": {
+        "concepts": ["FMA15630"],
+        "meshes": [
+          "FJ3129"
+        ]
+      }
+    },
+    {
+      "id": "right-adrenal-gland", "name": "Right adrenal gland", "system": "Endocrine",
+      "male": {
+        "concepts": ["FMA15629"],
+        "meshes": [
+          "FJ3130"
+        ]
+      }
+    },
+    {
+      "id": "spleen", "name": "Spleen", "system": "Lymphatic",
+      "female": {
+        "concepts": ["HRA:spleen"],
+        "meshes": [
+          "HRAF0809", "HRAF0810", "HRAF0811", "HRAF0812", "HRAF0813"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA7196"],
+        "meshes": [
+          "FJ2561"
+        ]
+      }
+    },
+    {
+      "id": "thymus", "name": "Thymus", "system": "Lymphatic",
+      "female": {
+        "concepts": ["HRA:thymus"],
+        "meshes": [
+          "HRAF0814", "HRAF0815"
+        ]
+      },
+      "male": {
+        "concepts": ["FMA9607"],
+        "meshes": [
+          "FJ3150", "FJ3151"
+        ]
+      }
+    },
+    {
+      "id": "lymph-node", "name": "Lymph node", "system": "Lymphatic",
+      "female": {
+        "concepts": ["HRA:lymph_node"],
+        "meshes": [
+          "HRAF0816", "HRAF0817", "HRAF0818", "HRAF0819", "HRAF0820", "HRAF0821", "HRAF0822"
+        ],
+        "coverage": "A reference lymph node with capsule, follicles, medulla, paracortex and vessels."
+      }
+    },
+    {
+      "id": "left-palatine-tonsil", "name": "Left palatine tonsil", "system": "Lymphatic",
+      "female": {
+        "concepts": ["HRA:palatine_tonsil_L"],
+        "meshes": [
+          "HRAF0515"
+        ]
+      }
+    },
+    {
+      "id": "right-palatine-tonsil", "name": "Right palatine tonsil", "system": "Lymphatic",
+      "female": {
+        "concepts": ["HRA:palatine_tonsil_R"],
+        "meshes": [
+          "HRAF0516"
+        ]
+      }
+    },
+    {
+      "id": "left-eye", "name": "Left eye", "system": "Sense organs",
+      "female": {
+        "concepts": ["HRA:eye_L"],
+        "meshes": [
+          "HRAF0043", "HRAF0044", "HRAF0045", "HRAF0046", "HRAF0047", "HRAF0048", "HRAF0049", "HRAF0050", "HRAF0051", "HRAF0052", "HRAF0053", "HRAF0054",
+          "HRAF0055", "HRAF0056", "HRAF0057", "HRAF0058", "HRAF0059", "HRAF0060", "HRAF0061", "HRAF0062", "HRAF0063", "HRAF0064", "HRAF0065"
+        ],
+        "coverage": "Eye coats, optical media, iris, lens, retinal landmarks and conjunctiva."
+      },
+      "male": {
+        "concepts": ["FMA12515","FMA54450"],
+        "meshes": [
+          "FJ1282", "FJ1285", "FJ1286", "FJ1289", "FJ1294", "FJ1295", "FJ1297", "FJ1298", "FJ1299", "FJ1301", "FJ1302", "FJ1304",
+          "FJ1305", "FJ1306", "FJ1308", "FJ1309", "FJ1317", "FJ1320", "FJ1322", "FJ1323", "FJ1324", "FJ1328", "FJ1331"
+        ],
+        "coverage": "Eyeball and associated orbital and lacrimal structures."
+      }
+    },
+    {
+      "id": "left-lacrimal-gland", "name": "Left lacrimal gland", "system": "Sense organs",
+      "male": {
+        "concepts": ["FMA59103"],
+        "meshes": [
+          "FJ1299"
+        ]
+      }
+    },
+    {
+      "id": "left-lacrimal-apparatus", "name": "Left lacrimal apparatus", "system": "Sense organs",
+      "male": {
+        "concepts": ["FMA59369"],
+        "meshes": [
+          "FJ1298", "FJ1299", "FJ1301", "FJ1302", "FJ1309"
+        ]
+      }
+    },
+    {
+      "id": "right-eye", "name": "Right eye", "system": "Sense organs",
+      "female": {
+        "concepts": ["HRA:eye_R"],
+        "meshes": [
+          "HRAF0020", "HRAF0021", "HRAF0022", "HRAF0023", "HRAF0024", "HRAF0025", "HRAF0026", "HRAF0027", "HRAF0028", "HRAF0029", "HRAF0030", "HRAF0031",
+          "HRAF0032", "HRAF0033", "HRAF0034", "HRAF0035", "HRAF0036", "HRAF0037", "HRAF0038", "HRAF0039", "HRAF0040", "HRAF0041", "HRAF0042"
+        ],
+        "coverage": "Eye coats, optical media, iris, lens, retinal landmarks and conjunctiva."
+      },
+      "male": {
+        "concepts": ["FMA12514","FMA54449"],
+        "meshes": [
+          "FJ1336", "FJ1337", "FJ1340", "FJ1345", "FJ1346", "FJ1348", "FJ1349", "FJ1350", "FJ1352", "FJ1353", "FJ1355", "FJ1356",
+          "FJ1357", "FJ1359", "FJ1360", "FJ1368", "FJ1371", "FJ1373", "FJ1374", "FJ1375", "FJ1379", "FJ1382"
+        ],
+        "coverage": "Eyeball and associated orbital and lacrimal structures."
+      }
+    },
+    {
+      "id": "right-lacrimal-gland", "name": "Right lacrimal gland", "system": "Sense organs",
+      "male": {
+        "concepts": ["FMA59102"],
+        "meshes": [
+          "FJ1350"
+        ]
+      }
+    },
+    {
+      "id": "right-lacrimal-apparatus", "name": "Right lacrimal apparatus", "system": "Sense organs",
+      "male": {
+        "concepts": ["FMA59368"],
+        "meshes": [
+          "FJ1349", "FJ1350", "FJ1352", "FJ1353", "FJ1360"
+        ]
+      }
+    },
+    {
+      "id": "external-ear", "name": "External ear", "system": "Sense organs",
+      "male": {
+        "concepts": ["FMA52781"],
+        "meshes": [
+          "FJ2811"
+        ],
+        "coverage": "The two external ears share one source mesh."
+      }
+    },
+    {
+      "id": "skin", "name": "Skin", "system": "Integumentary",
+      "female": {
+        "concepts": ["HRA:skin"],
+        "meshes": [
+          "HRAF0003"
+        ],
+        "coverage": "Body surface."
+      },
+      "male": {
+        "concepts": ["FMA7163"],
+        "meshes": [
+          "FJ2810"
+        ],
+        "coverage": "Body surface."
+      }
+    },
+    {
+      "id": "left-breast", "name": "Left breast", "system": "Integumentary",
+      "female": {
+        "concepts": ["HRA:mammary_gland_L"],
+        "meshes": [
+          "HRAF0004", "HRAF0005", "HRAF0006", "HRAF0007", "HRAF0008", "HRAF0009", "HRAF0010", "HRAF0011"
+        ],
+        "coverage": "Mammary lobes, lactiferous ducts and sinuses, fat, suspensory ligaments, nipple and areola."
+      }
+    },
+    {
+      "id": "right-breast", "name": "Right breast", "system": "Integumentary",
+      "female": {
+        "concepts": ["HRA:mammary_gland_R"],
+        "meshes": [
+          "HRAF0012", "HRAF0013", "HRAF0014", "HRAF0015", "HRAF0016", "HRAF0017", "HRAF0018", "HRAF0019"
+        ],
+        "coverage": "Mammary lobes, lactiferous ducts and sinuses, fat, suspensory ligaments, nipple and areola."
+      }
+    },
+    {
+      "id": "uterus", "name": "Uterus", "system": "Reproductive",
+      "female": {
+        "concepts": ["HRA:uterus"],
+        "meshes": [
+          "HRAF0435", "HRAF0436", "HRAF0437", "HRAF0438", "HRAF0439", "HRAF0440", "HRAF0441", "HRAF0442", "HRAF0443"
+        ]
+      }
+    },
+    {
+      "id": "cervix", "name": "Cervix", "system": "Reproductive",
+      "female": {
+        "concepts": ["HRA:cervix"],
+        "meshes": [
+          "HRAF0441", "HRAF0442", "HRAF0443"
+        ]
+      }
+    },
+    {
+      "id": "vagina", "name": "Vagina", "system": "Reproductive",
+      "female": {
+        "concepts": ["HRA:vagina"],
+        "meshes": [
+          "HRAF0406", "HRAF0407"
+        ]
+      }
+    },
+    {
+      "id": "left-ovary", "name": "Left ovary", "system": "Reproductive",
+      "female": {
+        "concepts": ["HRA:left_ovary"],
+        "meshes": [
+          "HRAF0432"
+        ]
+      }
+    },
+    {
+      "id": "left-uterine-tube", "name": "Left uterine tube", "system": "Reproductive",
+      "female": {
+        "concepts": ["HRA:fallopian_tube_L"],
+        "meshes": [
+          "HRAF0412", "HRAF0413", "HRAF0414", "HRAF0415"
+        ]
+      }
+    },
+    {
+      "id": "left-testis", "name": "Left testis", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA7212"],
+        "meshes": [
+          "FJ3138"
+        ]
+      }
+    },
+    {
+      "id": "left-epididymis", "name": "Left epididymis", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA18257"],
+        "meshes": [
+          "FJ3136"
+        ]
+      }
+    },
+    {
+      "id": "left-seminal-vesicle", "name": "Left seminal vesicle", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA19388"],
+        "meshes": [
+          "FJ3137"
+        ]
+      }
+    },
+    {
+      "id": "left-ductus-deferens", "name": "Left ductus deferens", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA19236"],
+        "meshes": [
+          "FJ3135"
+        ]
+      }
+    },
+    {
+      "id": "right-ovary", "name": "Right ovary", "system": "Reproductive",
+      "female": {
+        "concepts": ["HRA:right_ovary"],
+        "meshes": [
+          "HRAF0433"
+        ]
+      }
+    },
+    {
+      "id": "right-uterine-tube", "name": "Right uterine tube", "system": "Reproductive",
+      "female": {
+        "concepts": ["HRA:fallopian_tube_R"],
+        "meshes": [
+          "HRAF0408", "HRAF0409", "HRAF0410", "HRAF0411"
+        ]
+      }
+    },
+    {
+      "id": "right-testis", "name": "Right testis", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA7211"],
+        "meshes": [
+          "FJ3142"
+        ]
+      }
+    },
+    {
+      "id": "right-epididymis", "name": "Right epididymis", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA18256"],
+        "meshes": [
+          "FJ3141"
+        ]
+      }
+    },
+    {
+      "id": "right-seminal-vesicle", "name": "Right seminal vesicle", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA19387"],
+        "meshes": [
+          "FJ3143"
+        ]
+      }
+    },
+    {
+      "id": "right-ductus-deferens", "name": "Right ductus deferens", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA19235"],
+        "meshes": [
+          "FJ3140"
+        ]
+      }
+    },
+    {
+      "id": "prostate", "name": "Prostate", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA9600"],
+        "meshes": [
+          "FJ3139"
+        ]
+      }
+    },
+    {
+      "id": "penis", "name": "Penis", "system": "Reproductive",
+      "male": {
+        "concepts": ["FMA19618","FMA19617","FMA18247"],
+        "meshes": [
+          "FJ3132", "FJ3133", "FJ3134"
+        ],
+        "coverage": "Erectile bodies and glans."
+      }
+    },
+    {
+      "id": "placenta", "name": "Placenta", "system": "Pregnancy reference",
+      "female": {
+        "concepts": ["HRA:placenta"],
+        "meshes": [
+          "HRAF0398", "HRAF0399", "HRAF0400", "HRAF0401"
+        ],
+        "coverage": "Pregnancy specimen. Basal and chorionic plates, placental vessels and amnion."
+      }
+    },
+    {
+      "id": "umbilical-cord", "name": "Umbilical cord", "system": "Pregnancy reference",
+      "female": {
+        "concepts": ["HRA:umbilical"],
+        "meshes": [
+          "HRAF0402", "HRAF0403", "HRAF0404", "HRAF0405"
+        ],
+        "coverage": "Pregnancy specimen. Cord, two arteries and one vein."
+      }
+    }
+  ]
+}

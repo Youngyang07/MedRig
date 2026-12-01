@@ -37,7 +37,10 @@ test('former study-room bookmarks resolve to their course or requested anatomy v
     ['MedRig-Study-Room.html#division', 'index.html?course=genetics'],
     ['MedRig-Study-Room.html#science-lab', 'index.html'],
     ['female.html#whole', 'MedRig-Atlas.html?body=female&system=whole'],
-    ['Your-MedRig-Atlas.html', 'MedRig-Atlas.html?body=male']
+    ['Your-MedRig-Atlas.html', 'MedRig-Atlas.html?body=male'],
+    ['index.html?room=anatomy&body=male&organ=heart', 'anatomy/index.html?body=male&organ=heart'],
+    ['index.html#anatomy', 'anatomy/index.html'],
+    ['female.html?organ=uterus', 'anatomy/index.html?organ=uterus&body=female']
   ]) {
     let target;
     const location = {href: new URL(from, base).href, replace: href => {target = href}};

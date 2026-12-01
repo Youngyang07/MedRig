@@ -128,6 +128,7 @@
     const selected=parts[state.chosen],solo=state.solo&&selected;
     $('female').setAttribute('aria-pressed',String(state.sex==='female'));$('male').setAttribute('aria-pressed',String(state.sex==='male'));
     $('organ-picker').value=state.layer.startsWith('organ-')?state.layer:'';
+    $('organ-library').href='anatomy/index.html?body='+state.sex;
     $('reference-label').textContent=refName()+' reference';
     $('view-title').textContent=solo?selected.name:G.labels[state.layer];
     $('selected-name').textContent=selected?selected.name:'Select a surface or a gallery card.';
