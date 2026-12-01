@@ -73,8 +73,12 @@ export function StructurePanel({
                 {structure.latin}
               </p>
             )}
+            {/* Only a primitive is approximate. An entry drawn from a
+                catalogue organ model, or from the body model's own
+                nodes, is real geometry and must not be disclaimed. */}
             {model &&
               structure.subject === "anatomy" &&
+              !structure.organs?.[model]?.length &&
               !structure.meshNodes?.[model]?.length && (
                 <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">
                   Shown as an approximate shape — this structure is not in the{" "}

@@ -18,6 +18,10 @@ export const urinary: Topic = {
   entries: [
     {
       id: "kidney",
+      organs: {
+        female: ["left-kidney", "right-kidney"],
+        male: ["left-kidney", "right-kidney"],
+      },
       meshNodes: {
         male: [
           "Left kidney",
@@ -103,6 +107,10 @@ export const urinary: Topic = {
     },
     {
       id: "bladder",
+      organs: {
+        female: ["urinary-bladder"],
+        male: ["urinary-bladder"],
+      },
       meshNodes: {
         male: [
           "Urinary bladder",

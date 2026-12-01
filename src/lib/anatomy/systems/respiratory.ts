@@ -18,6 +18,10 @@ export const respiratory: Topic = {
   entries: [
     {
       id: "trachea",
+      organs: {
+        female: ["trachea"],
+        male: ["trachea"],
+      },
       meshNodes: {
         male: [
           "Trachea",
@@ -58,6 +62,10 @@ export const respiratory: Topic = {
     },
     {
       id: "lung-right",
+      organs: {
+        female: ["right-lung"],
+        male: ["right-lung"],
+      },
       name: "Right Lung",
       latin: "Pulmo dexter",
       subject: "anatomy",
@@ -94,6 +102,10 @@ export const respiratory: Topic = {
     },
     {
       id: "lung-left",
+      organs: {
+        female: ["left-lung"],
+        male: ["left-lung"],
+      },
       name: "Left Lung",
       latin: "Pulmo sinister",
       subject: "anatomy",

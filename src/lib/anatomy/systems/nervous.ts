@@ -108,6 +108,10 @@ export const nervous: Topic = {
     },
     {
       id: "spinal-cord",
+      organs: {
+        female: ["spinal-cord"],
+        male: ["spinal-cord"],
+      },
       name: "Spinal Cord",
       latin: "Medulla spinalis",
       subject: "anatomy",
