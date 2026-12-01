@@ -155,5 +155,67 @@ export const urinary: Topic = {
         shape: "sphere",
       },
     },
+    {
+      id: "ureters",
+      organs: { female: ["left-ureter", "right-ureter"], male: ["left-ureter", "right-ureter"] },
+      name: "Ureters",
+      latin: "Ureteres",
+      subject: "anatomy",
+      topic: "urinary",
+      summary: "Muscular tubes carrying urine from renal pelvis to bladder.",
+      description: {
+        school:
+          "Two narrow tubes, about 25 cm long, carrying urine from each kidney down to the bladder. They squeeze it along rather than relying on gravity.",
+        nursing:
+          "Retroperitoneal, crossing the pelvic brim at the bifurcation of the common iliac vessels. Three natural narrowings — pelviureteric junction, pelvic brim and vesicoureteric junction — are where stones impact. Pain is classic loin-to-groin colic, with the patient restless rather than still.",
+        mbbs:
+          "Transitional epithelium with smooth muscle generating peristalsis. They enter the bladder obliquely, creating a flap valve that prevents reflux. In the female pelvis the ureter passes beneath the uterine artery; in the male beneath the ductus deferens.",
+      },
+      function: {
+        school: "Carry urine from the kidneys to the bladder.",
+        nursing: "Peristaltic transport of urine and prevention of reflux back towards the kidney.",
+        mbbs:
+          "Intramural oblique course provides a passive antireflux mechanism; its failure causes vesicoureteric reflux and reflux nephropathy in children.",
+      },
+      clinical: {
+        school: "",
+        nursing:
+          "Colicky loin-to-groin pain with haematuria suggests a stone. Fever with obstruction is an infected obstructed system — an emergency needing urgent drainage, not just antibiotics.",
+        mbbs:
+          "Ureteric injury is a recognised complication of hysterectomy at the point where the uterine artery crosses it. Stones under 5 mm usually pass spontaneously. Referred pain follows T11-L2, moving from loin to groin and testis or labium as the stone descends.",
+      },
+      mnemonic: "Water under the bridge — ureter passes under the uterine artery and the ductus deferens.",
+    },
+    {
+      id: "urethra",
+      organs: { male: ["urethra"] },
+      name: "Urethra",
+      latin: "Urethra",
+      subject: "anatomy",
+      topic: "urinary",
+      summary: "Final conduit from bladder to exterior; markedly different by sex.",
+      description: {
+        school:
+          "The tube carrying urine out of the body. It is much shorter in females, which is why urine infections are more common in women.",
+        nursing:
+          "The female urethra is about 4 cm; the male about 20 cm with prostatic, membranous, bulbar and penile parts. For male catheterisation, the natural curve means gentle steady pressure and never force — resistance at the membranous part is common.",
+        mbbs:
+          "Internal sphincter is smooth muscle under sympathetic control at the bladder neck; the external sphincter is striated and under pudendal somatic control. The membranous urethra is the narrowest and least distensible point in the male.",
+      },
+      function: {
+        school: "Carries urine out of the body.",
+        nursing:
+          "Conducts urine from the bladder, with sphincteric control of continence; in males it also conveys semen.",
+        mbbs:
+          "Continence depends on both sphincters plus pelvic floor support; voiding requires coordinated detrusor contraction with sphincter relaxation.",
+      },
+      clinical: {
+        school: "",
+        nursing:
+          "Blood at the urethral meatus after pelvic trauma is a contraindication to catheterisation until urethral injury is excluded. Shorter female anatomy explains the much higher incidence of cystitis.",
+        mbbs:
+          "Pelvic fracture typically ruptures the membranous urethra, giving a high-riding prostate and inability to void. Straddle injury damages the bulbar urethra, with urine extravasating within Colles' fascia into the scrotum and perineum. Stricture after instrumentation causes a poor stream and recurrent infection.",
+      },
+    },
   ],
 };

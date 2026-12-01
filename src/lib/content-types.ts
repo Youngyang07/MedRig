@@ -87,7 +87,12 @@ export type AnatomyTopicId =
   | "respiratory"
   | "nervous"
   | "digestive"
-  | "urinary";
+  | "urinary"
+  | "endocrine"
+  | "lymphatic"
+  | "reproductive"
+  | "sense-organs"
+  | "integumentary";
 
 export type BiochemistryTopicId =
   | "carbohydrate-metabolism"

@@ -2,9 +2,14 @@ import type { Subject } from "@/lib/content-types";
 
 import { cardiovascular } from "@/lib/anatomy/systems/cardiovascular";
 import { digestive } from "@/lib/anatomy/systems/digestive";
+import { endocrine } from "@/lib/anatomy/systems/endocrine";
+import { integumentary } from "@/lib/anatomy/systems/integumentary";
+import { lymphatic } from "@/lib/anatomy/systems/lymphatic";
 import { muscular } from "@/lib/anatomy/systems/muscular";
 import { nervous } from "@/lib/anatomy/systems/nervous";
+import { reproductive } from "@/lib/anatomy/systems/reproductive";
 import { respiratory } from "@/lib/anatomy/systems/respiratory";
+import { senseOrgans } from "@/lib/anatomy/systems/sense-organs";
 import { skeletal } from "@/lib/anatomy/systems/skeletal";
 import { urinary } from "@/lib/anatomy/systems/urinary";
 
@@ -31,5 +36,20 @@ export const anatomy: Subject = {
     mbbs:
       "Regional and systemic anatomy with relations, blood supply and innervation, alongside the physiology of each system and the clinical correlates that make them examinable — from surface markings to the mechanism behind a presenting sign.",
   },
-  topics: [skeletal, muscular, cardiovascular, respiratory, nervous, digestive, urinary],
+  // Ordered roughly as a course runs: structure and movement, then the
+  // great systems, then the glands, defences, senses and reproduction.
+  topics: [
+    skeletal,
+    muscular,
+    cardiovascular,
+    respiratory,
+    nervous,
+    digestive,
+    urinary,
+    endocrine,
+    lymphatic,
+    reproductive,
+    senseOrgans,
+    integumentary,
+  ],
 };

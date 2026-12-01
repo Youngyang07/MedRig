@@ -147,5 +147,37 @@ export const nervous: Topic = {
         shape: "capsule",
       },
     },
+    {
+      id: "brain",
+      organs: { female: ["brain"], male: ["brain"] },
+      name: "Brain",
+      latin: "Encephalon",
+      subject: "anatomy",
+      topic: "nervous",
+      summary: "Cerebrum, cerebellum and brainstem as a whole organ.",
+      description: {
+        school:
+          "The whole brain: the large wrinkled cerebrum on top, the smaller cerebellum behind and below, and the brainstem connecting them to the spinal cord. Together they control everything from movement and memory to breathing.",
+        nursing:
+          "Weighs about 1.4 kg and receives roughly 15% of cardiac output while using around 20% of the body's oxygen, with almost no energy reserve — which is why a few minutes of arrest causes irreversible damage. Enclosed in a rigid skull, so any swelling raises intracranial pressure.",
+        mbbs:
+          "Cerebrum, diencephalon, cerebellum and brainstem, protected by meninges and suspended in CSF. The Monro-Kellie doctrine holds that the sum of brain, blood and CSF volumes is constant: compensation by CSF and venous displacement is limited, after which pressure rises steeply.",
+      },
+      function: {
+        school: "Controls thought, movement, senses and the body's automatic systems.",
+        nursing:
+          "Integrates sensory input, generates movement, supports cognition and emotion, and maintains autonomic functions including respiration and circulation through the brainstem.",
+        mbbs:
+          "Cerebral perfusion pressure equals mean arterial pressure minus intracranial pressure, and autoregulation holds flow constant between roughly 50 and 150 mmHg — a range that is lost in injured brain, making blood pressure control critical.",
+      },
+      clinical: {
+        school: "",
+        nursing:
+          "Use FAST for suspected stroke and treat it as time-critical. A falling GCS, rising blood pressure with bradycardia and irregular breathing is Cushing's triad, a late and ominous sign of raised intracranial pressure.",
+        mbbs:
+          "Uncal herniation compresses the oculomotor nerve, giving an ipsilateral fixed dilated pupil, then the midbrain. Extradural haematoma from middle meningeal artery injury classically has a lucid interval and a lens-shaped bleed; subdural haematoma from bridging veins is crescentic and commoner in the elderly and alcohol-dependent.",
+      },
+      mnemonic: "Cushing's triad: hypertension, bradycardia, irregular respiration — a late sign.",
+    },
   ],
 };
