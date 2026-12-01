@@ -1,0 +1,71 @@
+name: Check published MedRig anatomy
+on:
+  push:
+    branches: [render-anatomy-ed931378]
+    paths: ['.github/workflows/check-published-medrig.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: '.github'
+      - name: Read the packaged framework guide and inspect the published entry points
+        run: |
+          mkdir -p node_modules/next
+          npm pack --silent --pack-destination "$RUNNER_TEMP" next@16.4.6
+          tar -xzf "$RUNNER_TEMP/next-16.4.6.tgz" -C node_modules/next --strip-components=1 package/dist/docs
+          python3 - <<'PY'
+          import concurrent.futures, json, re, struct, time
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          guides = sorted(p for p in Path('node_modules/next/dist/docs').rglob('*public-folder*') if p.is_file())
+          if not guides:
+              guides = sorted(p for p in Path('node_modules/next/dist/docs').rglob('*') if p.is_file() and 'serve static files, like images' in p.read_text(errors='ignore'))
+          assert guides, 'Missing packaged public-folder documentation'
+          guide = next((p for p in guides if '01-app' in str(p)), guides[0])
+          paths = ['', 'subjects/anatomy', 'anatomy/index.html?body=female&organ=uterus', 'anatomy/catalog.js',
+                   'anatomy/female/uterus.glb', 'anatomy/female/uterus.png', 'anatomy/male/prostate.glb', 'anatomy/male/prostate.png']
+          hosts = ['https://youngyang07.github.io/MedRig/', 'https://med-rig.vercel.app/']
+          def get(item):
+              host, path = item
+              url = host + path + ('&' if '?' in path else '?') + 'revision=0b706f7de401'
+              row = {'url': host + path}
+              try:
+                  with urlopen(Request(url, headers={'User-Agent': 'MedRig release verification'}), timeout=20) as resp:
+                      row['status'] = resp.status
+                      data = resp.read(1800000)
+                      if path.endswith('.glb'):
+                          row['validGLB'] = data[:4] == b'glTF' and int.from_bytes(data[4:8],'little') == 2
+                      elif path.endswith('.png'):
+                          row['size'] = list(struct.unpack('>II', data[16:24])) if data.startswith(b'\x89PNG\r\n\x1a\n') else []
+                      elif path.endswith('catalog.js'):
+                          models=json.loads(data.decode().removeprefix('const MedRigOrgans = ').strip().removesuffix(';'))
+                          row['models']={sex:sum(m['sex']==sex for m in models) for sex in ['female','male']}
+                      else:
+                          html = data.decode(errors='replace')
+                          title = re.search(r'<title>(.*?)</title>',html,re.S|re.I)
+                          row['title'] = title[1] if title else ''
+                          row['organLink'] = 'anatomy/index.html' in html
+                          row['organPage'] = 'id="model-title"' in html and 'id="download-model"' in html
+                          row['nextApp'] = '/_next/' in html
+              except HTTPError as err: row['status'] = err.code
+              except Exception as err: row['error'] = str(err)
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results = list(pool.map(get, [(h,p) for h in hosts for p in paths]))
+          output = {'guidePath': str(guide), 'guide':guide.read_text(), 'production': results}
+          report = Path('.github/medrig-build/release-check.json')
+          report.parent.mkdir(parents=True, exist_ok=True)
+          report.write_text(json.dumps(output,indent=2)+'\n')
+          print(json.dumps(results, indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .github/medrig-build/release-check.json
+          git commit -m 'Record deployed anatomy checks in the release workspace'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
