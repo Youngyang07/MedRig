@@ -5,6 +5,7 @@ import { OrbitControls } from "@react-three/drei";
 
 import { BodyModel, nodesFor } from "@/components/viewer/BodyModel";
 import { BodyShell } from "@/components/viewer/BodyShell";
+import { OrganMesh, organsFor } from "@/components/viewer/OrganModel";
 import { StructureMesh } from "@/components/viewer/StructureMesh";
 import type { BodyModelId, BodySystem } from "@/lib/content-types";
 
@@ -33,6 +34,22 @@ export function AnatomyScene({
   const focusing = Boolean(focusIds?.length);
   const isFocus = (id: string) => Boolean(focusIds?.includes(id));
 
+  /**
+   * Whether to draw this entry from its catalogue organ model.
+   *
+   * The organ files are uncompressed, unlike the meshopt-packed body
+   * model, so fetching every one up front would add 6 MB to the male
+   * view and 9 MB to the female — several times the body model itself,
+   * on the page a student opens first. This app is built for patchy
+   * connections, so an organ is fetched when it is actually wanted:
+   * when its structure is selected, or highlighted by a physiology
+   * step. Everything else keeps the geometry it has today, so nothing
+   * disappears and the default view costs exactly what it did before.
+   */
+  const drawsOrgan = (entry: BodySystem["entries"][number]) =>
+    organsFor(entry, model).length > 0 &&
+    (selectedId === entry.id || isFocus(entry.id));
+
   return (
     <>
       {/* Lit entirely with explicit lights rather than an HDR environment
@@ -49,14 +66,56 @@ export function AnatomyScene({
 
       <BodyShell visible={showShell} />
 
-      {/* Entries the body model covers are drawn from its real geometry;
-          the rest fall back to primitives, so a system is never empty
-          just because the model lacks one structure. */}
+      {/* Three sources of geometry, best first: a dedicated organ model
+          from the Anatomy catalogue, then the whole-body model's own
+          nodes, then a primitive. Each entry takes the best it has for
+          the current model, so a system is never empty and never drawn
+          more coarsely than its assets allow.
+
+          Each organ is suspended on its own rather than behind one
+          boundary for the whole scene: they are megabyte-scale separate
+          downloads, and a shared boundary would blank every structure
+          until the slowest of them arrived. */}
+      {systems.flatMap((system) =>
+        system.entries
+          .filter(drawsOrgan)
+          .map((entry) => (
+            <Suspense
+              key={`organ-${entry.id}`}
+              // Hold the entry's approximate shape while the organ file
+              // downloads, so selecting a structure never makes it blink
+              // out. A primitive loads nothing, so this fallback cannot
+              // itself suspend.
+              fallback={
+                entry.placement ? (
+                  <StructureMesh
+                    structure={entry}
+                    color={system.color}
+                    selected={selectedId === entry.id}
+                    muted={focusing && !isFocus(entry.id)}
+                    showLabel={showLabels || isFocus(entry.id)}
+                    onSelect={onSelect}
+                  />
+                ) : null
+              }
+            >
+              <OrganMesh
+                entry={entry}
+                color={system.color}
+                model={model}
+                selected={selectedId === entry.id}
+                muted={focusing && !isFocus(entry.id)}
+                onSelect={onSelect}
+              />
+            </Suspense>
+          )),
+      )}
+
       <Suspense fallback={null}>
         <BodyModel
           entries={systems.flatMap((system) =>
             system.entries
-              .filter((e) => nodesFor(e, model).length > 0)
+              .filter((e) => !drawsOrgan(e) && nodesFor(e, model).length > 0)
               .map((entry) => ({ entry, color: system.color })),
           )}
           selectedId={selectedId}
@@ -70,7 +129,9 @@ export function AnatomyScene({
         system.entries
           // Coverage differs between the two models, so the fallback is
           // decided per model rather than once for the whole app.
-          .filter((e) => nodesFor(e, model).length === 0 && e.placement)
+          .filter(
+            (e) => !drawsOrgan(e) && nodesFor(e, model).length === 0 && e.placement,
+          )
           .map((structure) => (
             <StructureMesh
               key={structure.id}

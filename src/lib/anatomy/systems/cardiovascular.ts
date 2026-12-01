@@ -26,6 +26,10 @@ export const cardiovascular: Topic = {
   entries: [
     {
       id: "heart",
+      organs: {
+        female: ["heart"],
+        male: ["heart"],
+      },
       meshNodes: {
         male: [
           "Heart",
@@ -111,6 +115,10 @@ export const cardiovascular: Topic = {
     },
     {
       id: "aorta",
+      organs: {
+        female: ["aorta"],
+        male: ["aorta"],
+      },
       meshNodes: {
         male: [
           "Ascending aorta",

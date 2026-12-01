@@ -18,6 +18,9 @@ export const digestive: Topic = {
   entries: [
     {
       id: "stomach",
+      organs: {
+        male: ["stomach"],
+      },
       meshNodes: {
         male: [
           "Stomach",
@@ -61,6 +64,10 @@ export const digestive: Topic = {
     },
     {
       id: "liver",
+      organs: {
+        female: ["liver"],
+        male: ["liver"],
+      },
       name: "Liver",
       latin: "Hepar",
       subject: "anatomy",
@@ -96,6 +103,10 @@ export const digestive: Topic = {
     },
     {
       id: "small-intestine",
+      organs: {
+        female: ["small-intestine"],
+        male: ["small-intestine"],
+      },
       name: "Small Intestine",
       latin: "Intestinum tenue",
       subject: "anatomy",

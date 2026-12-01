@@ -129,6 +129,38 @@ on a slow connection. The scene is now lit entirely with local lights.
 If you want image-based lighting, commit the `.hdr` to `public/` and
 load it from there.
 
+## The Anatomy organ catalogue
+
+Besides the two whole-body models in `public/models/`, the repository
+carries the published site's per-organ catalogue in `anatomy/`: 122
+glTF files, 58 female and 64 male, exported from the same source and
+listed in `anatomy/catalog.js`.
+
+They are in the body's own world space — `anatomy/male/skin.glb` spans
+y 0 to 1.719, and `male/heart.glb` sits at y 1.252 to 1.358 — so they
+drop into the scene at the right place with no transform.
+
+An entry opts in through `organs`, a list of catalogue ids per model,
+and the viewer then prefers them over the body model's nodes and over
+the approximate primitive. Map only exact matches: the catalogue's
+`brain` is not the app's `cerebrum`, and an organ has no file for a
+part of itself, so `sa-node`, `alveoli` and `nephron` stay primitives.
+Mislabelled anatomy is worse than an honest approximation.
+
+`public/anatomy` is a symlink to `anatomy/`, because the files total
+122 MB and the published site serves them from that path already.
+Copying them into `public/` would double the repository.
+
+These exports are **not** meshopt-compressed, unlike the body models:
+fetching every mapped organ at once would add 6 MB to the male view and
+9 MB to the female. The viewer therefore loads an organ only when its
+structure is selected or highlighted by a physiology step. If you ever
+compress them, that gate can go.
+
+Run `npx tsx scripts/check-organs.ts` after editing any `organs`
+mapping. It fails on a file that does not exist and on any entry that
+would be drawn twice or not at all.
+
 ## Licensing
 
 Any anatomical mesh added here must have a licence compatible with this

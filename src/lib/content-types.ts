@@ -207,6 +207,23 @@ export interface Entry {
    * the shape is approximate.
    */
   meshNodes?: Partial<Record<BodyModelId, string[]>>;
+  /**
+   * Dedicated organ models from the Anatomy catalogue, keyed by model.
+   *
+   * These are separate per-organ glTF files carrying far more detail
+   * than the whole-body model's node for the same structure — a heart
+   * of 22 surfaces rather than one. They are exported from the same
+   * source in the same world space, so they drop into the scene at the
+   * right place with no transform.
+   *
+   * A list, because one structure can be several files: "Kidney" is the
+   * left and the right. Coverage differs by sex, so an entry can have
+   * an organ model for one and not the other, exactly as with
+   * `meshNodes`.
+   *
+   * Precedence when drawing: these, then `meshNodes`, then `placement`.
+   */
+  organs?: Partial<Record<BodyModelId, string[]>>;
   /** Optional standalone glTF/GLB under `public/models/`, if one exists. */
   mesh?: string;
 }
