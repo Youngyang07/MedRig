@@ -1,48 +1,12 @@
 "use client";
 
 import { Suspense } from "react";
-import { OrbitControls, useGLTF } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 
+import { BodyModel } from "@/components/viewer/BodyModel";
 import { BodyShell } from "@/components/viewer/BodyShell";
-import { placedEntries } from "@/lib/content";
 import { StructureMesh } from "@/components/viewer/StructureMesh";
-import type { BodySystem, Structure } from "@/lib/content-types";
-
-/**
- * Loads a real glTF/GLB asset for a structure.
- *
- * Dormant until anatomical assets are added under `public/models/`
- * (see `docs/ASSETS.md`). It is wired up now so that dropping in a
- * licensed model is a data change — set `mesh` on the structure — and
- * never a code change.
- */
-function GltfStructure({
-  structure,
-  selected,
-  onSelect,
-}: {
-  structure: Structure;
-  selected: boolean;
-  onSelect: (id: string) => void;
-}) {
-  const { scene } = useGLTF(structure.mesh as string);
-  const { position, rotation, size } = structure.placement ?? {
-    position: [0, 0, 0] as [number, number, number],
-    size: [1, 1, 1] as [number, number, number],
-  };
-  return (
-    <primitive
-      object={scene.clone()}
-      position={position}
-      rotation={rotation ?? [0, 0, 0]}
-      scale={selected ? size.map((s) => s * 1.08) : size}
-      onClick={(e: { stopPropagation: () => void }) => {
-        e.stopPropagation();
-        onSelect(structure.id);
-      }}
-    />
-  );
-}
+import type { BodySystem } from "@/lib/content-types";
 
 export interface AnatomySceneProps {
   systems: BodySystem[];
@@ -82,31 +46,26 @@ export function AnatomyScene({
 
       <BodyShell visible={showShell} />
 
+      {/* Entries the body model covers are drawn from its real geometry;
+          the rest fall back to primitives, so a system is never empty
+          just because the model lacks one structure. */}
+      <Suspense fallback={null}>
+        <BodyModel
+          entries={systems.flatMap((system) =>
+            system.entries
+              .filter((e) => e.meshNodes?.length)
+              .map((entry) => ({ entry, color: system.color })),
+          )}
+          selectedId={selectedId}
+          focusIds={focusIds}
+          onSelect={onSelect}
+        />
+      </Suspense>
+
       {systems.map((system) =>
-        // Only entries with a body placement can be drawn; the rest of
-        // the platform's content lives outside the 3D model.
-        placedEntries(system).map((structure) =>
-          structure.mesh ? (
-            <Suspense
-              key={structure.id}
-              fallback={
-                <StructureMesh
-                  structure={structure}
-                  color={system.color}
-                  selected={selectedId === structure.id}
-                  muted={focusing && !isFocus(structure.id)}
-                  showLabel={showLabels || isFocus(structure.id)}
-                  onSelect={onSelect}
-                />
-              }
-            >
-              <GltfStructure
-                structure={structure}
-                selected={selectedId === structure.id}
-                onSelect={onSelect}
-              />
-            </Suspense>
-          ) : (
+        system.entries
+          .filter((e) => !e.meshNodes?.length && e.placement)
+          .map((structure) => (
             <StructureMesh
               key={structure.id}
               structure={structure}
@@ -116,8 +75,7 @@ export function AnatomyScene({
               showLabel={showLabels || isFocus(structure.id)}
               onSelect={onSelect}
             />
-          ),
-        ),
+          )),
       )}
 
       <OrbitControls

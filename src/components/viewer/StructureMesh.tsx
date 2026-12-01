@@ -57,8 +57,12 @@ export function StructureMesh({
 
   if (!placement) return null;
 
-  const emphasis = selected ? 0.55 : hovered ? 0.3 : 0;
-  const opacity = muted && !selected && !hovered ? 0.18 : selected ? 0.95 : 0.72;
+  // Deliberately faint. These primitives are schematic stand-ins for
+  // structures the body model does not contain, and they sit in the
+  // same scene as real geometry — at solid opacity they both occlude
+  // the real meshes and read as though they were just as accurate.
+  const emphasis = selected ? 0.5 : hovered ? 0.25 : 0;
+  const opacity = muted && !selected && !hovered ? 0.06 : selected ? 0.4 : 0.16;
 
   return (
     <group position={position} rotation={rotation ?? [0, 0, 0]}>
@@ -97,6 +101,8 @@ export function StructureMesh({
           opacity={opacity}
           roughness={0.45}
           metalness={0.05}
+          // Never occlude real anatomy behind a placeholder.
+          depthWrite={false}
         />
       </mesh>
 

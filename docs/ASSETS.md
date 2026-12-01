@@ -2,20 +2,59 @@
 
 ## What ships today
 
-MedRig currently draws every structure from **simple primitives** —
-spheres, capsules, boxes and cylinders — positioned and scaled in real
-anatomical coordinates. Nothing in `public/models/` is required for the
-app to run.
+`public/models/medrig-male.glb` (3.2 MB) holds real anatomy derived from
+**BodyParts3D** (CC BY 4.0). 14 of MedRig's anatomy entries render from
+it; the rest fall back to primitives and are labelled in the UI as
+approximate. See `public/models/CREDITS.md` for the attribution, which
+the licence requires you keep.
 
-This is a deliberate starting point, not an oversight. Accurate
-anatomical meshes are large, licensed assets; shipping the app without
-them means it is usable, testable and deployable from day one, and that
-no one has to negotiate a licence before they can see whether the
-teaching content works.
+### How an entry finds its geometry
 
-The primitives are **teaching representations, not anatomically exact
-reconstructions**, and the footer says so on every page. Keep that
-disclaimer until real meshes are in place.
+The model is **one file with named nodes**, not a mesh per structure, so
+an entry lists the node names that make it up:
+
+```ts
+{
+  id: "deltoid",
+  meshNodes: [
+    "Acromial part of left deltoid",
+    "Clavicular part of left deltoid",
+    "Spinal part of left deltoid",
+    // ... and the right side
+  ],
+  placement: { /* still used if the nodes are missing */ },
+}
+```
+
+Names are Terminologia Anatomica, as the source uses them. Lookup is
+normalised (case, spaces, punctuation), because **three.js sanitises
+glTF node names when it builds the scene graph** — "Fifth lumbar
+vertebra" in the file becomes `Fifth_lumbar_vertebra` in the scene. Match
+on the raw name and every multi-word structure silently fails to render.
+
+### Regenerating the model
+
+The upstream file is ~69 MB with 2,249 nodes. `scripts/extract-model.mjs`
+keeps only the nodes listed in `scripts/model-nodes.json`, prunes the
+orphans and compresses with `EXT_meshopt_compression` (chosen over Draco
+because it decodes far faster on the phones students actually use):
+
+```bash
+node scripts/extract-model.mjs <source.glb> public/models/medrig-male.glb scripts/model-nodes.json
+```
+
+It reports how many requested names matched, so a typo in a node name
+surfaces as `missing` rather than as a structure that quietly never
+appears. Add a name to `model-nodes.json`, re-run, then reference it from
+an entry's `meshNodes`.
+
+### What the model does not contain
+
+Lungs, quadriceps, small intestine and skull are absent upstream, as is
+anything microscopic (alveoli, nephron, SA node). Those entries keep
+their primitives and show an "approximate shape" note. Do not map them to
+a near-miss node — labelling the caudate lobe as "Liver" would be worse
+than a placeholder.
 
 ## The coordinate system
 

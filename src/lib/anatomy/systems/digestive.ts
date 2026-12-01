@@ -18,6 +18,7 @@ export const digestive: Topic = {
   entries: [
     {
       id: "stomach",
+      meshNodes: ["Stomach"],
       name: "Stomach",
       latin: "Gaster",
       subject: "anatomy",

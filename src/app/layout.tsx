@@ -36,8 +36,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               textbook and your institution&apos;s protocols.
             </p>
             <p>
-              Models are simplified teaching representations, not anatomically exact
-              reconstructions.
+              3D anatomy is derived from{" "}
+              <a
+                href="https://lifesciencedb.jp/bp3d/"
+                className="underline hover:text-slate-700 dark:hover:text-slate-300"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                BodyParts3D
+              </a>
+              , &copy; The Database Center for Life Science, licensed{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                className="underline hover:text-slate-700 dark:hover:text-slate-300"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                CC BY 4.0
+              </a>
+              . Structures the model does not yet include are drawn as approximate
+              shapes and labelled as such.
             </p>
           </div>
         </footer>

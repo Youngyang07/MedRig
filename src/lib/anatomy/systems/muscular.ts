@@ -18,6 +18,12 @@ export const muscular: Topic = {
   entries: [
     {
       id: "biceps-brachii",
+      meshNodes: [
+        "Long head of left biceps brachii",
+        "Short head of left biceps brachii",
+        "Long head of right biceps brachii",
+        "Short head of right biceps brachii",
+      ],
       name: "Biceps Brachii",
       latin: "Musculus biceps brachii",
       subject: "anatomy",
@@ -55,6 +61,14 @@ export const muscular: Topic = {
     },
     {
       id: "deltoid",
+      meshNodes: [
+        "Acromial part of left deltoid",
+        "Clavicular part of left deltoid",
+        "Spinal part of left deltoid",
+        "Acromial part of right deltoid",
+        "Clavicular part of right deltoid",
+        "Spinal part of right deltoid",
+      ],
       name: "Deltoid",
       latin: "Musculus deltoideus",
       subject: "anatomy",

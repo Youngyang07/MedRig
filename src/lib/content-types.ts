@@ -186,10 +186,17 @@ export interface Entry {
    */
   placement?: Placement;
   /**
-   * Optional path to a glTF/GLB mesh under `public/models/`. When present
-   * the viewer loads it instead of drawing the `placement` primitive.
-   * See `docs/ASSETS.md` for the asset pipeline.
+   * Node names inside the shared body model (`public/models/medrig-male.glb`).
+   *
+   * The anatomical model is one file with named Terminologia Anatomica
+   * nodes, not a mesh per structure, so an entry points at the nodes
+   * that make it up — "Heart" is a group of 19, the deltoid is three
+   * parts a side. When this is set the viewer renders real geometry and
+   * ignores `placement`, which stays as the fallback for structures the
+   * model does not contain.
    */
+  meshNodes?: string[];
+  /** Optional standalone glTF/GLB under `public/models/`, if one exists. */
   mesh?: string;
 }
 

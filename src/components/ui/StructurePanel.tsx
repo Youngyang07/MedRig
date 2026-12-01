@@ -65,6 +65,12 @@ export function StructurePanel({
                 {structure.latin}
               </p>
             )}
+            {structure.subject === "anatomy" && !structure.meshNodes?.length && (
+              <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">
+                Shown as an approximate shape — this structure is not in the 3D
+                model yet.
+              </p>
+            )}
           </div>
         </div>
       </header>

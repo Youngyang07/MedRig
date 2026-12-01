@@ -18,6 +18,7 @@ export const urinary: Topic = {
   entries: [
     {
       id: "kidney",
+      meshNodes: ["Left kidney", "Right kidney"],
       name: "Kidney",
       latin: "Ren",
       subject: "anatomy",
@@ -91,6 +92,7 @@ export const urinary: Topic = {
     },
     {
       id: "bladder",
+      meshNodes: ["Urinary bladder"],
       name: "Urinary Bladder",
       latin: "Vesica urinaria",
       subject: "anatomy",

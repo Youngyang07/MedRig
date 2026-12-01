@@ -18,6 +18,11 @@ export const nervous: Topic = {
   entries: [
     {
       id: "cerebrum",
+      meshNodes: [
+        "White matter of left cerebral hemisphere",
+        "White matter of right cerebral hemisphere",
+        "Corpus callosum",
+      ],
       name: "Cerebrum",
       latin: "Cerebrum",
       subject: "anatomy",
@@ -54,6 +59,7 @@ export const nervous: Topic = {
     },
     {
       id: "cerebellum",
+      meshNodes: ["Cerebellum"],
       name: "Cerebellum",
       latin: "Cerebellum",
       subject: "anatomy",
