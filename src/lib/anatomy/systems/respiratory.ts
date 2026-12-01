@@ -214,5 +214,99 @@ export const respiratory: Topic = {
         shape: "sphere",
       },
     },
+    {
+      id: "nose",
+      organs: { female: ["nose"], male: ["nose"] },
+      name: "Nose & Nasal Cavity",
+      latin: "Nasus",
+      subject: "anatomy",
+      topic: "respiratory",
+      summary: "Conditions inspired air and houses the olfactory epithelium.",
+      description: {
+        school:
+          "The nose warms, moistens and filters the air you breathe in, and contains the cells that let you smell.",
+        nursing:
+          "Divided by the septum, with three turbinates on each lateral wall creating turbulence that brings air into contact with the mucosa. Humidification is why unhumidified oxygen dries and cracks the mucosa, and why nasal cannulae above 4 L/min become uncomfortable.",
+        mbbs:
+          "Respiratory epithelium over a rich venous plexus warms air to body temperature within a short distance. Olfactory epithelium occupies the roof; its fibres pass through the cribriform plate, which is why fracture there causes anosmia and CSF rhinorrhoea.",
+      },
+      function: {
+        school: "Warms, cleans and moistens air, and lets you smell.",
+        nursing:
+          "Filtration by vibrissae and mucus, warming, humidification, olfaction, and voice resonance.",
+        mbbs:
+          "Mucociliary clearance moves the mucus blanket posteriorly to the pharynx; impaired in cystic fibrosis and primary ciliary dyskinesia.",
+      },
+      clinical: {
+        school: "",
+        nursing:
+          "Most nosebleeds come from Little's area on the anterior septum: sit the patient forward and pinch the soft part of the nose for 10 to 15 minutes. Clear fluid from the nose after head injury may be CSF and needs urgent assessment.",
+        mbbs:
+          "Kiesselbach's plexus in Little's area is the anastomosis of several arteries and the source of most epistaxis; posterior bleeds from the sphenopalatine artery are heavier. Cribriform plate fracture risks meningitis.",
+      },
+    },
+    {
+      id: "pharynx",
+      organs: { male: ["pharynx"] },
+      name: "Pharynx",
+      latin: "Pharynx",
+      subject: "anatomy",
+      topic: "respiratory",
+      summary: "Shared airway and food passage: naso-, oro- and laryngopharynx.",
+      description: {
+        school:
+          "The throat — a muscular tube behind the nose and mouth that both air and food pass through. Swallowing has to close the airway briefly to keep food out of it.",
+        nursing:
+          "Three parts: nasopharynx above the soft palate, oropharynx behind the mouth, and laryngopharynx leading to larynx and oesophagus. Because air and food share this space, any impairment of the swallow risks aspiration — a swallow assessment before oral intake after stroke is essential.",
+        mbbs:
+          "Three constrictor muscles supplied by the pharyngeal plexus (vagus), with stylopharyngeus supplied by the glossopharyngeal nerve. Killian's dehiscence between the two parts of inferior constrictor is the site of a pharyngeal pouch.",
+      },
+      function: {
+        school: "Carries both air and food.",
+        nursing:
+          "Conducts air to the larynx and food to the oesophagus, with protective closure of the laryngeal inlet during swallowing, and contributes to speech resonance.",
+        mbbs:
+          "The pharyngeal phase of swallowing is a rapid involuntary reflex: soft palate elevates, larynx rises, epiglottis deflects and the upper oesophageal sphincter relaxes.",
+      },
+      clinical: {
+        school: "",
+        nursing:
+          "Drooling, a wet voice after drinking, or coughing on swallowing all suggest an unsafe swallow. Keep nil by mouth until formally assessed.",
+        mbbs:
+          "A pharyngeal pouch through Killian's dehiscence causes regurgitation of undigested food, halitosis and aspiration. Nasopharyngeal carcinoma is associated with Epstein-Barr virus and often presents with a neck node or unilateral middle-ear effusion.",
+      },
+    },
+    {
+      id: "larynx",
+      organs: { female: ["larynx"], male: ["larynx"] },
+      name: "Larynx",
+      latin: "Larynx",
+      subject: "anatomy",
+      topic: "respiratory",
+      summary: "Cartilaginous voice box guarding the airway below the pharynx.",
+      description: {
+        school:
+          "The voice box. Air passing between two folds of tissue makes them vibrate, producing sound. It also closes to stop food entering the lungs.",
+        nursing:
+          "Suspended from the hyoid, made of thyroid, cricoid and arytenoid cartilages with the epiglottis above. The cricoid is the only complete ring in the airway, which is why cricoid pressure can occlude the oesophagus and why a cricoid-sized tube matters in children.",
+        mbbs:
+          "All intrinsic muscles are supplied by the recurrent laryngeal nerve except cricothyroid (external laryngeal nerve). Sensation above the vocal folds is internal laryngeal, below is recurrent laryngeal. The cricothyroid membrane is the site for emergency surgical airway.",
+      },
+      function: {
+        school: "Makes your voice and protects your airway.",
+        nursing:
+          "Phonation, airway protection during swallowing, and the cough reflex that clears the airway.",
+        mbbs:
+          "Posterior cricoarytenoid is the only abductor of the vocal folds — the muscle that keeps the airway open. Its bilateral failure is life-threatening.",
+      },
+      clinical: {
+        school: "",
+        nursing:
+          "Hoarseness lasting more than three weeks, especially in a smoker, needs urgent referral. Stridor indicates upper airway narrowing and is an emergency.",
+        mbbs:
+          "The left recurrent laryngeal nerve loops under the aortic arch, so hoarseness can signal lung cancer, mediastinal nodes or an aortic aneurysm. Thyroid surgery risks both this nerve and the external laryngeal nerve, which weakens high-pitched voice.",
+      },
+      mnemonic: "Posterior CricoArytenoid: Please Come in, the only abductor.",
+    },
   ],
 };

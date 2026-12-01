@@ -73,16 +73,21 @@ export function StructurePanel({
                 {structure.latin}
               </p>
             )}
-            {/* Only a primitive is approximate. An entry drawn from a
-                catalogue organ model, or from the body model's own
-                nodes, is real geometry and must not be disclaimed. */}
+            {/* Say exactly what the viewer is showing. Real geometry —
+                a catalogue organ, or the body model's own nodes — is
+                never disclaimed. Without either, the entry is drawn as
+                a primitive if it has a placement, and not drawn at all
+                if it has none; claiming an approximate shape in the
+                second case would describe something that is not on
+                screen. */}
             {model &&
               structure.subject === "anatomy" &&
               !structure.organs?.[model]?.length &&
               !structure.meshNodes?.[model]?.length && (
                 <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">
-                  Shown as an approximate shape — this structure is not in the{" "}
-                  {model} model.
+                  {structure.placement
+                    ? `Shown as an approximate shape — this structure is not in the ${model} model.`
+                    : `Not included in the ${model} model — switch models to see it.`}
                 </p>
               )}
           </div>
