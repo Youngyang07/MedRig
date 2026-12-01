@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The GitHub Pages site merged in from the other history. It is
+    // hand-written browser JS and CommonJS build scripts, not part of the
+    // Next app, so the app's TypeScript rules do not apply to it.
+    "atlas/**",
   ]),
 ]);
 
