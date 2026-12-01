@@ -2,11 +2,17 @@
 
 ## What ships today
 
-`public/models/medrig-male.glb` (3.2 MB) holds real anatomy derived from
-**BodyParts3D** (CC BY 4.0). 14 of MedRig's anatomy entries render from
-it; the rest fall back to primitives and are labelled in the UI as
-approximate. See `public/models/CREDITS.md` for the attribution, which
-the licence requires you keep.
+Two models ship, both derived from **BodyParts3D** (CC BY 4.0):
+`medrig-male.glb` (3.2 MB) and `medrig-female.glb` (2.3 MB). The viewer
+has a Male/Female toggle; only the default is preloaded, and the other
+is fetched when first selected.
+
+They are **different datasets, not a matched pair** — different naming,
+different coverage. 14 entries have male geometry, 6 have female. Where
+a model lacks a structure the entry falls back to its primitive and the
+UI says so, naming the model. See `public/models/CREDITS.md` for the
+coverage table and the attribution, which the licence requires you
+keep.
 
 ### How an entry finds its geometry
 
@@ -15,16 +21,19 @@ an entry lists the node names that make it up:
 
 ```ts
 {
-  id: "deltoid",
-  meshNodes: [
-    "Acromial part of left deltoid",
-    "Clavicular part of left deltoid",
-    "Spinal part of left deltoid",
-    // ... and the right side
-  ],
-  placement: { /* still used if the nodes are missing */ },
+  id: "femur",
+  meshNodes: {
+    male: ["Left femur", "Right femur"],
+    female: ["Femur (left)", "Femur (right)"],
+  },
+  placement: { /* still used where a model has neither */ },
 }
 ```
+
+Omit a model's key when it genuinely does not contain the structure.
+Do **not** map a near-miss: labelling `"Cerebellar vermis"` as the
+cerebellum, or `"Caudate lobe of liver"` as the liver, is worse for a
+medical student than an honest placeholder.
 
 Names are Terminologia Anatomica, as the source uses them. Lookup is
 normalised (case, spaces, punctuation), because **three.js sanitises
@@ -40,7 +49,11 @@ orphans and compresses with `EXT_meshopt_compression` (chosen over Draco
 because it decodes far faster on the phones students actually use):
 
 ```bash
-node scripts/extract-model.mjs <source.glb> public/models/medrig-male.glb scripts/model-nodes.json
+node scripts/extract-model.mjs <male-source.glb> public/models/medrig-male.glb scripts/model-nodes.json
+```
+
+```bash
+node scripts/extract-model.mjs <female-source.glb> public/models/medrig-female.glb scripts/model-nodes-female.json
 ```
 
 It reports how many requested names matched, so a typo in a node name

@@ -10,9 +10,28 @@ import {
   type Object3DEventMap,
 } from "three";
 
-import type { Entry } from "@/lib/content-types";
+import type { BodyModelId, Entry } from "@/lib/content-types";
 
-export const BODY_MODEL_URL = "/models/medrig-male.glb";
+export const BODY_MODEL_URLS: Record<BodyModelId, string> = {
+  male: "/models/medrig-male.glb",
+  female: "/models/medrig-female.glb",
+};
+
+// Only the default is preloaded. The other model is a separate download
+// and most sessions never switch, so fetching both up front would double
+// the cost for no benefit.
+useGLTF.preload(BODY_MODEL_URLS.male);
+
+/**
+ * Node names an entry uses in a given model, if that model has it.
+ *
+ * The two models are independent datasets — different coverage,
+ * different naming — so an entry can have geometry in one and not the
+ * other, and falls back to its primitive where it does not.
+ */
+export function nodesFor(entry: Entry, model: BodyModelId): string[] {
+  return entry.meshNodes?.[model] ?? [];
+}
 
 /**
  * Normalise a node name for lookup.
@@ -28,7 +47,6 @@ function normalizeNodeName(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 }
 
-useGLTF.preload(BODY_MODEL_URL);
 
 /**
  * Renders real anatomy from the shared body model.
@@ -79,18 +97,27 @@ interface EntryMeshProps {
   muted: boolean;
   onSelect: (id: string) => void;
   nodes: Map<string, Object3D>;
+  model: BodyModelId;
 }
 
-function EntryMesh({ entry, color, selected, muted, onSelect, nodes }: EntryMeshProps) {
+function EntryMesh({
+  entry,
+  color,
+  selected,
+  muted,
+  onSelect,
+  nodes,
+  model,
+}: EntryMeshProps) {
   // Cloning is the expensive part, so do it once per entry rather than
   // on every selection change.
   const objects = useMemo(
     () =>
-      (entry.meshNodes ?? [])
+      nodesFor(entry, model)
         .map((name) => nodes.get(normalizeNodeName(name)))
         .filter((o): o is Object3D => Boolean(o))
         .map((o) => cloneForEntry(o, color)),
-    [entry.meshNodes, nodes, color],
+    [entry, model, nodes, color],
   );
 
   const opacity = selected ? 1 : muted ? 0.12 : 1;
@@ -146,10 +173,17 @@ export interface BodyModelProps {
   selectedId: string | null;
   focusIds?: string[];
   onSelect: (id: string) => void;
+  model: BodyModelId;
 }
 
-export function BodyModel({ entries, selectedId, focusIds, onSelect }: BodyModelProps) {
-  const { scene } = useGLTF(BODY_MODEL_URL);
+export function BodyModel({
+  entries,
+  selectedId,
+  focusIds,
+  onSelect,
+  model,
+}: BodyModelProps) {
+  const { scene } = useGLTF(BODY_MODEL_URLS[model]);
 
   // Normalised name -> node, built once per loaded model.
   const nodes = useMemo(() => {
@@ -169,10 +203,11 @@ export function BodyModel({ entries, selectedId, focusIds, onSelect }: BodyModel
     <group>
       {entries.map(({ entry, color }) => (
         <EntryMesh
-          key={entry.id}
+          key={`${model}-${entry.id}`}
           entry={entry}
           color={color}
           nodes={nodes}
+          model={model}
           selected={selectedId === entry.id}
           muted={focusing && !focusIds?.includes(entry.id)}
           onSelect={onSelect}

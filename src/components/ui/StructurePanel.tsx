@@ -1,6 +1,11 @@
 "use client";
 
-import { atLevel, type LearningLevel, type Structure } from "@/lib/content-types";
+import {
+  atLevel,
+  type BodyModelId,
+  type LearningLevel,
+  type Structure,
+} from "@/lib/content-types";
 
 function Section({
   title,
@@ -39,10 +44,13 @@ export function StructurePanel({
   structure,
   level,
   accentColor,
+  model,
 }: {
   structure: Structure;
   level: LearningLevel;
   accentColor: string;
+  /** Set when shown beside the 3D viewer, so the note matches what is drawn. */
+  model?: BodyModelId;
 }) {
   const showLatin = level !== "school" && structure.latin;
   const showClinical = level !== "school" && structure.clinical;
@@ -65,12 +73,14 @@ export function StructurePanel({
                 {structure.latin}
               </p>
             )}
-            {structure.subject === "anatomy" && !structure.meshNodes?.length && (
-              <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">
-                Shown as an approximate shape — this structure is not in the 3D
-                model yet.
-              </p>
-            )}
+            {model &&
+              structure.subject === "anatomy" &&
+              !structure.meshNodes?.[model]?.length && (
+                <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">
+                  Shown as an approximate shape — this structure is not in the{" "}
+                  {model} model.
+                </p>
+              )}
           </div>
         </div>
       </header>

@@ -6,7 +6,12 @@ import { useMemo, useState } from "react";
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { SYSTEMS } from "@/lib/anatomy/systems";
-import { atLevel, type AnatomyTopicId } from "@/lib/content-types";
+import {
+  BODY_MODELS,
+  atLevel,
+  type AnatomyTopicId,
+  type BodyModelId,
+} from "@/lib/content-types";
 
 // three.js must never run during SSR, and it is the heaviest thing in the
 // bundle — so load it only in the browser, only when the explorer mounts.
@@ -31,6 +36,7 @@ export function Explorer() {
   const [selectedId, setSelectedId] = useState<string | null>("heart");
   const [showLabels, setShowLabels] = useState(false);
   const [showShell, setShowShell] = useState(true);
+  const [model, setModel] = useState<BodyModelId>("male");
 
   const shown = useMemo(
     () => SYSTEMS.filter((s) => activeSystems.includes(s.id as AnatomyTopicId)),
@@ -117,6 +123,29 @@ export function Explorer() {
             />
             Body outline
           </label>
+
+          <div
+            role="radiogroup"
+            aria-label="Anatomical model"
+            className="mt-1 inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-700 dark:bg-slate-800/80"
+          >
+            {BODY_MODELS.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={model === m.id}
+                onClick={() => setModel(m.id)}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                  model === m.id
+                    ? "bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {shown.length > 0 && (
@@ -156,6 +185,7 @@ export function Explorer() {
             showLabels={showLabels}
             showShell={showShell}
             onSelect={setSelectedId}
+            model={model}
           />
           <p className="pointer-events-none absolute bottom-2 left-0 right-0 text-center text-[11px] text-slate-400">
             Drag to rotate · scroll to zoom · click a structure to study it
@@ -178,6 +208,7 @@ export function Explorer() {
               structure={selected.structure}
               level={level}
               accentColor={selected.system.color}
+              model={model}
             />
           ) : shown.length === 0 ? (
             <p className="text-sm text-slate-500">

@@ -26,7 +26,11 @@ export const cardiovascular: Topic = {
   entries: [
     {
       id: "heart",
-      meshNodes: ["Heart"],
+      meshNodes: {
+        male: [
+          "Heart",
+        ],
+      },
       name: "Heart",
       latin: "Cor",
       subject: "anatomy",
@@ -66,7 +70,11 @@ export const cardiovascular: Topic = {
     },
     {
       id: "left-ventricle",
-      meshNodes: ["Cavity of left ventricle"],
+      meshNodes: {
+        male: [
+          "Cavity of left ventricle",
+        ],
+      },
       name: "Left Ventricle",
       latin: "Ventriculus sinister",
       subject: "anatomy",
@@ -103,12 +111,19 @@ export const cardiovascular: Topic = {
     },
     {
       id: "aorta",
-      meshNodes: [
-        "Ascending aorta",
-        "Arch of aorta",
-        "Descending thoracic aorta",
-        "Abdominal aorta",
-      ],
+      meshNodes: {
+        male: [
+          "Ascending aorta",
+          "Arch of aorta",
+          "Descending thoracic aorta",
+          "Abdominal aorta",
+        ],
+        female: [
+          "Ascending aorta",
+          "Descending aorta a",
+          "Descending aorta b",
+        ],
+      },
       name: "Aorta",
       latin: "Aorta",
       subject: "anatomy",

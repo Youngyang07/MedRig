@@ -18,7 +18,11 @@ export const respiratory: Topic = {
   entries: [
     {
       id: "trachea",
-      meshNodes: ["Trachea"],
+      meshNodes: {
+        male: [
+          "Trachea",
+        ],
+      },
       name: "Trachea",
       latin: "Trachea",
       subject: "anatomy",
@@ -124,7 +128,11 @@ export const respiratory: Topic = {
     },
     {
       id: "diaphragm",
-      meshNodes: ["Diaphragm"],
+      meshNodes: {
+        male: [
+          "Diaphragm",
+        ],
+      },
       name: "Diaphragm",
       latin: "Diaphragma",
       subject: "anatomy",

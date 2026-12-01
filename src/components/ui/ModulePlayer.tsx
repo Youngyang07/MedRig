@@ -72,6 +72,7 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
             // labelling everything turns the chest into a pile of
             // overlapping pills.
             showLabels={false}
+            model="male"
             showShell
             onSelect={() => {
               /* Selection is driven by the module's steps here, not by clicks. */

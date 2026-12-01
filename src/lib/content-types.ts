@@ -145,6 +145,14 @@ export function atLevel(text: LeveledText, level: LearningLevel): string {
  * adult body spans roughly y = 0 (soles) to y = 1.75 (vertex), so these
  * numbers read as real anatomical positions rather than arbitrary units.
  */
+/** Which anatomical model a set of node names belongs to. */
+export type BodyModelId = "male" | "female";
+
+export const BODY_MODELS: readonly { id: BodyModelId; label: string }[] = [
+  { id: "male", label: "Male" },
+  { id: "female", label: "Female" },
+] as const;
+
 export interface Placement {
   position: [number, number, number];
   /** Box/ellipsoid extents in metres. */
@@ -186,16 +194,19 @@ export interface Entry {
    */
   placement?: Placement;
   /**
-   * Node names inside the shared body model (`public/models/medrig-male.glb`).
+   * Node names inside each body model, keyed by model.
    *
-   * The anatomical model is one file with named Terminologia Anatomica
-   * nodes, not a mesh per structure, so an entry points at the nodes
-   * that make it up — "Heart" is a group of 19, the deltoid is three
-   * parts a side. When this is set the viewer renders real geometry and
-   * ignores `placement`, which stays as the fallback for structures the
-   * model does not contain.
+   * A model is one file with named Terminologia Anatomica nodes, not a
+   * mesh per structure, so an entry points at the nodes that make it up
+   * — "Heart" is a group of 19, the deltoid is three parts a side.
+   *
+   * The two models are different datasets rather than a matched pair,
+   * with their own naming and their own coverage, so the lists are kept
+   * separately instead of being shared. Where a model has no entry for
+   * a structure, the viewer falls back to `placement` and the UI says
+   * the shape is approximate.
    */
-  meshNodes?: string[];
+  meshNodes?: Partial<Record<BodyModelId, string[]>>;
   /** Optional standalone glTF/GLB under `public/models/`, if one exists. */
   mesh?: string;
 }

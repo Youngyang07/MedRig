@@ -18,7 +18,18 @@ export const urinary: Topic = {
   entries: [
     {
       id: "kidney",
-      meshNodes: ["Left kidney", "Right kidney"],
+      meshNodes: {
+        male: [
+          "Left kidney",
+          "Right kidney",
+        ],
+        female: [
+          "Kidney capsule (left)",
+          "Kidney capsule (right)",
+          "Outer cortex of kidney (left)",
+          "Outer cortex of kidney (right)",
+        ],
+      },
       name: "Kidney",
       latin: "Ren",
       subject: "anatomy",
@@ -92,7 +103,17 @@ export const urinary: Topic = {
     },
     {
       id: "bladder",
-      meshNodes: ["Urinary bladder"],
+      meshNodes: {
+        male: [
+          "Urinary bladder",
+        ],
+        female: [
+          "Fundus of urinary bladder base",
+          "Fundus of urinary bladder dome",
+          "Trigone of urinary bladder",
+          "Urinary bladder neck smooth muscle",
+        ],
+      },
       name: "Urinary Bladder",
       latin: "Vesica urinaria",
       subject: "anatomy",
