@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <title>Organ atlas · MedRig Anatomy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#model-title">Skip to the model</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="?" aria-label="MedRig Anatomy home"><span class="brand-mark" aria-hidden="true">M</span>MedRig</a>
+      <nav aria-label="Workspace">
+        <a href="?" aria-current="page">Anatomy</a>
+        <a id="body-atlas" href="../MedRig-Atlas.html">Body atlas</a>
+        <a href="../index.html">Courses</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <div><p class="section-name">Anatomy</p><h1>Organ atlas</h1></div>
+      <fieldset class="reference"><legend>Reference model</legend><div>
+        <button type="button" id="female" aria-pressed="true">Female</button>
+        <button type="button" id="male" aria-pressed="false">Male</button>
+      </div></fieldset>
+    </div>
+    <div class="layout">
+      <aside class="catalog" aria-label="Organ catalog">
+        <h2>Find an organ</h2>
+        <label for="search">Search the catalog</label>
+        <input id="search" type="search" autocomplete="off" placeholder="Search organs">
+        <label for="system">Body system</label>
+        <select id="system"><option value="">All systems</option></select>
+        <p id="match-count" role="status"></p>
+        <div id="items"></div><p id="no-matches" hidden></p><div id="other-reference"></div>
+      </aside>
+      <article class="model" aria-labelledby="model-title">
+        <div class="stage">
+          <div class="stage-title">
+            <div><p id="current-system"></p><h2 id="model-title" tabindex="-1">Heart</h2></div>
+            <label>View<select id="orientation">
+              <option value="default">Atlas view</option><option value="anterior">Anterior</option>
+              <option value="posterior">Posterior</option><option value="left">Left lateral</option>
+              <option value="right">Right lateral</option><option value="custom" hidden>Custom</option>
+            </select></label>
+          </div>
+          <div class="viewport" id="viewport" tabindex="0" aria-label="3D organ model. Drag or use the arrow keys to rotate. Scroll or use plus and minus to zoom. Home resets the camera.">
+            <img id="poster" alt="">
+            <canvas id="gpu" aria-label="Interactive organ model" hidden></canvas>
+            <canvas id="software" aria-label="Interactive organ model" hidden></canvas>
+          </div>
+          <div class="stage-foot"><span id="stage-status" role="status">Opening model…</span>
+            <div><button id="smaller" aria-label="Zoom out">−</button><button id="larger" aria-label="Zoom in">+</button><button id="fit">Fit view</button></div>
+          </div>
+        </div>
+        <div class="detail">
+          <div class="anatomy-info"><label for="structure">Isolate a structure</label><select id="structure" disabled><option>Entire organ</option></select>
+            <p id="coverage"></p><p class="meta" id="metrics"></p>
+          </div>
+          <div class="downloads"><a id="download-model" class="primary" download>Download 3D model <span>GLB</span></a>
+            <button id="save-png" type="button">Save current view in 4K</button><a id="download-render" download>Download rendered PNG</a>
+          </div>
+        </div>
+        <div id="file-help" class="notice" hidden><label>Open the local GLB<input type="file" id="local-file" accept=".glb,model/gltf-binary"></label><p id="file-hint"></p></div>
+        <p id="notice" role="status"></p>
+      </article>
+    </div>
+    <details id="credits"><summary>Sources and model coverage</summary>
+      <p>Female organ surfaces are from the HuBMAP Human Reference Atlas by Kristen Browne and Heidi Schlehlein, based on the National Library of Medicine Visible Human Project. The fitted female nasal bones and the male anatomy come from BodyParts3D, © The Database Center for Life Science.</p>
+      <p>MedRig groups the source meshes by organ, preserves their scale and identifiers, and uses illustrative colors. The catalog includes organs, their subdivisions and associated structures. Coverage differs by reference. The placenta and cord use a separate pregnancy specimen.</p>
+      <p><a href="https://github.com/slorksmo/Human-Atlas/blob/5bb5713aab18d7fe9380c3339eb09f173491ea06/public/ATTRIBUTION.md">Source geometry and attribution</a> · <a href="https://humanatlas.io/3d-reference-library">Human Reference Atlas</a> · <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </details>
+    <noscript>Enable JavaScript to open the 3D organ catalog.</noscript>
+  </main>
+  <!-- offline-assets -->
+  <script src="catalog.js"></script>
+  <script src="../atlas/geometry.js"></script>
+  <script src="../atlas/renderer.js"></script>
+  <script src="../atlas/orbit.js"></script>
+  <script src="model.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
