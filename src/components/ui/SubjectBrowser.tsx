@@ -1,12 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { getSubject, getTopic } from "@/lib/content";
 import { atLevel, type Subject } from "@/lib/content-types";
+
+function subscribeToFragment(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function readFragment() {
+  return window.location.hash;
+}
+
+function emptyFragment() {
+  return "";
+}
 
 /**
  * Reading view for one subject.
@@ -18,9 +31,17 @@ import { atLevel, type Subject } from "@/lib/content-types";
  */
 export function SubjectBrowser({ subject }: { subject: Subject }) {
   const { level } = useLevel();
-  const [selectedId, setSelectedId] = useState<string | null>(
-    subject.topics[0]?.entries[0]?.id ?? null,
-  );
+  const fragment = useSyncExternalStore(subscribeToFragment, readFragment, emptyFragment);
+  const [selection, setSelection] = useState<{ fragment: string; id: string } | null>(null);
+  const linkedTopic = subject.topics.find((topic) => fragment === `#topic-${topic.id}`);
+  const linkedEntry = linkedTopic?.entries[0] ?? subject.topics
+    .flatMap((topic) => topic.entries)
+    .find((entry) => fragment === `#entry-${encodeURIComponent(entry.id)}`);
+  const selectedId =
+    (selection?.fragment === fragment ? selection.id : null) ??
+    linkedEntry?.id ??
+    subject.topics[0]?.entries[0]?.id ??
+    null;
 
   const selected = subject.topics
     .map((topic) => {
@@ -34,7 +55,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
       {/* ------------------------------------------------------- contents */}
       <aside className="space-y-5">
         {subject.topics.map((topic) => (
-          <div key={topic.id}>
+          <div key={topic.id} id={`topic-${topic.id}`} className="scroll-mt-20">
             <h2 className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <span
                 aria-hidden
@@ -45,10 +66,10 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
             </h2>
             <ul className="space-y-0.5">
               {topic.entries.map((entry) => (
-                <li key={entry.id}>
+                <li key={entry.id} id={`entry-${entry.id}`} className="scroll-mt-20">
                   <button
                     type="button"
-                    onClick={() => setSelectedId(entry.id)}
+                    onClick={() => setSelection({ fragment, id: entry.id })}
                     className={`w-full rounded px-2 py-1 text-left text-sm transition-colors ${
                       selectedId === entry.id
                         ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
