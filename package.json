@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/stage-anatomy.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/stage-anatomy.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint src eslint.config.mjs next.config.ts",

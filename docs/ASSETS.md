@@ -147,9 +147,17 @@ the approximate primitive. Map only exact matches: the catalogue's
 part of itself, so `sa-node`, `alveoli` and `nephron` stay primitives.
 Mislabelled anatomy is worse than an honest approximation.
 
-`public/anatomy` is a symlink to `anatomy/`, because the files total
-122 MB and the published site serves them from that path already.
-Copying them into `public/` would double the repository.
+`public/anatomy` is staged from `anatomy/` at build time by
+`scripts/stage-anatomy.mjs`, which `prebuild` and `predev` run. The
+catalogue stays at the repository root because the files total 122 MB
+and committing a second copy under `public/` would double the
+repository; the published site serves them from `/anatomy` either way.
+
+It used to be a tracked symlink, which Vercel cannot deploy: it copies
+`public/` into the build output, and a symlink pointing outside that
+directory resolves to copying a directory into itself —
+`Cannot copy '../anatomy' to a subdirectory of itself`. `public/anatomy`
+is therefore gitignored and generated, never committed.
 
 These exports are **not** meshopt-compressed, unlike the body models:
 fetching every mapped organ at once would add 6 MB to the male view and
