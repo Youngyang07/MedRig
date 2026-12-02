@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# staged from anatomy/ by scripts/stage-anatomy.mjs at build time
+/public/anatomy
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
