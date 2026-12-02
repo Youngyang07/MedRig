@@ -41,6 +41,15 @@ body {
   --muted: #5a6670;
   --rule: #e2e6e4;
   --accent: #0e7c6b;
+
+  /* Mastery ramp: one hue, light to dark as an item is better known.
+     "New" is the rule grey — nothing has been learned yet, so it reads
+     as absence rather than as the first step of the scale. Validated
+     as an ordinal ramp against --paper in both themes. */
+  --band-new: #e2e6e4;
+  --band-learning: #6fb8ab;
+  --band-familiar: #2f9c88;
+  --band-mastered: #0e7c6b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,6 +59,11 @@ body {
     --muted: #93a0a3;
     --rule: #222d30;
     --accent: #3fb8a0;
+
+    --band-new: #222d30;
+    --band-learning: #2a7f6f;
+    --band-familiar: #3fb8a0;
+    --band-mastered: #7fd9c8;
   }
 }
 
@@ -59,6 +73,11 @@ body {
   --muted: #93a0a3;
   --rule: #222d30;
   --accent: #3fb8a0;
+
+  --band-new: #222d30;
+  --band-learning: #2a7f6f;
+  --band-familiar: #3fb8a0;
+  --band-mastered: #7fd9c8;
 }
 
 body {

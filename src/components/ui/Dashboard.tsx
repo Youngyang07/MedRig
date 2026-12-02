@@ -15,6 +15,16 @@ import {
   getSnapshot,
   subscribe,
 } from "@/lib/study/store";
+import {
+  recentlyReviewed,
+  reviewHistory,
+  studyInsights,
+} from "@/lib/study/insights";
+import { ActivityChart } from "@/components/ui/dashboard/ActivityChart";
+import { BodySpotlight } from "@/components/ui/dashboard/BodySpotlight";
+import { DueForecast } from "@/components/ui/dashboard/DueForecast";
+import { MasterySpread } from "@/components/ui/dashboard/MasterySpread";
+import { RecentList } from "@/components/ui/dashboard/RecentList";
 
 const TOOLS = [
   { href: "/study", name: "Study room" },
@@ -103,6 +113,12 @@ export function Dashboard() {
   // Point the learner at one place to start: whichever area is most
   // overdue. A dashboard that lists everything and recommends nothing
   // leaves the choosing to someone who opened it to be told.
+  // Projections over the same store the rows above read, so nothing
+  // here can drift from the totals beside it.
+  const history = reviewHistory(data, now);
+  const insights = studyInsights(data, level, now);
+  const recent = recentlyReviewed(data, now);
+
   const next = [...areas].sort((a, b) => b.due - a.due)[0];
   const upcoming =
     next && next.due > 0
@@ -203,6 +219,18 @@ export function Dashboard() {
         </dl>
       </section>
 
+      {/* ------------------------------------------------- revision load */}
+      <section className="grid gap-10 sm:grid-cols-2">
+        <ActivityChart history={history} />
+        <DueForecast
+          forecast={insights.forecast}
+          overdue={insights.overdue}
+          unseen={insights.unseen}
+        />
+      </section>
+
+      <MasterySpread spread={insights.spread} total={insights.total} />
+
       {/* --------------------------------------------------------- areas */}
       {(["programme", "subject"] as const).map((kind) => {
         const ids = new Set(SUBJECTS.filter((s) => s.kind === kind).map((s) => s.id));
@@ -224,6 +252,12 @@ export function Dashboard() {
           </section>
         );
       })}
+
+      {/* ----------------------------------------------- body + recency */}
+      <section className="grid gap-10 lg:grid-cols-2">
+        <BodySpotlight />
+        <RecentList items={recent} now={now} />
+      </section>
 
       {/* --------------------------------------------------------- tools */}
       <section>
