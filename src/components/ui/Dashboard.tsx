@@ -1,249 +1,218 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-import { useLevel } from "@/components/ui/useLevel";
-import { SUBJECTS } from "@/lib/content";
-import type { GroupProgress } from "@/lib/study/session";
+import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
+import { ALL_TOPICS, SUBJECTS, getSubject, getTopic, searchEntries } from "@/lib/content";
+import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
 import { getNow, getServerNow, subscribeClock } from "@/lib/study/clock";
-import { buildSession, subjectProgress } from "@/lib/study/session";
-import {
-  currentStreak,
-  dayKey,
-  getServerSnapshot,
-  getSnapshot,
-  subscribe,
-} from "@/lib/study/store";
+import { subjectProgress } from "@/lib/study/session";
+import { currentStreak, dayKey, getServerSnapshot, getSnapshot, subscribe } from "@/lib/study/store";
 
-const TOOLS = [
-  { href: "/study", name: "Study room" },
-  { href: "/quiz", name: "Quiz" },
-  { href: "/explore", name: "3D body" },
-  { href: "/physiology", name: "Simulations" },
-] as const;
+const panel = "rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900";
+const link = "font-semibold text-teal-700 underline-offset-4 hover:underline dark:text-teal-300";
+const explorer = {
+  label: "3D anatomy explorer",
+  detail: "Rotate the human body, isolate systems, and select structures.",
+  href: "/explore",
+};
+const featuredSimulation = PHYSIOLOGY_MODULES.find((module) => module.id === "cardiac-cycle");
 
-function greeting(now: number): string {
-  // The clock store returns 0 before hydration, and a greeting derived
-  // from the epoch would be wrong half the time. Stay neutral until the
-  // real time arrives.
-  if (now === 0) return "Welcome back";
-  const hour = new Date(now).getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  return "Good evening";
-}
+function findResults(query: string) {
+  const matches = (...fields: string[]) =>
+    fields.some((field) => field.toLowerCase().includes(query));
 
-/** One area as a row, so areas can be compared down a column. */
-function AreaRow({ area }: { area: GroupProgress }) {
-  const known = Math.round(area.known * 100);
-  const learning = Math.round(area.learning * 100);
-
-  return (
-    <li>
-      <Link
-        href={`/subjects/${area.id}`}
-        className="group grid grid-cols-[1fr_auto] items-baseline gap-x-5 gap-y-2 border-b py-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,11rem)_1fr]"
-        style={{ borderColor: "var(--rule)" }}
-      >
-        <span className="flex min-w-0 items-baseline gap-2">
-          <span
-            aria-hidden
-            className="h-2 w-2 shrink-0 translate-y-[-1px] rounded-full"
-            style={{ backgroundColor: area.color }}
-          />
-          <span
-            className="font-display truncate text-[17px] leading-tight group-hover:underline"
-            style={{ color: "var(--ink)" }}
-          >
-            {area.name}
-          </span>
-        </span>
-
-        {/* Progress reads as a measurement, so it keeps its own column and
-            a consistent baseline rather than sitting inside a card. */}
-        <span className="col-span-2 sm:col-span-1 sm:self-center">
-          <span
-            className="flex h-[5px] w-full overflow-hidden rounded-full"
-            style={{ backgroundColor: "var(--rule)" }}
-          >
-            <span
-              className="block h-full"
-              style={{ width: `${known}%`, backgroundColor: area.color }}
-            />
-            <span
-              className="block h-full opacity-40"
-              style={{ width: `${learning}%`, backgroundColor: area.color }}
-            />
-          </span>
-        </span>
-
-        <span
-          className="justify-self-end text-right text-[13px] tabular-nums"
-          style={{ color: area.due > 0 ? "var(--ink)" : "var(--muted)" }}
-        >
-          {area.due > 0 ? `${area.due} due` : "clear"}
-        </span>
-      </Link>
-    </li>
-  );
+  return [
+    ...SUBJECTS.filter((area) => matches(area.name, area.tagline)).map((area) => ({
+      label: area.name, detail: area.kind === "programme" ? "Programme" : "Subject",
+      href: `/subjects/${area.id}`,
+    })),
+    ...ALL_TOPICS.filter((topic) => matches(topic.name, topic.tagline)).map((topic) => ({
+      label: topic.name, detail: getSubject(topic.subject)?.name ?? "Topic",
+      href: `/subjects/${topic.subject}#topic-${topic.id}`,
+    })),
+    ...PHYSIOLOGY_MODULES.filter((module) => matches(module.name, module.tagline, "simulation")).map((module) => ({
+      label: module.name, detail: "Simulation", href: `/physiology/${module.id}`,
+    })),
+    ...(matches(explorer.label, explorer.detail, "model atlas") ? [explorer] : []),
+    ...searchEntries(query).map((entry) => ({
+      label: entry.name, detail: getTopic(entry.topic)?.name ?? "Lesson",
+      href: `/subjects/${entry.subject}#entry-${encodeURIComponent(entry.id)}`,
+    })),
+  ];
 }
 
 export function Dashboard() {
   const { level } = useLevel();
   const data = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const now = useSyncExternalStore(subscribeClock, getNow, getServerNow);
+  const [search, setSearch] = useState("");
+  const query = search.trim().toLowerCase();
+  const [showAll, setShowAll] = useState(false);
+  const results = query ? findResults(query) : [];
 
-  const areas = subjectProgress(data, level, now);
-  const totalDue = areas.reduce((n, a) => n + a.due, 0);
-  const streak = currentStreak(data, now);
-  const today = data.history[dayKey(now)] ?? 0;
-  const known = areas.reduce((n, a) => n + Math.round(a.known * a.total), 0);
-
-  // Point the learner at one place to start: whichever area is most
-  // overdue. A dashboard that lists everything and recommends nothing
-  // leaves the choosing to someone who opened it to be told.
-  const next = [...areas].sort((a, b) => b.due - a.due)[0];
-  const upcoming =
-    next && next.due > 0
-      ? buildSession(data, { level, subject: next.id as never, limit: 3 }, now)
-          .map((s) => (s.card.kind === "recall" ? s.card.entry.name : "a question"))
-          .slice(0, 3)
-      : [];
+  const progress = subjectProgress(data, level, now);
+  const due = progress.reduce((total, area) => total + area.due, 0);
+  const stats = [
+    { label: "Cards due", value: due },
+    { label: "Reviewed today", value: data.history[dayKey(now)] ?? 0 },
+    { label: "Study streak", value: `${currentStreak(data, now)} d` },
+    { label: "Familiar or mastered", value: progress.reduce((total, area) => total + Math.round(area.known * area.total), 0) },
+  ];
 
   return (
-    <div className="space-y-12">
-      {/* ------------------------------------------------------------ hero */}
-      <header>
-        <div className="max-w-[34rem]">
-          <p className="text-[13px]" style={{ color: "var(--muted)" }}>
-            {greeting(now)}
+    <div className="space-y-7">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-4xl leading-none sm:text-5xl">Your learning dashboard</h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Review your progress and pick what to study next.
           </p>
-          <h1
-            className="font-display mt-1 text-[2rem] leading-[1.15] sm:text-[2.4rem]"
-            style={{ color: "var(--ink)" }}
-          >
-            {totalDue === 0
-              ? "Nothing is due right now."
-              : totalDue === 1
-                ? "One card is waiting for you."
-                : `${totalDue} cards are waiting for you.`}
-          </h1>
         </div>
+        <div className="sm:hidden"><LevelSwitcher compact /></div>
       </header>
 
-      {/* --------------------------------------------------- next action */}
-      <section
-        className="grid gap-6 border-y py-6 sm:grid-cols-[1fr_auto] sm:items-center"
-        style={{ borderColor: "var(--rule)" }}
-      >
-        {next && next.due > 0 ? (
-          <div className="min-w-0">
-            <p className="text-[13px]" style={{ color: "var(--muted)" }}>
-              Most overdue
-            </p>
-            <p
-              className="font-display mt-0.5 text-[1.45rem] leading-tight"
-              style={{ color: "var(--ink)" }}
-            >
-              {next.name}
-            </p>
-            {upcoming.length > 0 && (
-              <p className="mt-1 truncate text-[13px]" style={{ color: "var(--muted)" }}>
-                Starting with {upcoming.join(", ")}
-              </p>
-            )}
-            <Link
-              href="/study"
-              className="mt-4 inline-block rounded-md px-4 py-2 text-[14px] font-medium text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: "var(--accent)" }}
-            >
-              Start revising
-            </Link>
-          </div>
-        ) : (
-          <div className="min-w-0">
-            <p
-              className="font-display text-[1.45rem] leading-tight"
-              style={{ color: "var(--ink)" }}
-            >
-              You are up to date.
-            </p>
-            <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
-              Open a subject and anything you read gets scheduled for revision.
-            </p>
-            <Link
-              href="/subjects"
-              className="mt-4 inline-block rounded-md border px-4 py-2 text-[14px] font-medium"
-              style={{ borderColor: "var(--rule)", color: "var(--ink)" }}
-            >
-              Browse subjects
-            </Link>
-          </div>
-        )}
+      <div role="search" aria-label="Search MedRig">
+        <label htmlFor="dashboard-search" className="mb-1.5 block text-sm font-semibold">Search MedRig</label>
+        <input
+          id="dashboard-search"
+          type="search"
+          value={search}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            setShowAll(false);
+          }}
+          placeholder="Try heart, genetics, or cardiac cycle"
+          className={`${panel} w-full px-4 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600`}
+        />
+      </div>
 
-        <dl className="flex gap-8 sm:gap-10">
-          {[
-            { label: "Reviewed today", value: today },
-            { label: streak === 1 ? "Day running" : "Days running", value: streak },
-            { label: "Mastered", value: known },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <dd
-                className="text-[1.7rem] leading-none tabular-nums"
-                style={{ color: "var(--ink)" }}
-              >
-                {stat.value}
-              </dd>
-              <dt className="mt-1.5 text-[12px]" style={{ color: "var(--muted)" }}>
-                {stat.label}
-              </dt>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* --------------------------------------------------------- areas */}
-      {(["programme", "subject"] as const).map((kind) => {
-        const ids = new Set(SUBJECTS.filter((s) => s.kind === kind).map((s) => s.id));
-        const rows = areas.filter((a) => ids.has(a.id as never));
-        if (rows.length === 0) return null;
-        return (
-          <section key={kind}>
-            <h2
-              className="font-display mb-1 text-[15px]"
-              style={{ color: "var(--muted)" }}
-            >
-              {kind === "programme" ? "Your course" : "Subjects"}
-            </h2>
-            <ul>
-              {rows.map((area) => (
-                <AreaRow key={area.id} area={area} />
+      {query ? (
+        <section aria-labelledby="dashboard-results">
+          <h2 id="dashboard-results" className="font-display text-2xl">Search results</h2>
+          <p role="status" className="mb-3 text-sm text-slate-600 dark:text-slate-400">
+            {results.length ? `${results.length} ${results.length === 1 ? "match" : "matches"}` : "No matches. Try a subject, topic, or simulation."}
+          </p>
+          {results.length > 0 && (
+            <ul className={`${panel} divide-y divide-slate-200 dark:divide-slate-700`}>
+              {(showAll ? results : results.slice(0, 12)).map((result, index) => (
+                <li key={`${result.href}:${result.label}:${index}`}>
+                  <Link href={result.href} className="block rounded-md px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <span className="block font-semibold">{result.label}</span>
+                    <span className="text-sm text-slate-600 dark:text-slate-400">{result.detail}</span>
+                  </Link>
+                </li>
               ))}
             </ul>
+          )}
+          {results.length > 12 && (
+            <button type="button" onClick={() => setShowAll(!showAll)} className={`${link} mt-3 text-sm`}>
+              {showAll ? "Show fewer results" : "Show all results"}
+            </button>
+          )}
+        </section>
+      ) : (
+        <>
+          <section
+            aria-labelledby="dashboard-hero"
+            className="overflow-hidden rounded-3xl bg-slate-950 px-6 py-8 text-white sm:px-9 sm:py-10"
+            style={{ backgroundImage: "radial-gradient(ellipse at 92% 10%, #126365, transparent 65%), linear-gradient(110deg, #0d2036, #092733)" }}
+          >
+            <p className="mb-2 text-sm font-medium text-teal-200">3D Anatomy Lab</p>
+            <h2 id="dashboard-hero" className="font-display max-w-lg text-4xl leading-none sm:text-5xl">
+              Explore the human body
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-200">
+              {explorer.detail} The viewer uses teaching meshes and identifies approximate shapes where applicable.
+            </p>
+            <Link href={explorer.href} className="mt-5 inline-block rounded-lg bg-teal-200 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-teal-100">
+              Open the 3D explorer <span aria-hidden>↗</span>
+            </Link>
           </section>
-        );
-      })}
 
-      {/* --------------------------------------------------------- tools */}
-      <section>
-        <h2 className="font-display mb-2 text-[15px]" style={{ color: "var(--muted)" }}>
-          Tools
-        </h2>
-        <ul className="flex flex-wrap gap-2">
-          {TOOLS.map((tool) => (
-            <li key={tool.href}>
-              <Link
-                href={tool.href}
-                className="inline-block rounded-md border px-3 py-1.5 text-[14px] transition-colors hover:border-current"
-                style={{ borderColor: "var(--rule)", color: "var(--ink)" }}
-              >
-                {tool.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <section aria-label="Study activity">
+            <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
+              {stats.map(({ label, value }) => (
+                <div key={label} className={`${panel} p-3 sm:p-4`}>
+                  <dt className="text-xs text-slate-600 sm:text-sm dark:text-slate-400">{label}</dt>
+                  <dd className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Study progress is saved in this browser.</p>
+          </section>
+
+          <section aria-labelledby="dashboard-learning">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 id="dashboard-learning" className="font-display text-3xl">Continue learning</h2>
+              <Link href="/subjects" className={`${link} text-sm`}>Browse all subjects</Link>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {SUBJECTS.map((area) => {
+                const status = progress.find((item) => item.id === area.id);
+                const known = Math.round((status?.known ?? 0) * 100);
+                return (
+                  <li key={area.id} className={`${panel} flex flex-col overflow-hidden`}>
+                    <div aria-hidden className="h-1" style={{ backgroundColor: area.color }} />
+                    <div className="flex flex-1 flex-col p-4">
+                      <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                        {area.kind === "programme" ? "Programme" : "Subject"} · {area.topics.length} topics
+                      </p>
+                      <h3 className="mt-1 font-display text-2xl leading-tight">{area.name}</h3>
+                      <p className="mb-4 mt-1 text-sm text-slate-600 dark:text-slate-400">{area.tagline}</p>
+                      <div className="mt-auto">
+                        <div className="mb-1.5 flex justify-between gap-2 text-xs tabular-nums text-slate-600 dark:text-slate-400">
+                          <span>{known}% familiar or mastered</span>
+                          <span>{status?.due ?? 0} due</span>
+                        </div>
+                        <progress
+                          aria-label={`${area.name} cards familiar or mastered`}
+                          value={known}
+                          max={100}
+                          className="block h-1.5 w-full overflow-hidden rounded-full bg-slate-200 [&::-moz-progress-bar]:bg-teal-600 [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:bg-teal-600 dark:bg-slate-700 dark:[&::-webkit-progress-bar]:bg-slate-700"
+                        />
+                        <Link href={`/subjects/${area.id}`} className={`${link} mt-3 inline-block text-sm`}>
+                          Open {area.short}
+                        </Link>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section aria-labelledby="dashboard-practice">
+            <h2 id="dashboard-practice" className="font-display mb-3 text-3xl">Practice and explore</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {featuredSimulation && (
+                <article className={`${panel} p-4`}>
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    Guided simulation · {featuredSimulation.steps.length} steps
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl">{featuredSimulation.name}</h3>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{featuredSimulation.tagline}</p>
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                    <Link href={`/physiology/${featuredSimulation.id}`} className={link}>Run simulation</Link>
+                    <Link href="/physiology" className={link}>All simulations</Link>
+                  </div>
+                </article>
+              )}
+              <article className={`${panel} p-4`}>
+                <h3 className="font-display text-2xl">Study room</h3>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  Review your due cards with spaced repetition, or test yourself with a quiz.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                  <Link href="/study" className={link}>Start revising</Link>
+                  <Link href="/quiz" className={link}>Open quiz</Link>
+                </div>
+              </article>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }
