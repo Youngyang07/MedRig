@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
+import { OrganPreview } from "@/components/ui/OrganPreview";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { SYSTEMS } from "@/lib/anatomy/systems";
 import {
@@ -21,7 +22,7 @@ const AnatomyViewer = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-full items-center justify-center text-sm text-slate-500">
-        Loading 3D model…
+        <OrganPreview ids={["heart"]} model="male" />
       </div>
     ),
   },
