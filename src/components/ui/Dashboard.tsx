@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
@@ -10,11 +11,19 @@ import { getNow, getServerNow, subscribeClock } from "@/lib/study/clock";
 import { subjectProgress } from "@/lib/study/session";
 import { currentStreak, dayKey, getServerSnapshot, getSnapshot, subscribe } from "@/lib/study/store";
 import { recentlyReviewed, reviewHistory, studyInsights } from "@/lib/study/insights";
+import { link, panel } from "@/components/ui/dashboard/styles";
 import { ActivityChart } from "@/components/ui/dashboard/ActivityChart";
 import { DueForecast } from "@/components/ui/dashboard/DueForecast";
 import { MasterySpread } from "@/components/ui/dashboard/MasterySpread";
 import { RecentList } from "@/components/ui/dashboard/RecentList";
-import { link, panel } from "@/components/ui/dashboard/styles";
+
+const Explorer = dynamic(() => import("@/components/ui/Explorer").then((mod) => mod.Explorer), {
+  loading: () => <p role="status">Loading the anatomy explorer…</p>,
+});
+const ModulePlayer = dynamic(() => import("@/components/ui/ModulePlayer").then((mod) => mod.ModulePlayer), {
+  loading: () => <p role="status">Loading the simulation player…</p>,
+});
+
 const explorer = {
   label: "3D anatomy explorer",
   detail: "Rotate the human body, isolate systems, and select structures.",
@@ -48,6 +57,9 @@ function findResults(query: string) {
 
 export function Dashboard() {
   const { level } = useLevel();
+  const [activeLab, setActiveLab] = useState<"anatomy" | "simulation" | null>(null);
+  const [simulationId, setSimulationId] = useState(featuredSimulation?.id);
+  const simulation = PHYSIOLOGY_MODULES.find((module) => module.id === simulationId);
   const data = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const now = useSyncExternalStore(subscribeClock, getNow, getServerNow);
   const [search, setSearch] = useState("");
@@ -135,9 +147,24 @@ export function Dashboard() {
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-200">
               {explorer.detail} The viewer uses teaching meshes and identifies approximate shapes where applicable.
             </p>
-            <Link href={explorer.href} className="mt-5 inline-block rounded-lg bg-teal-200 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-teal-100">
-              Open the 3D explorer <span aria-hidden>↗</span>
-            </Link>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                aria-expanded={activeLab === "anatomy"}
+                aria-controls="dashboard-anatomy"
+                onClick={() => setActiveLab(activeLab === "anatomy" ? null : "anatomy")}
+                className="rounded-lg bg-teal-200 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-teal-100"
+              >
+                {activeLab === "anatomy" ? "Close 3D model" : "Load interactive 3D model"}
+              </button>
+              <Link href={explorer.href} className="text-sm font-semibold text-teal-100 underline">
+                Open full explorer
+              </Link>
+            </div>
+          </section>
+
+          <section id="dashboard-anatomy" aria-label="Interactive 3D anatomy" hidden={activeLab !== "anatomy"}>
+            {activeLab === "anatomy" && <Explorer />}
           </section>
 
           <section aria-label="Study activity">
@@ -222,7 +249,15 @@ export function Dashboard() {
                   <h3 className="mt-1 font-display text-2xl">{featuredSimulation.name}</h3>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{featuredSimulation.tagline}</p>
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                    <Link href={`/physiology/${featuredSimulation.id}`} className={link}>Run simulation</Link>
+                    <button
+                      type="button"
+                      aria-expanded={activeLab === "simulation"}
+                      aria-controls="dashboard-simulation"
+                      onClick={() => setActiveLab(activeLab === "simulation" ? null : "simulation")}
+                      className={link}
+                    >
+                      {activeLab === "simulation" ? "Close simulation" : "Run a simulation here"}
+                    </button>
                     <Link href="/physiology" className={link}>All simulations</Link>
                   </div>
                 </article>
@@ -238,6 +273,37 @@ export function Dashboard() {
                 </div>
               </article>
             </div>
+          </section>
+          <section
+            id="dashboard-simulation"
+            aria-label="Interactive simulation"
+            hidden={activeLab !== "simulation"}
+          >
+            {activeLab === "simulation" && simulation && (
+              <div className="min-w-0 space-y-4">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <label className="block min-w-0 text-sm font-semibold">
+                    Simulation
+                    <select
+                      value={simulation.id}
+                      onChange={(event) => setSimulationId(event.target.value)}
+                      className={`${panel} mt-1 block max-w-full px-3 py-2 font-normal`}
+                    >
+                      {PHYSIOLOGY_MODULES.map((module) => (
+                        <option key={module.id} value={module.id}>{module.name}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <Link href={`/physiology/${simulation.id}`} className={`${link} text-sm`}>
+                    Open full simulation
+                  </Link>
+                </div>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  This guided teaching simulation uses an illustrative model and readouts.
+                </p>
+                <ModulePlayer key={simulation.id} module={simulation} />
+              </div>
+            )}
           </section>
         </>
       )}
