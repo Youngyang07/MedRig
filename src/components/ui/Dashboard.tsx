@@ -10,6 +10,12 @@ import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
 import { getNow, getServerNow, subscribeClock } from "@/lib/study/clock";
 import { subjectProgress } from "@/lib/study/session";
 import { currentStreak, dayKey, getServerSnapshot, getSnapshot, subscribe } from "@/lib/study/store";
+import { recentlyReviewed, reviewHistory, studyInsights } from "@/lib/study/insights";
+import { link, panel } from "@/components/ui/dashboard/styles";
+import { ActivityChart } from "@/components/ui/dashboard/ActivityChart";
+import { DueForecast } from "@/components/ui/dashboard/DueForecast";
+import { MasterySpread } from "@/components/ui/dashboard/MasterySpread";
+import { RecentList } from "@/components/ui/dashboard/RecentList";
 
 const Explorer = dynamic(() => import("@/components/ui/Explorer").then((mod) => mod.Explorer), {
   loading: () => <p role="status">Loading the anatomy explorer…</p>,
@@ -18,8 +24,6 @@ const ModulePlayer = dynamic(() => import("@/components/ui/ModulePlayer").then((
   loading: () => <p role="status">Loading the simulation player…</p>,
 });
 
-const panel = "rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900";
-const link = "font-semibold text-teal-700 underline-offset-4 hover:underline dark:text-teal-300";
 const explorer = {
   label: "3D anatomy explorer",
   detail: "Rotate the human body, isolate systems, and select structures.",
@@ -62,6 +66,12 @@ export function Dashboard() {
   const query = search.trim().toLowerCase();
   const [showAll, setShowAll] = useState(false);
   const results = query ? findResults(query) : [];
+
+  // Projections over the same store the stats above read, so nothing
+  // here can drift from the figures beside it.
+  const history = reviewHistory(data, now);
+  const insights = studyInsights(data, level, now);
+  const recent = recentlyReviewed(data, now);
 
   const progress = subjectProgress(data, level, now);
   const due = progress.reduce((total, area) => total + area.due, 0);
@@ -167,6 +177,25 @@ export function Dashboard() {
               ))}
             </dl>
             <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Study progress is saved in this browser.</p>
+          </section>
+
+          <section aria-labelledby="dashboard-progress">
+            <h2 id="dashboard-progress" className="font-display mb-3 text-3xl">Your progress</h2>
+            {/* The two charts pair as a row; the spread bar and the recent
+                list are short and full-width, so they do not get stretched
+                to match a taller neighbour. */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <ActivityChart history={history} />
+              <DueForecast
+                forecast={insights.forecast}
+                overdue={insights.overdue}
+                unseen={insights.unseen}
+              />
+            </div>
+            <div className="mt-3 grid gap-3">
+              <MasterySpread spread={insights.spread} total={insights.total} />
+              <RecentList items={recent} now={now} />
+            </div>
           </section>
 
           <section aria-labelledby="dashboard-learning">
