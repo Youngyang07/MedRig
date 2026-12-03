@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
+import { ModulePlayer } from "@/components/ui/ModulePlayer";
+import { OrganPreview } from "@/components/ui/OrganPreview";
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { ALL_TOPICS, SUBJECTS, getSubject, getTopic, searchEntries } from "@/lib/content";
 import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
@@ -19,9 +21,6 @@ import { RecentList } from "@/components/ui/dashboard/RecentList";
 
 const Explorer = dynamic(() => import("@/components/ui/Explorer").then((mod) => mod.Explorer), {
   loading: () => <p role="status">Loading the anatomy explorer…</p>,
-});
-const ModulePlayer = dynamic(() => import("@/components/ui/ModulePlayer").then((mod) => mod.ModulePlayer), {
-  loading: () => <p role="status">Loading the simulation player…</p>,
 });
 
 const explorer = {
@@ -140,6 +139,9 @@ export function Dashboard() {
             className="overflow-hidden rounded-3xl bg-slate-950 px-6 py-8 text-white sm:px-9 sm:py-10"
             style={{ backgroundImage: "radial-gradient(ellipse at 92% 10%, #126365, transparent 65%), linear-gradient(110deg, #0d2036, #092733)" }}
           >
+            <div className="mb-4 sm:float-right sm:mb-0 sm:ml-4">
+              <OrganPreview ids={["heart"]} model="male" />
+            </div>
             <p className="mb-2 text-sm font-medium text-teal-200">3D Anatomy Lab</p>
             <h2 id="dashboard-hero" className="font-display max-w-lg text-4xl leading-none sm:text-5xl">
               Explore the human body
@@ -248,6 +250,7 @@ export function Dashboard() {
                   </p>
                   <h3 className="mt-1 font-display text-2xl">{featuredSimulation.name}</h3>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{featuredSimulation.tagline}</p>
+                  <p className="mt-2 text-sm">First phase · {featuredSimulation.steps[0].title}</p>
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                     <button
                       type="button"
