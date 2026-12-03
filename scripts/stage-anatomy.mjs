@@ -17,7 +17,7 @@
  *
  * Idempotent: safe to run before every build and before `next dev`.
  */
-import { cp, stat } from "node:fs/promises";
+import { cp, stat, readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -44,3 +44,16 @@ if (!(await exists(source))) {
 
 await cp(source, target, { recursive: true, force: true });
 console.log(`[stage-anatomy] staged anatomy/ -> public/anatomy`);
+
+const catalogue = await readFile(join(source, "catalog.js"), "utf8");
+const records = JSON.parse(catalogue.trim().replace(/^const MedRigOrgans\s*=\s*/, "").replace(/;$/, ""));
+for (const { id, sex, thumbnail } of records) {
+  if (!/^[a-z0-9_-]+$/.test(id) || !["male", "female"].includes(sex)) {
+    throw new Error("Invalid anatomy catalogue path");
+  }
+  const match = /^data:image\/webp;base64,(.+)$/.exec(thumbnail);
+  if (!match) continue;
+  const directory = join(target, "previews", sex);
+  await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, id + ".webp"), Buffer.from(match[1], "base64"));
+}
