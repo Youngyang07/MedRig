@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 
+import { OrganPreview } from "@/components/ui/OrganPreview";
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { SYSTEMS, getSystem } from "@/lib/anatomy/systems";
 import { atLevel, type PhysiologyModule } from "@/lib/content-types";
@@ -35,6 +36,8 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
 
+  const [interactive, setInteractive] = useState(false);
+  const model = module.id === "menstrual-cycle" ? "female" : "male";
   const step = module.steps[index];
   const system = getSystem(module.topic);
 
@@ -64,6 +67,7 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
       {/* ---------------------------------------------------------- canvas */}
       <div className="space-y-3">
         <div className="relative h-[46vh] min-h-[320px] overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-slate-100 lg:h-[60vh] dark:border-slate-700 dark:from-slate-900 dark:to-slate-950">
+          {interactive ? (
           <AnatomyViewer
             systems={shownSystems}
             selectedId={null}
@@ -72,13 +76,26 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
             // labelling everything turns the chest into a pile of
             // overlapping pills.
             showLabels={false}
-            model="male"
+            model={model}
             showShell
             onSelect={() => {
               /* Selection is driven by the module's steps here, not by clicks. */
             }}
           />
+          ) : (
+            <div className="h-full text-slate-800 dark:text-slate-100">
+              {module.steps.map((phase, i) => (
+                <div hidden={index !== i} key={phase.id} className="h-full">
+                  <OrganPreview ids={phase.highlights ?? []} model={model} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
+        <button type="button" aria-pressed={interactive} onClick={() => setInteractive(!interactive)}
+          className="rounded-md border px-3 py-1.5 text-sm">
+          {interactive ? "Show rendered views" : "Explore interactive 3D"}
+        </button>
 
         {/* Timeline. Each step is a button so the whole process stays
             keyboard-reachable, not just scrubbing by mouse. */}
