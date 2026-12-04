@@ -40,7 +40,7 @@ export function DashboardToolbar({ query, onSearch, due }: {query: string; onSea
       <button type="button" aria-label="Student profile and study level" aria-expanded={open === "profile"} onClick={() => setOpen(open === "profile" ? null : "profile")}><b>A</b><Icon name="chevron" size={16} /></button>
       {open && <section className="student-popover" aria-label={open}>
         {open === "reminders" && <><h2>Study reminders</h2><p>{due ? due + " previously reviewed cards are ready to revisit." : "You’re up to date on previously reviewed cards."}</p><Link href="/study">Open study room →</Link></>}
-        {open === "help" && <><h2>Dashboard help</h2><p>Search by course, organ, or process. Open the anatomy lab to rotate a model, or play a simulation one phase at a time.</p><Link href="/models">Browse 3D models →</Link></>}
+        {open === "help" && <><h2>Dashboard help</h2><p>Search by course, organ, or process. Course covers are illustrations. The anatomy lab opens reference meshes, and simulations play through teaching examples.</p><Link href="/models">Browse 3D models →</Link></>}
         {open === "profile" && <><h2>Alex · Demo profile</h2><p>Your reviews and active study time are saved in this browser. Course progress measures cards you’ve reviewed.</p><LevelSwitcher compact /></>}
       </section>}
     </div>

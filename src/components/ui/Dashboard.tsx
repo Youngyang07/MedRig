@@ -130,7 +130,7 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
               <p>Featured exploration</p>
               <h2 id="dashboard-hero">Explore the<br/>human heart</h2>
               <span>A 3D, interactive journey through the heart’s anatomy, physiology, and clinical relevance.</span>
-              <a href="/anatomy/index.html?body=male&organ=heart" className="student-explore">Explore now <Icon name="arrow" size={19}/></a>
+              <a href={catalogue.organs.length ? "/anatomy/index.html?body=male&organ=heart" : "/explore"} className="student-explore">Explore now <Icon name="arrow" size={19}/></a>
             </div>
           </section>
           <dl className="student-stats" aria-label="Study activity">

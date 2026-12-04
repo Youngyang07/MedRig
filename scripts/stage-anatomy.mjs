@@ -20,8 +20,6 @@
 import { cp, stat, readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { stageReferences } from "./stage-references.mjs";
-import { renderOrganCards, renderPhases } from "./render-phases.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = join(root, "anatomy");
@@ -63,6 +61,8 @@ for (const { id, sex, thumbnail } of records) {
   await writeFile(join(directory, id + ".webp"), Buffer.from(match[1], "base64"));
 }
 
+const { stageReferences } = await import("./stage-references.mjs");
+const { renderOrganCards, renderPhases } = await import("./render-phases.mjs");
 const { bodies, lessons } = stageReferences(root);
 renderOrganCards(root, records);
 const phases = renderPhases(root, bodies);
