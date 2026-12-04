@@ -11,7 +11,8 @@ const runtimeFiles = [
 ];
 
 function hostedLinks(html) {
-  return html.replaceAll("anatomy/index.html", "/anatomy/index.html")
+  return html.replace("</head>", '<script defer src="/study-time.js"></script></head>')
+    .replaceAll("anatomy/index.html", "/anatomy/index.html")
     .replace('<nav class="rooms" aria-label="Main navigation">', '<nav class="rooms" aria-label="Main navigation"><a href="/dashboard">Dashboard</a>');
 }
 
@@ -72,6 +73,7 @@ export function stageReferences(root) {
 
   const hostedOrgan = join(root, "public", "anatomy", "index.html");
   const organ = readFileSync(hostedOrgan, "utf8")
+    .replace("</head>", '<script defer src="/study-time.js"></script></head>')
     .replaceAll('src="../atlas/', 'src="../reference/atlas/')
     .replace('href="../MedRig-Atlas.html"', 'href="../reference/MedRig-Atlas.html"')
     .replace('href="../index.html"', 'href="../reference/index.html"')

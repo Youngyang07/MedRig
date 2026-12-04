@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Archivo, Newsreader } from "next/font/google";
 
 import { SiteNav } from "@/components/ui/SiteNav";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="flex min-h-full flex-col"
         style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
       >
+        <Script src="/study-time.js" strategy="afterInteractive" />
         <SiteNav />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-slate-200 px-4 py-6 dark:border-slate-800">

@@ -58,6 +58,26 @@ function writeFrame(filename, pixels, width, height) {
   ]));
 }
 
+export function renderOrganCards(root, records) {
+  for (const entry of records) {
+    const { id, sex, name, pose } = entry;
+    const source = join(root, "anatomy", sex, id + ".glb");
+    const model = organModel.read(readFileSync(source));
+    if (model.doc.extras.reference !== sex || model.doc.extras.organ !== name) {
+      throw Error("Reference mismatch in " + source);
+    }
+    const parts = organModel.surfaces(model);
+    if (parts.length !== entry.surfaces) throw Error("Incomplete organ model: " + source);
+    const width = 384, height = 236;
+    const camera = geometry.frame(parts, width, height, ...pose, 1, 0, 0, .88);
+    const image = geometry.raster(parts, width, height, camera);
+    if (!image.touched) throw Error("Empty organ rendering: " + source);
+    const folder = join(root, "public/reference/organs", sex);
+    mkdirSync(folder, { recursive: true });
+    writeFrame(join(folder, id + ".png"), image.rgba, width, height);
+  }
+}
+
 export function renderPhases(root, bodies) {
   const folder = join(root, "src/lib/anatomy/systems");
   const structures = new Map();

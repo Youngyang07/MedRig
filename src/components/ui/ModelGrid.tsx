@@ -29,7 +29,7 @@ export function ModelGrid({ organs }: { organs: OrganRecord[] }) {
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {visible.map(organ => <li key={organ.sex + organ.id}>
           <a className="block h-full overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-900 hover:border-teal-600" href={organUrl(organ)}>
-            <Image src={"/anatomy/previews/" + organ.sex + "/" + organ.id + ".webp"} alt="" width={236} height={236} unoptimized className="h-28 w-full bg-[#e7edeb] object-contain" />
+            <Image src={"/reference/organs/" + organ.sex + "/" + organ.id + ".png"} alt="" width={384} height={236} unoptimized className="h-28 w-full bg-[#e7edeb] object-contain" />
             <div className="p-3"><strong className="block text-sm">{organ.name}</strong>
               <span className="text-xs capitalize text-slate-600">{organ.sex} · {organ.system}</span></div>
           </a></li>)}

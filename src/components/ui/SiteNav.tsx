@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { LevelSwitcher } from "@/components/ui/useLevel";
-import { useStudyTimer } from "@/lib/study/focus-time";
 
 const LINKS = [
   { href: "/dashboard", label: "Dashboard" },
@@ -17,7 +16,6 @@ const LINKS = [
 
 export function SiteNav() {
   const pathname = usePathname();
-  useStudyTimer(pathname);
   if (pathname === "/dashboard") return null;
 
   return (

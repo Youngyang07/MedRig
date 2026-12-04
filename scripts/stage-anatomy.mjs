@@ -21,7 +21,7 @@ import { cp, stat, readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { stageReferences } from "./stage-references.mjs";
-import { renderPhases } from "./render-phases.mjs";
+import { renderOrganCards, renderPhases } from "./render-phases.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = join(root, "anatomy");
@@ -64,6 +64,7 @@ for (const { id, sex, thumbnail } of records) {
 }
 
 const { bodies, lessons } = stageReferences(root);
+renderOrganCards(root, records);
 const phases = renderPhases(root, bodies);
 const organs = records.map(({ id, sex, name, system }) => ({ id, sex, name, system }));
 const surfaces = Object.fromEntries(Object.entries(bodies).map(([sex, parts]) => [sex, parts.length]));
