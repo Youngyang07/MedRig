@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 
-import { OrganPreview } from "@/components/ui/OrganPreview";
+import { PhasePreview } from "@/components/ui/PhasePreview";
 import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
 import { SYSTEMS, getSystem } from "@/lib/anatomy/systems";
 import { atLevel, type PhysiologyModule } from "@/lib/content-types";
@@ -84,11 +84,7 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
           />
           ) : (
             <div className="h-full text-slate-800 dark:text-slate-100">
-              {module.steps.map((phase, i) => (
-                <div hidden={index !== i} key={phase.id} className="h-full">
-                  <OrganPreview ids={phase.highlights ?? []} model={model} />
-                </div>
-              ))}
+              <PhasePreview key={step.id} moduleId={module.id} step={step} model={model} />
             </div>
           )}
         </div>

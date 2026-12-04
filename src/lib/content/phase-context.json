@@ -1,0 +1,14 @@
+{
+  "sa-node": {
+    "organ": "heart",
+    "note": "The heart provides context for the SA node."
+  },
+  "nephron": {
+    "organ": "left-kidney",
+    "note": "The kidney provides context for the microscopic nephron."
+  },
+  "alveoli": {
+    "organ": "right-lung",
+    "note": "The lung provides context for the microscopic alveoli."
+  }
+}

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { ModuleList } from "@/components/ui/ModuleList";
+import { CourseActivities } from "@/components/ui/CourseActivities";
+import { getReferenceCatalogue } from "@/lib/reference-catalogue";
 
 export const metadata: Metadata = {
   title: "Simulations",
@@ -9,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function PhysiologyPage() {
+  const catalogue = getReferenceCatalogue();
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <div className="mb-5">
@@ -21,7 +24,8 @@ export default function PhysiologyPage() {
           highlight whatever is happening right then, with the numbers that go with it.
         </p>
       </div>
-      <ModuleList />
+      <ModuleList showRenders={catalogue.organs.length > 0} />
+      {catalogue.lessons.length > 0 && <CourseActivities lessons={catalogue.lessons} />}
     </div>
   );
 }

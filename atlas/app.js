@@ -140,7 +140,7 @@
     }else $('selected-meta').removeAttribute('title');
     $('selected-meta').textContent=meta;
     $('isolate').disabled=!selected||!!solo;$('context').disabled=!solo;
-    for(const id of ['save-render','fit','smaller','larger','orientation'])$(id).disabled=!loaded;
+    for(const id of ['fit','smaller','larger','orientation'])$(id).disabled=!loaded;
     const count=sceneParts.length;
     $('stage-count').textContent=loaded?(solo?'Isolated surface':format(count)+' surfaces')+' · '+renderer.mode:'Loading surfaces…';
     for(const el of document.querySelectorAll('button[data-mesh]'))el.setAttribute('aria-pressed',String(!!selected&&el.dataset.mesh===selected.id));
@@ -192,10 +192,14 @@
     optionList($('index-filter'),[['all','All systems'],...systems.map(k=>[k,G.labels[k]])],state.filter);
     $('search').value=state.query;lesson();gallery();scene();
   }
-  async function decode64(str){
+  async function decodeChunk(element){
     let bytes;
-    if(typeof Uint8Array.fromBase64==='function')bytes=Uint8Array.fromBase64(str);
-    else{const text=atob(str);bytes=new Uint8Array(text.length);for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i)}
+    if(element.dataset.src){
+      const response=await fetch(element.dataset.src);
+      if(!response.ok)throw Error('Cannot load reference geometry ('+response.status+').');
+      bytes=new Uint8Array(await response.arrayBuffer());
+    }else if(typeof Uint8Array.fromBase64==='function')bytes=Uint8Array.fromBase64(element.textContent);
+    else{const text=atob(element.textContent);bytes=new Uint8Array(text.length);for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i)}
     if(typeof DecompressionStream==='function'){
       try{return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}catch{}
     }
@@ -216,7 +220,7 @@
       const raw=[],elements=document.querySelectorAll('.packed-'+sex);
       for(let i=0;i<elements.length;i++){
         if(version!==generation)return;
-        raw.push(await decode64(elements[i].textContent));
+        raw.push(await decodeChunk(elements[i]));
         if(version!==generation)return;
         $('loading').textContent='Opening '+sex+' anatomy · '+Math.round((i+1)/elements.length*100)+'%';
       }
@@ -242,13 +246,6 @@
   $('fit').onclick=()=>{renderer.home();$('orientation').value='anterior';schedule()};
   function zoom(factor){renderer.zoom=Math.min(24,Math.max(.14,renderer.zoom*factor));schedule()}
   $('larger').onclick=()=>zoom(1.28);$('smaller').onclick=()=>zoom(1/1.28);
-  $('save-render').onclick=async()=>{
-    if(!loaded)return;const btn=$('save-render');btn.disabled=true;btn.textContent='Rendering…';
-    try{await new Promise(resolve=>requestAnimationFrame(resolve));const title=$('view-title').textContent,which=$('orientation').selectedOptions[0].text;
-      await renderer.savePNG(title,'MedRig · '+refName()+' reference · '+which,'MedRig-'+state.sex+'-'+(state.solo?parts[state.chosen].id:state.layer)+'-4K.png')}
-    catch(err){$('loading').hidden=false;$('loading').textContent=err.message}
-    finally{btn.textContent='Save 4K PNG';btn.disabled=!loaded}
-  };
   $('index-filter').onchange=()=>{state.filter=$('index-filter').value;gallery(true)};
   $('search').oninput=()=>{state.query=$('search').value;gallery(true)};
   $('previous').onclick=()=>{state.page--;gallery()};$('next').onclick=()=>{state.page++;gallery()};

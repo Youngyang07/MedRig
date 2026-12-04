@@ -38,6 +38,7 @@ yarn-error.log*
 
 # staged from anatomy/ by scripts/stage-anatomy.mjs at build time
 /public/anatomy
+/public/reference
 
 # typescript
 *.tsbuildinfo

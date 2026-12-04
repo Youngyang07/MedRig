@@ -8,7 +8,7 @@ import { LevelSwitcher } from "@/components/ui/useLevel";
 const LINKS = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/subjects", label: "Subjects" },
-  { href: "/explore", label: "3D Body" },
+  { href: "/models", label: "3D Anatomy Lab" },
   { href: "/physiology", label: "Simulations" },
   { href: "/study", label: "Study" },
   { href: "/quiz", label: "Quiz" },
@@ -16,6 +16,7 @@ const LINKS = [
 
 export function SiteNav() {
   const pathname = usePathname();
+  if (pathname === "/dashboard") return null;
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">

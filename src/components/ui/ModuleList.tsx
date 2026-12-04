@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 import { useLevel } from "@/components/ui/useLevel";
 import { getSystem } from "@/lib/anatomy/systems";
 import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
 import { LEARNING_LEVELS, LEVEL_META, atLevel } from "@/lib/content-types";
 
-export function ModuleList() {
+export function ModuleList({ showRenders = true }: { showRenders?: boolean }) {
   const { level } = useLevel();
   const rank = LEARNING_LEVELS.indexOf(level);
 
@@ -26,6 +27,8 @@ export function ModuleList() {
               href={`/physiology/${module.id}`}
               className="flex h-full flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
             >
+              {showRenders && <Image src={"/reference/phases/" + module.id + "/" + module.steps[0].id + ".png"} alt="" unoptimized
+                width={720} height={495} className="h-32 w-full rounded-lg bg-slate-100 object-contain" />}
               <div className="flex items-center gap-2">
                 <span
                   aria-hidden
