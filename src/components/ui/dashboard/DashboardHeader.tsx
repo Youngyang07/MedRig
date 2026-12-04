@@ -1,0 +1,48 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { LevelSwitcher } from "../useLevel";
+import { DashboardIcon as Icon } from "./DashboardIcon";
+
+const destinations = [
+  ["Dashboard", "/dashboard", "home"], ["My courses", "/subjects", "book"],
+  ["3D Anatomy Lab", "/models", "cube"], ["Simulations", "/physiology", "screen"],
+] as const;
+
+export function DashboardSidebar() {
+  return <aside className="student-sidebar">
+    <Link className="student-brand" href="/dashboard" aria-label="MedRig dashboard"><Icon name="pulse" size={46} />MedRig</Link>
+    <nav aria-label="Student navigation">{destinations.map(([title, href, icon]) =>
+      <Link key={href} href={href} aria-current={href === "/dashboard" ? "page" : undefined}><Icon name={icon} size={27} /><span>{title}</span></Link>)}</nav>
+  </aside>;
+}
+
+export function DashboardToolbar({ query, onSearch, due }: {query: string; onSearch: (query: string) => void; due: number}) {
+  const [open, setOpen] = useState<"reminders" | "help" | "profile" | null>(null);
+  const tools = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => { if (!tools.current?.contains(event.target as Node)) setOpen(null); };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(null); };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", dismiss); document.removeEventListener("keydown", escape); };
+  }, [open]);
+  return <div className="student-toolbar">
+    <div className="student-search" role="search"><Icon name="search" size={20} />
+      <input aria-label="Search courses, topics, models or simulations" type="search" placeholder="Search courses, topics, or simulations..." value={query}
+        onChange={event => onSearch(event.target.value)} onKeyDown={event => { if (event.key === "Escape") onSearch(""); }} />
+    </div>
+    <div className="student-tools" ref={tools}>
+      <button type="button" aria-label="Study reminders" aria-expanded={open === "reminders"} onClick={() => setOpen(open === "reminders" ? null : "reminders")}><Icon name="bell" size={25} />{due > 0 && <i />}</button>
+      <button type="button" aria-label="Dashboard help" aria-expanded={open === "help"} onClick={() => setOpen(open === "help" ? null : "help")}><Icon name="help" size={25} /></button>
+      <button type="button" aria-label="Student profile and study level" aria-expanded={open === "profile"} onClick={() => setOpen(open === "profile" ? null : "profile")}><b>A</b><Icon name="chevron" size={16} /></button>
+      {open && <section className="student-popover" aria-label={open}>
+        {open === "reminders" && <><h2>Study reminders</h2><p>{due ? due + " previously reviewed cards are ready to revisit." : "You’re up to date on previously reviewed cards."}</p><Link href="/study">Open study room →</Link></>}
+        {open === "help" && <><h2>Dashboard help</h2><p>Search by course, organ, or process. Open the anatomy lab to rotate a model, or play a simulation one phase at a time.</p><Link href="/models">Browse 3D models →</Link></>}
+        {open === "profile" && <><h2>Alex · Demo profile</h2><p>Your reviews and active study time are saved in this browser. Course progress measures cards you’ve reviewed.</p><LevelSwitcher compact /></>}
+      </section>}
+    </div>
+  </div>;
+}

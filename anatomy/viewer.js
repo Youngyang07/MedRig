@@ -9,8 +9,7 @@
     testis: 'testes testicle', 'uterine-tube': 'fallopian oviduct', 'ductus-deferens': 'vas deferens',
     eye: 'ocular eyeball', kidney: 'renal', lung: 'pulmonary bronchial', heart: 'cardiac coronary',
     breast: 'mammary', 'adrenal-gland': 'suprarenal', 'pituitary-gland': 'hypophysis'};
-  let sex, current, parts = [], renderer, ready = false, version = 0, aborter, blobUrl, frameId;
-  let activeFile = '';
+  let sex, current, parts = [], renderer, ready = false, version = 0, aborter, frameId;
 
   function catalog() {
     const query = $('search').value.trim().toLowerCase();
@@ -70,7 +69,7 @@
     return e.surfaces + (e.surfaces === 1 ? ' source surface' : ' source surfaces') + ' · ' + count(e.triangles) + ' triangles';
   }
   function controls(enabled) {
-    for (const id of ['structure', 'orientation', 'larger', 'smaller', 'fit', 'save-png']) $(id).disabled = !enabled;
+    for (const id of ['structure', 'orientation', 'larger', 'smaller', 'fit']) $(id).disabled = !enabled;
   }
   function showPoster(visible) {
     $('poster').hidden = !visible;
@@ -96,10 +95,6 @@
     if (ticket !== version) return;
     const model = MedRigOrganModel.read(bytes);
     if (model.doc.extras.reference !== e.sex || model.doc.extras.organ !== e.name) throw Error('This file belongs to a different organ or reference.');
-    if (offline) {
-      blobUrl = URL.createObjectURL(new Blob([bytes], {type: 'model/gltf-binary'}));
-      $('download-model').href = blobUrl;
-    }
     initRenderer();
     parts = MedRigOrganModel.surfaces(model);renderer.load(parts);renderer.scene(parts);
     renderer.home(...e.pose);
@@ -114,8 +109,7 @@
     const ticket = ++version;
     if (aborter) aborter.abort();
     aborter = new AbortController();
-    if (blobUrl) URL.revokeObjectURL(blobUrl);
-    blobUrl = null;ready = false;parts = [];
+    ready = false;parts = [];
     if (renderer) renderer.scene([]);
     const changed = e.sex !== sex;sex = e.sex;current = e;
     if (changed) {
@@ -135,10 +129,7 @@
     $('coverage').textContent = e.coverage;$('coverage').hidden = !e.coverage;$('metrics').textContent = modelMetrics(e);
     $('notice').textContent = message;$('file-help').hidden = true;$('local-file').value = '';
     $('structure').replaceChildren(new Option('Entire model', ''));$('orientation').value = 'default';controls(false);
-    const stem = sex + '/' + e.id;activeFile = 'MedRig-' + sex + '-' + e.id;
-    const modelLink = $('download-model'), pngLink = $('download-render');modelLink.download = activeFile + '.glb';pngLink.download = activeFile + '.png';
-    if (offline) {modelLink.removeAttribute('href');pngLink.href = '#export-render';}
-    else {modelLink.href = stem + '.glb';pngLink.href = stem + '.png';}
+    const stem = sex + '/' + e.id;
     $('poster').alt = e.name + ', ' + sex + ' reference, atlas view';$('poster').src = offline ? e.thumbnail : stem + '.png';
     showPoster(true);$('stage-status').textContent = 'Opening 3D…';$('viewport').setAttribute('aria-busy', 'true');
     catalog();
@@ -175,27 +166,6 @@
     const e = current, ticket = version, file = $('local-file').files[0];if (!file) return;
     try {const bytes = new Uint8Array(await file.arrayBuffer());display(bytes, e, ticket);if (ticket === version) $('notice').textContent = '';}
     catch (err) {if (ticket === version) $('notice').textContent = err.message;}
-  };
-  $('save-png').onclick = async () => {
-    if (!ready) return;
-    const btn = $('save-png'), ticket = version, p = $('structure').value === '' ? null : parts[Number($('structure').value)];
-    btn.disabled = true;
-    try {
-      await renderer.savePNG(p ? p.name : current.name, 'MedRig Anatomy · ' + title(sex) + ' · ' + $('orientation').selectedOptions[0].text,
-        activeFile + (p ? '-' + p.id : '') + '-4K.png');
-    } catch (err) {if (ticket === version) $('notice').textContent = err.message;}
-    finally {if (ticket === version) btn.disabled = !ready;}
-  };
-  $('download-render').onclick = async event => {
-    if (!offline) return;
-    event.preventDefault();if (!ready) return;
-    const size = 1920, file = activeFile, e = current;
-    const img = MRGeometry.raster(parts, size, size, MRGeometry.frame(parts, size, size, ...e.pose, 1, 0, 0, .91));
-    const canvas = document.createElement('canvas');canvas.width = canvas.height = size;
-    canvas.getContext('2d').putImageData(new ImageData(img.rgba, size, size), 0, 0);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));if (!blob) return;
-    const a = document.createElement('a'), url = URL.createObjectURL(blob);a.href = url;a.download = file + '.png';
-    document.body.append(a);a.click();a.remove();setTimeout(() => URL.revokeObjectURL(url), 30000);
   };
   window.addEventListener('popstate', () => fromAddress(false));
   fromAddress('replace');

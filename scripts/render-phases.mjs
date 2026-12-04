@@ -1,0 +1,103 @@
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { runInNewContext } from "node:vm";
+import { deflateSync } from "node:zlib";
+import ts from "typescript";
+import geometry from "../atlas/geometry.js";
+import organModel from "../anatomy/model.js";
+
+function readContent(filename) {
+  // These curriculum modules export data and only import types.
+  const code = ts.transpileModule(readFileSync(filename, "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const exports = {};
+  runInNewContext(code, { exports }, { filename });
+  return exports;
+}
+
+const normalize = name => name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+// A transparent, 8-bit RGBA PNG from the atlas's CPU rasterizer. Each scanline
+// uses the PNG Sub filter so a largely empty background compresses well.
+const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+  for (let bit = 0; bit < 8; bit++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+  return n >>> 0;
+});
+
+function pngChunk(name, payload) {
+  const chunk = Buffer.alloc(payload.length + 12);
+  chunk.writeUInt32BE(payload.length, 0);
+  chunk.write(name, 4, 4, "ascii");
+  payload.copy(chunk, 8);
+  let crc = 0xffffffff;
+  for (const byte of chunk.subarray(4, -4)) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+  chunk.writeUInt32BE((crc ^ 0xffffffff) >>> 0, chunk.length - 4);
+  return chunk;
+}
+
+function writeFrame(filename, pixels, width, height) {
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+  header[9] = 6;
+  const stride = width * 4;
+  const scanlines = Buffer.alloc((stride + 1) * height);
+  for (let row = 0; row < height; row++) {
+    const offset = row * (stride + 1);
+    scanlines[offset] = 1;
+    for (let x = 0; x < stride; x++) {
+      const i = row * stride + x;
+      scanlines[offset + 1 + x] = pixels[i] - (x < 4 ? 0 : pixels[i - 4]);
+    }
+  }
+  writeFileSync(filename, Buffer.concat([
+    Buffer.from("89504e470d0a1a0a", "hex"), pngChunk("IHDR", header),
+    pngChunk("IDAT", deflateSync(scanlines)), pngChunk("IEND", Buffer.alloc(0)),
+  ]));
+}
+
+export function renderPhases(root, bodies) {
+  const folder = join(root, "src/lib/anatomy/systems");
+  const structures = new Map();
+  for (const filename of readdirSync(folder).filter(name => name.endsWith(".ts") && name !== "index.ts")) {
+    const system = Object.values(readContent(join(folder, filename)))[0];
+    for (const entry of system.entries) structures.set(entry.id, entry);
+  }
+  const contexts = JSON.parse(readFileSync(join(root, "src/lib/content/phase-context.json"), "utf8"));
+  const { PHYSIOLOGY_MODULES } = readContent(join(root, "src/lib/content/physiology.ts"));
+  const cache = new Map();
+  function organ(sex, id) {
+    const filename = join(root, "anatomy", sex, id + ".glb");
+    if (!cache.has(filename)) cache.set(filename, organModel.surfaces(organModel.read(readFileSync(filename))));
+    return cache.get(filename);
+  }
+  let count = 0;
+  for (const module of PHYSIOLOGY_MODULES) {
+    const sex = module.id === "menstrual-cycle" ? "female" : "male";
+    const out = join(root, "public/reference/phases", module.id);
+    mkdirSync(out, { recursive: true });
+    for (const step of module.steps) {
+      const scene = new Map();
+      for (const id of step.highlights) {
+        const entry = structures.get(id);
+        if (!entry) throw Error("Unknown simulation structure " + id);
+        const files = entry.organs?.[sex] ?? [];
+        const names = new Set((entry.meshNodes?.[sex] ?? []).map(normalize));
+        let parts = files.length ? files.flatMap(file => organ(sex, file)) : bodies[sex].filter(p => names.has(normalize(p.name)));
+        if (!parts.length && contexts[id]) parts = organ(sex, contexts[id].organ);
+        if (!parts.length) throw Error("No rendered anatomy for " + id + " in " + module.id);
+        for (const part of parts) scene.set(part.id, part);
+      }
+      const parts = [...scene.values()];
+      const width = 720, height = 495;
+      const camera = geometry.frame(parts, width, height, -.22, .09, 1, 0, 0, .88);
+      const image = geometry.raster(parts, width, height, camera);
+      if (!image.touched) throw Error("Empty simulation rendering: " + step.id);
+      writeFrame(join(out, step.id + ".png"), image.rgba, width, height);
+      count++;
+    }
+  }
+  return count;
+}

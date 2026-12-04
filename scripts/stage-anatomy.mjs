@@ -20,6 +20,8 @@
 import { cp, stat, readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { stageReferences } from "./stage-references.mjs";
+import { renderPhases } from "./render-phases.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = join(root, "anatomy");
@@ -52,8 +54,19 @@ for (const { id, sex, thumbnail } of records) {
     throw new Error("Invalid anatomy catalogue path");
   }
   const match = /^data:image\/webp;base64,(.+)$/.exec(thumbnail);
-  if (!match) continue;
+  if (!match) throw new Error("Missing rendered thumbnail for " + sex + "/" + id);
+  for (const extension of [".glb", ".png"]) {
+    if (!(await stat(join(source, sex, id + extension))).size) throw new Error("Empty organ asset: " + id + extension);
+  }
   const directory = join(target, "previews", sex);
   await mkdir(directory, { recursive: true });
   await writeFile(join(directory, id + ".webp"), Buffer.from(match[1], "base64"));
 }
+
+const { bodies, lessons } = stageReferences(root);
+const phases = renderPhases(root, bodies);
+const organs = records.map(({ id, sex, name, system }) => ({ id, sex, name, system }));
+const surfaces = Object.fromEntries(Object.entries(bodies).map(([sex, parts]) => [sex, parts.length]));
+await writeFile(join(root, "public/reference/catalogue.json"), JSON.stringify({ organs, lessons, surfaces }));
+console.log("[stage-anatomy] verified", organs.length, "organs,", surfaces,
+  "surfaces,", phases, "simulation frames and", lessons.length, "course activities");

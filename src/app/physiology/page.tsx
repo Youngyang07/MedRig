@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { ModuleList } from "@/components/ui/ModuleList";
+import { CourseActivities } from "@/components/ui/CourseActivities";
+import { getReferenceCatalogue } from "@/lib/reference-catalogue";
 
 export const metadata: Metadata = {
   title: "Simulations",
@@ -22,6 +24,7 @@ export default function PhysiologyPage() {
         </p>
       </div>
       <ModuleList />
+      <CourseActivities lessons={getReferenceCatalogue().lessons} />
     </div>
   );
 }

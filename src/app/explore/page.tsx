@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Explorer } from "@/components/ui/Explorer";
 
@@ -20,6 +21,7 @@ export default function ExplorePage() {
           your selected study level.
         </p>
       </div>
+      <Link href="/models" className="mb-4 inline-block font-semibold text-teal-700 underline dark:text-teal-300">Browse the full 3D model library →</Link>
       <Explorer />
     </div>
   );
