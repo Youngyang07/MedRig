@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LevelSwitcher } from "../useLevel";
 import { DashboardIcon as Icon } from "./DashboardIcon";
 
 const destinations = [
-  ["Dashboard", "/dashboard", "home"], ["My courses", "/subjects", "book"],
-  ["3D Anatomy Lab", "/models", "cube"], ["Simulations", "/physiology", "screen"],
+  ["Dashboard", "/dashboard", "home"], ["3D Anatomy", "/models", "cube"],
+  ["Simulations", "/physiology", "screen"], ["Library", "/subjects", "book"],
+  ["Assessments", "/quiz", "cap"], ["My Learning", "/study", "book"],
+  ["Progress", "/dashboard#dashboard-progress-section", "chart"],
 ] as const;
 
 export function DashboardSidebar() {
   return <aside className="student-sidebar">
     <Link className="student-brand" href="/dashboard" aria-label="MedRig dashboard"><Icon name="pulse" size={46} />MedRig</Link>
     <nav aria-label="Student navigation">{destinations.map(([title, href, icon]) =>
-      <Link key={href} href={href} aria-current={href === "/dashboard" ? "page" : undefined}><Icon name={icon} size={27} /><span>{title}</span></Link>)}</nav>
+      <Link key={href} href={href} aria-current={href === "/dashboard" ? "page" : undefined}><Icon name={icon} size={27} /><span>{title}</span></Link>)}<button type="button" className="student-settings-link" onClick={() => document.querySelector<HTMLButtonElement>(\'button[aria-label="Student profile and study level"]\')?.click()}><Icon name="help" size={27}/><span>Settings</span></button></nav>
   </aside>;
 }
 
@@ -41,7 +42,7 @@ export function DashboardToolbar({ query, onSearch, due }: {query: string; onSea
       {open && <section className="student-popover" aria-label={open}>
         {open === "reminders" && <><h2>Study reminders</h2><p>{due ? due + " previously reviewed cards are ready to revisit." : "You’re up to date on previously reviewed cards."}</p><Link href="/study">Open study room →</Link></>}
         {open === "help" && <><h2>Dashboard help</h2><p>Search by course, organ, or process. Course covers are illustrations. The anatomy lab opens reference meshes, and simulations play through teaching examples.</p><Link href="/models">Browse 3D models →</Link></>}
-        {open === "profile" && <><h2>Alex · Demo profile</h2><p>Your reviews and active study time are saved in this browser. Course progress measures cards you’ve reviewed.</p><LevelSwitcher compact /></>}
+        {open === "profile" && <><h2>Alex · Demo profile</h2><p>Your reviews and active study time are saved in this browser. Course progress measures cards you’ve reviewed.</p><p>Study preferences are stored on this device.</p></>}
       </section>}
     </div>
   </div>;
