@@ -15,7 +15,7 @@ export function DashboardSidebar() {
   return <aside className="student-sidebar">
     <Link className="student-brand" href="/dashboard" aria-label="MedRig dashboard"><Icon name="pulse" size={46} />MedRig</Link>
     <nav aria-label="Student navigation">{destinations.map(([title, href, icon]) =>
-      <Link key={href} href={href} aria-current={href === "/dashboard" ? "page" : undefined}><Icon name={icon} size={27} /><span>{title}</span></Link>)}<button type="button" className="student-settings-link" onClick={() => document.querySelector<HTMLButtonElement>(\'button[aria-label="Student profile and study level"]\')?.click()}><Icon name="help" size={27}/><span>Settings</span></button></nav>
+      <Link key={href} href={href} aria-current={href === "/dashboard" ? "page" : undefined}><Icon name={icon} size={27} /><span>{title}</span></Link>)}<button type="button" className="student-settings-link" onClick={() => document.querySelector<HTMLButtonElement>('button[aria-label="Student profile and study level"]')?.click()}><Icon name="help" size={27}/><span>Settings</span></button></nav>
   </aside>;
 }
 
@@ -24,7 +24,7 @@ export function DashboardToolbar({ query, onSearch, due }: {query: string; onSea
   const tools = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const dismiss = (event: PointerEvent) => { if (!tools.current?.contains(event.target as Node)) setOpen(null); };
+    const dismiss = (event: PointerEvent) => { if (!tools.current?.contains(event.target as Node) && !(event.target as Element).closest('.student-settings-link')) setOpen(null); };
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(null); };
     document.addEventListener("pointerdown", dismiss);
     document.addEventListener("keydown", escape);
