@@ -18,7 +18,7 @@ const [step,setStep]=useState(0),[amount,setAmount]=useState(1);
 const gly=id==="glycolysis";
 const stages=gly?GLYCOLYSIS:TCA;
 const stage=stages[step];
-const metrics=gly?{"Net ATP":GLYCOLYSIS[step].atp*amount,"NADH":GLYCOLYSIS[step].nadh*amount,"Pyruvate":GLYCOLYSIS[step].pyruvate*amount}:{"NADH":TCA[step].nadh*amount,"FADH₂":TCA[step].fadh*amount,"GTP":TCA[step].gtp*amount,"CO₂":TCA[step].co2*amount};
+const metrics: Record<string, number|string> = gly?{"Net ATP":GLYCOLYSIS[step].atp*amount,"NADH":GLYCOLYSIS[step].nadh*amount,"Pyruvate":GLYCOLYSIS[step].pyruvate*amount}:{"NADH":TCA[step].nadh*amount,"FADH₂":TCA[step].fadh*amount,"GTP":TCA[step].gtp*amount,"CO₂":TCA[step].co2*amount};
 return <div className="space-y-4"><Slider label={gly?"Glucose molecules":"Acetyl-CoA molecules"} value={amount} min={1} max={5} onChange={setAmount}/><div className="flex flex-wrap items-center gap-2">{stages.map((s,i)=><span key={s.label} className={"rounded-lg px-3 py-2 text-xs "+(i===step?"bg-teal-700 text-white":"bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-200")}>{s.label}{i<stages.length-1?" →":""}</span>)}</div><p className={card}>{stage.detail}</p><Metrics values={metrics}/><Steps labels={stages.map(s=>s.label)} step={step} setStep={setStep}/><p className="text-xs text-slate-500">Simplified cumulative stoichiometry, not a kinetic model. {gly?"NADH reoxidation and pyruvate fate depend on metabolic conditions.":"One cycle per acetyl-CoA; oxaloacetate is regenerated."}</p></div>;
 }
 function ETC(){
