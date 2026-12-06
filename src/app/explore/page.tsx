@@ -6,7 +6,7 @@ import { Explorer } from "@/components/ui/Explorer";
 export const metadata: Metadata = {
   title: "Explore",
   description:
-    "Rotate an interactive 3D human body, switch systems on and off, and click any structure to read about it at your study level.",
+    "Rotate an interactive 3D human body, switch systems on and off, and click any structure to read about it in detail.",
 };
 
 export default function ExplorePage() {
@@ -17,8 +17,7 @@ export default function ExplorePage() {
           Explore the body
         </h1>
         <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-          Toggle systems, rotate the model, and click a structure. Descriptions follow
-          your selected study level.
+          Toggle systems, rotate the model, and click a structure. Explore detailed anatomical and clinical descriptions.
         </p>
       </div>
       <Link href="/models" className="mb-4 inline-block font-semibold text-teal-700 underline dark:text-teal-300">Browse the full 3D model library →</Link>

@@ -486,11 +486,10 @@ export interface QuizFilter {
   topic?: TopicId;
 }
 
-/** Questions appropriate for a level, optionally narrowed by subject and topic. */
-export function selectQuestions({ level, subject, topic }: QuizFilter): QuizQuestion[] {
+/** All questions, optionally narrowed by subject and topic. */
+export function selectQuestions({ subject, topic }: QuizFilter): QuizQuestion[] {
   return QUIZ_QUESTIONS.filter(
     (q) =>
-      q.levels.includes(level) &&
       (!subject || q.subject === subject) &&
       (!topic || q.topic === topic),
   );

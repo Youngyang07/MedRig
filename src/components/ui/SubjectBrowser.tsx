@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
-import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
+import { useLevel } from "@/components/ui/useLevel";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { getSubject, getTopic } from "@/lib/content";
 import { atLevel, type Subject } from "@/lib/content-types";
@@ -91,7 +91,6 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
           <p className="max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             {atLevel(subject.overview, level)}
           </p>
-          <LevelSwitcher compact />
         </div>
 
         {selected ? (
@@ -121,7 +120,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
               Science behind this course
             </h3>
             <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
-              These topics live in their own subjects, written at your level.
+              Explore these related topics in their respective disciplines.
             </p>
             <ul className="space-y-3">
               {subject.pathway.map((step) => {

@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 
-import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
+import { useLevel } from "@/components/ui/useLevel";
 import { SUBJECTS, getTopic } from "@/lib/content";
 import { selectQuestions, shuffled } from "@/lib/content/quiz";
-import { LEVEL_META, type SubjectId } from "@/lib/content-types";
+import type { SubjectId } from "@/lib/content-types";
 
 export function Quiz() {
   const { level } = useLevel();
@@ -60,7 +60,6 @@ export function Quiz() {
           </select>
         </div>
 
-        <LevelSwitcher compact />
 
         <div className="ml-auto flex items-center gap-3">
           {answered.length > 0 && (
@@ -85,8 +84,7 @@ export function Quiz() {
       {/* --------------------------------------------------------- questions */}
       {questions.length === 0 ? (
         <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700">
-          No questions yet for {LEVEL_META[level].label} in this subject. Try another
-          subject, or a different level.
+          No questions yet in this subject. Try another subject.
         </p>
       ) : (
         <ol className="space-y-3">

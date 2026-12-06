@@ -6,20 +6,15 @@ import Image from "next/image";
 import { useLevel } from "@/components/ui/useLevel";
 import { getSystem } from "@/lib/anatomy/systems";
 import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
-import { LEARNING_LEVELS, LEVEL_META, atLevel } from "@/lib/content-types";
+import { atLevel } from "@/lib/content-types";
 
 export function ModuleList({ showRenders = true }: { showRenders?: boolean }) {
   const { level } = useLevel();
-  const rank = LEARNING_LEVELS.indexOf(level);
 
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {PHYSIOLOGY_MODULES.map((module) => {
         const system = getSystem(module.topic);
-        // A module authored for nursing and above is still listed to a
-        // school-level learner, but flagged — hiding it would make the
-        // app feel broken rather than appropriately pitched.
-        const beyond = LEARNING_LEVELS.indexOf(module.minLevel) > rank;
 
         return (
           <li key={module.id}>
@@ -45,11 +40,6 @@ export function ModuleList({ showRenders = true }: { showRenders?: boolean }) {
               </p>
               <div className="mt-auto flex items-center gap-2 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
                 <span>{module.steps.length} steps</span>
-                {beyond && (
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-300">
-                    Pitched at {LEVEL_META[module.minLevel].label}+
-                  </span>
-                )}
               </div>
             </Link>
           </li>

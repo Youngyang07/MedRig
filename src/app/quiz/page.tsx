@@ -5,7 +5,7 @@ import { Quiz } from "@/components/ui/Quiz";
 export const metadata: Metadata = {
   title: "Quiz",
   description:
-    "Self-test on anatomy and physiology, with questions pitched to your study level and an explanation for every answer.",
+    "Self-test on anatomy and physiology, with questions across disciplines and an explanation for every answer.",
 };
 
 export default function QuizPage() {
@@ -16,7 +16,7 @@ export default function QuizPage() {
           Test yourself
         </h1>
         <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-          Questions are filtered to your study level. Every answer comes with an
+          Choose a subject or practice across all disciplines. Every answer comes with an
           explanation — read it even when you got it right.
         </p>
       </div>

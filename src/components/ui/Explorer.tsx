@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 
-import { LevelSwitcher, useLevel } from "@/components/ui/useLevel";
+import { useLevel } from "@/components/ui/useLevel";
 import { OrganPreview } from "@/components/ui/OrganPreview";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { SYSTEMS } from "@/lib/anatomy/systems";
@@ -200,7 +200,6 @@ export function Explorer() {
           <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Detail
           </h2>
-          <LevelSwitcher compact />
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">

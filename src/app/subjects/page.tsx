@@ -6,7 +6,7 @@ import { SUBJECTS } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Subjects",
   description:
-    "Anatomy & physiology, biochemistry, genetics and biotechnology — each written for high school, nursing and MBBS level.",
+    "Explore medicine, nursing, anatomy, biochemistry, genetics and biotechnology in one learning library.",
 };
 
 export default function SubjectsPage() {
@@ -17,8 +17,7 @@ export default function SubjectsPage() {
           Subjects
         </h1>
         <p className="mt-0.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-          Every subject is written three times over — for high school, nursing and
-          MBBS. Pick your level once and it follows you across the whole platform.
+          Explore all six disciplines in one unified learning library.
         </p>
       </div>
 
