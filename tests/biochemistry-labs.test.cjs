@@ -1,0 +1,13 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),ts=require("typescript"),vm=require("node:vm"),path=require("node:path");
+const exportsObject={};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname,"../src/lib/biochemistry-labs.ts"),"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:exportsObject});
+const {velocity,saturation,atpEstimate,GLYCOLYSIS,TCA,BIOCHEMISTRY_LABS}=exportsObject;
+test("Michaelis Menten half maximum at Km",()=>assert.equal(velocity(3,3,100),50));
+test("competitive inhibition raises apparent Km",()=>assert.equal(velocity(6,3,100,"competitive",1),50));
+test("pure noncompetitive inhibition lowers Vmax",()=>assert.equal(velocity(3,3,100,"noncompetitive",1),25));
+test("P50 corresponds to half saturation",()=>assert.equal(saturation(26.6,26.6),50));
+test("ATP estimate uses both carrier yields",()=>assert.equal(atpEstimate(10,2,1),28));
+test("glycolysis and TCA net products",()=>{assert.equal(GLYCOLYSIS.at(-1).atp,2);assert.equal(TCA.at(-1).nadh,3);assert.equal(TCA.at(-1).co2,2);});
+test("all nine lessons across four topics covered",()=>{assert.equal(BIOCHEMISTRY_LABS.length,9);assert.equal(new Set(BIOCHEMISTRY_LABS.map(l=>l.topic)).size,4);});
