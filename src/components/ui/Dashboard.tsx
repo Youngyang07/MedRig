@@ -138,6 +138,21 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
             <div><span className="stat-icon"><Icon name="clock" size={34}/></span><div><dt>Learning time</dt><dd>{time} <small>past 7 days</small></dd></div></div>
             <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Course progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
           </dl>
+          <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">
+            <h2 id="dashboard-disciplines-heading" className="font-display mb-3 text-3xl">Explore disciplines</h2>
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {SUBJECTS.map(subject => (
+                <li key={subject.id}>
+                  <Link href={`/subjects/${subject.id}`} className={`${panel} block h-full p-4 hover:shadow-md`}>
+                    <span className="mb-2 block h-2 w-8 rounded-full" style={{ backgroundColor: subject.color }} aria-hidden="true" />
+                    <h3 className="font-display text-xl">{subject.name}</h3>
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{subject.tagline}</p>
+                    <span className={`${link} mt-3 inline-flex items-center gap-2 text-sm`}>Explore <Icon name="arrow" size={16}/></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <CourseCards data={data} level={level} now={now} />
           <section aria-labelledby="dashboard-progress">
             <h2 id="dashboard-progress" className="font-display mb-3 text-3xl">Your progress</h2>
