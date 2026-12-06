@@ -11,6 +11,7 @@ import { DashboardIcon as Icon } from "./dashboard/DashboardIcon";
 import { lessonUrl, organUrl, type ReferenceCatalogue } from "@/lib/reference-types";
 import { useLevel } from "@/components/ui/useLevel";
 import { ALL_TOPICS, SUBJECTS, getSubject, getTopic, searchEntries } from "@/lib/content";
+import { GENETICS_LABS } from "@/lib/genetics-labs";
 import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
 import { getNow, getServerNow, subscribeClock } from "@/lib/study/clock";
 import { getServerSnapshot, getSnapshot, subscribe } from "@/lib/study/store";
@@ -45,6 +46,7 @@ function findResults(query: string, catalogue: ReferenceCatalogue) {
       label: topic.name, detail: getSubject(topic.subject)?.name ?? "Topic",
       href: `/subjects/${topic.subject}#topic-${topic.id}`,
     })),
+    ...GENETICS_LABS.filter(lab=>matches(lab.name,lab.description,"genetics simulation")).map(lab=>({label:lab.name,detail:"Genetics simulation",href:`/subjects/genetics#topic-${lab.topic}`})),
     ...PHYSIOLOGY_MODULES.filter((module) => matches(module.name, module.tagline, "simulation")).map((module) => ({
       label: module.name, detail: "Simulation", href: `/physiology/${module.id}`,
     })),
@@ -120,7 +122,7 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
           <dl className="student-stats" aria-label="Study activity">
             <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses</dt><dd>{SUBJECTS.length}</dd></div></div>
             <div><span className="stat-icon"><Icon name="cube" size={34}/></span><div><dt>3D Models</dt><dd>{catalogue.organs.length}</dd></div></div>
-            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length + GENETICS_LABS.length}</dd></div></div>
             <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
           </dl>
           <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">

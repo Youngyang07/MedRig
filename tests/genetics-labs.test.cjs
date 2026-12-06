@@ -1,0 +1,18 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const ts=require("typescript");
+const vm=require("node:vm");
+const path=require("node:path");
+const source=fs.readFileSync(path.join(__dirname,"../src/lib/genetics-labs.ts"),"utf8");
+const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+const exportsObject={};
+vm.runInNewContext(js,{exports:exportsObject});
+const {complement,translate,cross,chromosomeGametes,GENETICS_LABS,MUTATIONS}=exportsObject;
+const plain=x=>JSON.parse(JSON.stringify(x));
+test("DNA and RNA base pairing",()=>{assert.equal(complement("ATGC"),"TACG");assert.equal(complement("TAC"),"ATG");});
+test("template DNA produces RNA and an illustrative peptide",()=>{assert.equal(complement("TACCTTATT",true),"AUGGAAUAA");assert.deepEqual(plain(translate("AUGGAAUAA")),["M","E","*"]);});
+test("heterozygote cross gives 1:2:1 genotypes",()=>assert.deepEqual(plain(cross("Aa","Aa")),["AA","Aa","Aa","aa"]));
+test("chromosome segregation conserves four chromatids",()=>{for(const mode of ["normal","I","II"]) assert.equal(chromosomeGametes(mode).reduce((a,b)=>a+b,0),4);assert.deepEqual(plain(chromosomeGametes("I")),[2,2,0,0]);});
+test("all existing genetics topics have simulations",()=>assert.deepEqual([...new Set(GENETICS_LABS.map(x=>x.topic))],["molecular-genetics","inheritance","mutation"]));
+test("mutation examples alter the expected codon outcome",()=>{const peptide=x=>plain(translate(x.sequence.replace(/T/g,"U")));assert.deepEqual(peptide(MUTATIONS[0]),peptide(MUTATIONS[1]));assert.equal(peptide(MUTATIONS[2])[1],"V");assert.equal(peptide(MUTATIONS[3])[1],"*");});

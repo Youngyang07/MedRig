@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
 import { useLevel } from "@/components/ui/useLevel";
+import { GeneticsLab } from "@/components/ui/GeneticsLab";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { getSubject, getTopic } from "@/lib/content";
 import { atLevel, type Subject } from "@/lib/content-types";
@@ -110,6 +111,8 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
         ) : (
           <p className="text-sm text-slate-500">Pick a topic to start reading.</p>
         )}
+
+        {subject.id === "genetics" && selected && <GeneticsLab key={selected.topic.id} topic={selected.topic.id} />}
 
         {/* A programme points at the subjects it draws on instead of
             copying their topics, so there is one canonical version of
