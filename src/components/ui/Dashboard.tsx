@@ -9,12 +9,10 @@ import { DashboardSidebar, DashboardToolbar } from "./dashboard/DashboardHeader"
 import { CourseCards } from "./dashboard/CourseCards";
 import { DashboardIcon as Icon } from "./dashboard/DashboardIcon";
 import { lessonUrl, organUrl, type ReferenceCatalogue } from "@/lib/reference-types";
-import { subscribeStudyTime, weeklyStudyMinutes } from "@/lib/study/focus-time";
 import { useLevel } from "@/components/ui/useLevel";
 import { ALL_TOPICS, SUBJECTS, getSubject, getTopic, searchEntries } from "@/lib/content";
 import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
 import { getNow, getServerNow, subscribeClock } from "@/lib/study/clock";
-import { subjectProgress } from "@/lib/study/session";
 import { getServerSnapshot, getSnapshot, subscribe } from "@/lib/study/store";
 import { recentlyReviewed, reviewHistory, studyInsights } from "@/lib/study/insights";
 import { link, panel } from "@/components/ui/dashboard/styles";
@@ -71,7 +69,6 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
   const simulation = PHYSIOLOGY_MODULES.find((module) => module.id === simulationId);
   const data = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const now = useSyncExternalStore(subscribeClock, getNow, getServerNow);
-  const minutes = useSyncExternalStore(subscribeStudyTime, weeklyStudyMinutes, () => 0);
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const [showAll, setShowAll] = useState(false);
@@ -83,13 +80,8 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
   const insights = studyInsights(data, level, now);
   const recent = recentlyReviewed(data, now);
 
-  const progress = subjectProgress(data, level, now);
-  const started = progress.filter(area => area.known + area.learning > 0 && area.known < 1).length;
   const seen = insights.total - insights.unseen;
   const percent = insights.total ? Math.round(seen / insights.total * 100) : 0;
-  const time = minutes >= 60 ? Math.floor(minutes / 60) + " h " + minutes % 60 + " m" : minutes + " m";
-  const hour = now ? new Date(now).getHours() : 9;
-  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   return (
     <div className="student-dashboard">
@@ -123,7 +115,8 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
         </section>
       ) : (
         <>
-          <h1 className="student-greeting">{greeting}, Alex.</h1>
+          <h1 className="student-greeting">Welcome to MedRig</h1>
+          <p className="student-tagline">Explore. Visualize. Simulate. Learn.</p>
           <section className="student-hero" aria-labelledby="dashboard-hero">
             <div className="student-hero-art" aria-hidden="true" />
             <div className="student-hero-copy">
@@ -134,17 +127,18 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
             </div>
           </section>
           <dl className="student-stats" aria-label="Study activity">
-            <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses in progress</dt><dd>{started}</dd></div></div>
-            <div><span className="stat-icon"><Icon name="clock" size={34}/></span><div><dt>Learning time</dt><dd>{time} <small>past 7 days</small></dd></div></div>
-            <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Course progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
+            <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses</dt><dd>{SUBJECTS.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="cube" size={34}/></span><div><dt>3D Models</dt><dd>{catalogue.organs.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
           </dl>
           <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">
             <h2 id="dashboard-disciplines-heading" className="font-display mb-3 text-3xl">Explore disciplines</h2>
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {SUBJECTS.map(subject => (
+            <ul className="discipline-grid">
+              {[...SUBJECTS].sort((a,b) => ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(a.id) - ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(b.id)).map(subject => (
                 <li key={subject.id}>
-                  <Link href={`/subjects/${subject.id}`} className={`${panel} block h-full p-4 hover:shadow-md`}>
-                    <span className="mb-2 block h-2 w-8 rounded-full" style={{ backgroundColor: subject.color }} aria-hidden="true" />
+                  <Link href={`/subjects/${subject.id}`} className={`${panel} discipline-card block h-full p-4 hover:shadow-md`}>
+                    <div className={`discipline-cover discipline-${subject.id}`} aria-hidden="true"><Icon name={subject.id === "anatomy" || subject.id === "mbbs" ? "pulse" : subject.id === "nursing" ? "cap" : "cube"} size={54}/></div>
                     <h3 className="font-display text-xl">{subject.name}</h3>
                     <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{subject.tagline}</p>
                     <span className={`${link} mt-3 inline-flex items-center gap-2 text-sm`}>Explore <Icon name="arrow" size={16}/></span>
@@ -154,7 +148,7 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
             </ul>
           </section>
           <CourseCards data={data} level={level} now={now} />
-          <section aria-labelledby="dashboard-progress">
+          <section id="dashboard-progress-section" aria-labelledby="dashboard-progress">
             <h2 id="dashboard-progress" className="font-display mb-3 text-3xl">Your progress</h2>
             {/* The two charts pair as a row; the spread bar and the recent
                 list are short and full-width, so they do not get stretched
