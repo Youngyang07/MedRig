@@ -117,6 +117,27 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
         <>
           <h1 className="student-greeting">Welcome to MedRig</h1>
           <p className="student-tagline">Explore. Visualize. Simulate. Learn.</p>
+          <dl className="student-stats" aria-label="Study activity">
+            <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses</dt><dd>{SUBJECTS.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="cube" size={34}/></span><div><dt>3D Models</dt><dd>{catalogue.organs.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
+          </dl>
+          <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">
+            <h2 id="dashboard-disciplines-heading" className="dashboard-section-title">Explore disciplines</h2>
+            <ul className="discipline-grid">
+              {[...SUBJECTS].sort((a,b) => ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(a.id) - ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(b.id)).map(subject => (
+                <li key={subject.id}>
+                  <Link href={`/subjects/${subject.id}`} className="discipline-card">
+                    <div className={`discipline-cover discipline-${subject.id}`} aria-hidden="true"><Icon name={subject.id === "anatomy" || subject.id === "mbbs" ? "pulse" : subject.id === "nursing" ? "cap" : "cube"} size={54}/></div>
+                    <h3>{subject.id === "anatomy" ? "Anatomy" : subject.name}</h3>
+                    <p>{{mbbs:"Medicine & clinical sciences",nursing:"Clinical skills & patient care",biochemistry:"Molecules & metabolism",genetics:"DNA & inheritance",biotechnology:"Virtual laboratories",anatomy:"Interactive human body"}[subject.id]}</p>
+                    <span className="discipline-action">Explore <Icon name="arrow" size={16}/></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section className="student-hero" aria-labelledby="dashboard-hero">
             <div className="student-hero-art" aria-hidden="true" />
             <div className="student-hero-copy">
@@ -125,27 +146,6 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
               <span>A 3D, interactive journey through the heart’s anatomy, physiology, and clinical relevance.</span>
               <a href={catalogue.organs.length ? "/anatomy/index.html?body=male&organ=heart" : "/explore"} className="student-explore">Explore now <Icon name="arrow" size={19}/></a>
             </div>
-          </section>
-          <dl className="student-stats" aria-label="Study activity">
-            <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses</dt><dd>{SUBJECTS.length}</dd></div></div>
-            <div><span className="stat-icon"><Icon name="cube" size={34}/></span><div><dt>3D Models</dt><dd>{catalogue.organs.length}</dd></div></div>
-            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length}</dd></div></div>
-            <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
-          </dl>
-          <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">
-            <h2 id="dashboard-disciplines-heading" className="font-display mb-3 text-3xl">Explore disciplines</h2>
-            <ul className="discipline-grid">
-              {[...SUBJECTS].sort((a,b) => ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(a.id) - ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(b.id)).map(subject => (
-                <li key={subject.id}>
-                  <Link href={`/subjects/${subject.id}`} className={`${panel} discipline-card block h-full p-4 hover:shadow-md`}>
-                    <div className={`discipline-cover discipline-${subject.id}`} aria-hidden="true"><Icon name={subject.id === "anatomy" || subject.id === "mbbs" ? "pulse" : subject.id === "nursing" ? "cap" : "cube"} size={54}/></div>
-                    <h3 className="font-display text-xl">{subject.name}</h3>
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{subject.tagline}</p>
-                    <span className={`${link} mt-3 inline-flex items-center gap-2 text-sm`}>Explore <Icon name="arrow" size={16}/></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </section>
           <CourseCards data={data} level={level} now={now} />
           <section id="dashboard-progress-section" aria-labelledby="dashboard-progress">

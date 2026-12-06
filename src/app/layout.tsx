@@ -4,6 +4,7 @@ import { Archivo, Newsreader } from "next/font/google";
 
 import { SiteNav } from "@/components/ui/SiteNav";
 import "./globals.css";
+import "./dashboard/dashboard.css";
 
 /**
  * Two voices. Newsreader is the textbook — it carries headings, area
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s · MedRig",
   },
   description:
-    "A dynamic education platform built on 3D models and simulations. Explore the human body in three dimensions, step through physiological processes as they happen, and revise at school, nursing or MBBS level.",
+    "A dynamic education platform built on 3D models and simulations. Explore the human body in three dimensions, step through physiological processes as they happen, and revise across medicine, nursing and the life sciences.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -42,8 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
       >
         <Script src="/study-time.js" strategy="afterInteractive" />
-        <SiteNav />
-        <main className="flex-1">{children}</main>
+        <SiteNav>{children}</SiteNav>
         <footer className="border-t border-slate-200 px-4 py-6 dark:border-slate-800">
           <div className="mx-auto max-w-7xl space-y-1 text-xs text-slate-500 dark:text-slate-400">
             <p>

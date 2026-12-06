@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Dashboard } from "@/components/ui/Dashboard";
 import { getReferenceCatalogue } from "@/lib/reference-catalogue";
-import "./dashboard.css";
 
 export const metadata: Metadata = {
   title: "Dashboard",
