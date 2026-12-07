@@ -7,6 +7,8 @@ import { useLevel } from "@/components/ui/useLevel";
 import { MicrobiologyLab } from "@/components/ui/MicrobiologyLab";
 import { BiochemistryLab } from "@/components/ui/BiochemistryLab";
 import { GeneticsLab } from "@/components/ui/GeneticsLab";
+import {dataLabForEntry} from "@/lib/data-labs";
+import {ScientificDataLab} from "@/components/ui/ScientificDataLab";
 import { DrugScienceLab } from "@/components/ui/DrugScienceLab";
 import { UniversityLesson } from "@/components/ui/UniversityLesson";
 import { StructurePanel } from "@/components/ui/StructurePanel";
@@ -125,6 +127,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
         )}
 
         {selected && <UniversityLesson key={selected.entry.id} entry={selected.entry} topic={selected.topic}/>}
+        {selected && dataLabForEntry(selected.entry.id) && <ScientificDataLab key={selected.entry.id} id={dataLabForEntry(selected.entry.id)!.id}/>}
         {selected && (subject.id==="pharmacology"||subject.id==="pharmacy") && <DrugScienceLab key={selected.entry.id} entry={selected.entry.id}/>}
         {subject.id === "microbiology" && selected && <MicrobiologyLab key={selected.entry.id} entry={selected.entry.id} />}
         {subject.id === "biochemistry" && selected && <BiochemistryLab key={selected.entry.id} topic={selected.topic.id} entry={selected.entry.id} />}
