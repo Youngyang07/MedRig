@@ -1,0 +1,56 @@
+# MBBS individual subtopic development
+
+Year 1 now has 31 individually authored introductory chapters mapped exactly to the 31 listed scope items, with foundations, mechanisms, worked learning examples, four-option assessments and answer feedback, concept maps and background bibliographic records. All existing lessons remain. Coverage of named topics is not equivalent to textbook completeness or clinical competency. Original wording; sources consulted for scope and selected facts on 2026-12-07; claim-level external review remains pending. No current clinical treatment guidance is asserted.
+
+- Anatomy and Physiology 2e (2022), anatomy, sections 1.6 and 1.7; background reading. https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction
+- Anatomy and Physiology 2e (2022), embryology and neural development, chapter 28 and section 13.1. https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective
+- Anatomy and Physiology 2e (2022), appendicular skeleton and muscles, chapters 8, 11. https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction
+- Anatomy and Physiology 2e (2022), tissues, chapter 4. https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues
+- Biology 2e (2018), cell membranes, transport and organelles, chapters 4–5. https://openstax.org/books/biology-2e/pages/5-1-components-and-structure
+- Biology 2e (2018), DNA replication, chapter 14. https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication
+- Biology 2e (2018), expression and regulation, chapters 15–16. https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription
+- Biology 2e (2018), cell cycle, chapter 10. https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle
+- Biology 2e (2018), inheritance and genetic linkage, chapters 12–13; conceptual background. https://openstax.org/books/biology-2e/pages/index
+- Anatomy and Physiology 2e (2022), muscle and blood, chapters 10 and 18. https://openstax.org/books/anatomy-and-physiology-2e/pages/10-introduction
+- Anatomy and Physiology 2e (2022), heart and circulation, chapters 19–22. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction
+- Anatomy and Physiology 2e (2022), renal physiology, chapter 25. https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption
+- Anatomy and Physiology 2e (2022), digestive and endocrine physiology, chapters 17, 23. https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction
+- Anatomy and Physiology 2e (2022), action potentials and nervous tissue, chapter 12. https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential
+- Anatomy and Physiology 2e (2022), metabolism and nutrition, chapter 24; Biology 2e, biomolecules and enzymes. https://openstax.org/books/anatomy-and-physiology-2e/pages/24-introduction
+- Anatomy and Physiology 2e (2022), nutrition and diet, section 24.7. https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet
+- WHO Patient Safety Curriculum Guide: Multi-professional Edition (2011), educational framework. https://www.who.int/publications/i/item/9789241501958
+- WHO, Social determinants of health, public fact sheet (2025). https://www.who.int/news-room/fact-sheets/detail/social-determinants-of-health
+- WHO, Country cooperation strategy: 2026–2030: Bhutan (2026). National context, not facility-specific policy. https://www.who.int/southeastasia/publications/i/item/9789290220923
+- CDC Field Epidemiology Manual (2024), Collecting Data; study design and measurement bias. https://www.cdc.gov/field-epi-manual/php/chapters/collecting-data.html
+
+- Anatomical terminology — mbbs-y1-sub-01
+- Embryonic development and congenital anomalies — mbbs-y1-sub-02
+- Upper and lower limb — mbbs-y1-sub-03
+- Thorax, abdomen and pelvis — mbbs-y1-sub-04
+- Head and neck — mbbs-y1-sub-05
+- Histology and tissue organization — mbbs-y1-sub-06
+- Cell membranes and organelles — mbbs-y1-sub-07
+- DNA replication and repair — mbbs-y1-sub-08
+- Gene expression — mbbs-y1-sub-09
+- Cell cycle and signaling — mbbs-y1-sub-10
+- Mendelian and multifactorial inheritance — mbbs-y1-sub-11
+- Blood and muscle — mbbs-y1-sub-12
+- Cardiovascular and respiratory physiology — mbbs-y1-sub-13
+- Renal fluid regulation — mbbs-y1-sub-14
+- Digestion and endocrine feedback — mbbs-y1-sub-15
+- Neurophysiology — mbbs-y1-sub-16
+- Biomolecule structure — mbbs-y1-sub-17
+- Enzyme kinetics — mbbs-y1-sub-18
+- Carbohydrate and lipid metabolism — mbbs-y1-sub-19
+- Amino acids and nucleotides — mbbs-y1-sub-20
+- Vitamins and nutritional assessment — mbbs-y1-sub-21
+- Human development — mbbs-y1-sub-22
+- Social determinants of health — mbbs-y1-sub-23
+- Ethics, consent and confidentiality — mbbs-y1-sub-24
+- Communication and cultural safety — mbbs-y1-sub-25
+- Bhutan healthcare context — mbbs-y1-sub-26
+- Medical terminology — mbbs-y1-sub-27
+- Observation versus inference — mbbs-y1-sub-28
+- Basic measurement and uncertainty — mbbs-y1-sub-29
+- Literature searching and study design — mbbs-y1-sub-30
+- Infection prevention and patient safety — mbbs-y1-sub-31

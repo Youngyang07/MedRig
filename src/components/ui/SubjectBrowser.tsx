@@ -89,12 +89,12 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
           const match=!search||[m.title,...m.subtopics].some(s=>s.toLowerCase().includes(search))||topics.length>0;
           if(!match)return null;
           return <details key={year+":"+m.title} open={topics.some(t=>t.entries.some(e=>e.id===selectedId))||!!search} className="rounded-xl border p-3">
-            <summary className="cursor-pointer text-sm font-semibold">{index+1}. {m.title}<span className="ml-2 block text-xs font-normal text-slate-500 dark:text-slate-400">{count?count+" existing lessons · partial coverage":m.related?.length?"Related lessons available · partial coverage":"Content in development"}</span></summary>
+            <summary className="cursor-pointer text-sm font-semibold">{index+1}. {m.title}<span className="ml-2 block text-xs font-normal text-slate-500 dark:text-slate-400">{count?count+" lessons · "+m.subtopics.filter(s=>allTopics.some(t=>t.entries.some(e=>e.name===s))).length+"/"+m.subtopics.length+" individual topics":m.related?.length?"Related lessons available · partial coverage":"Content in development"}</span></summary>
             <div className="mt-3 space-y-2">
-              <p className="text-xs font-semibold">Required topics</p>
-              <ul className="space-y-1 pl-4 list-disc text-xs text-slate-600 dark:text-slate-400">{m.subtopics.map(s=><li key={s}>{s}</li>)}</ul>
+              <p className="text-xs font-semibold">Topic lessons</p>
+              <ul className="space-y-1 text-sm">{m.subtopics.map(s=>{const lesson=allTopics.flatMap(t=>t.entries).find(e=>e.name===s);return <li key={s}>{lesson?<button type="button" onClick={()=>choose(lesson.id)} aria-current={selectedId===lesson.id?"page":undefined} className={"w-full rounded-md px-2 py-1.5 text-left "+(selectedId===lesson.id?"bg-teal-700 text-white":"font-medium text-teal-700 hover:bg-slate-100 dark:text-teal-300 dark:hover:bg-slate-800")}>{s}</button>:<div className="px-2 py-1.5 text-xs text-slate-500 dark:text-slate-400">{s}{subject.id==="mbbs"&&<span className="block text-[10px]">Individual lesson pending</span>}</div>}</li>})}</ul>
               {m.related?.length? <div className="space-y-1"><p className="text-xs font-semibold">Related MedRig lessons</p>{m.related.map(r=><Link key={r.href} href={r.href} className="block text-xs font-semibold underline">{r.name}</Link>)}</div>:null}
-              {count>0&&<p className="mt-2 text-xs font-semibold">Available lessons</p>}
+              {count>0&&<p className="mt-2 text-xs font-semibold">All available lessons</p>}
               {topics.map((topic) => (
           <div key={topic.id} id={`topic-${topic.id}`} className="scroll-mt-20 rounded-xl border p-3">
             <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">

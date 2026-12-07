@@ -876,7 +876,195 @@
         "practical": "3D atlas identification, histology comparison, pathway maps and physiological models.",
         "assessment": "Foundational science examination, annotated structure-function portfolio and supervised introductory skills (separate from MedRig)."
       },
-      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
+      "designStatus": "All 31 listed scope items now have original individual introductory lessons; content depth, regional coverage and claim-level review remain partial.",
+      "authoredIndividualLessons": [
+        {
+          "id": "mbbs-y1-sub-01",
+          "title": "Anatomical terminology",
+          "topic": "mbbs-y1-m1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-02",
+          "title": "Embryonic development and congenital anomalies",
+          "topic": "mbbs-y1-m1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-03",
+          "title": "Upper and lower limb",
+          "topic": "mbbs-y1-m1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-04",
+          "title": "Thorax, abdomen and pelvis",
+          "topic": "mbbs-y1-m1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-05",
+          "title": "Head and neck",
+          "topic": "mbbs-y1-m1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-06",
+          "title": "Histology and tissue organization",
+          "topic": "mbbs-y1-m1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-07",
+          "title": "Cell membranes and organelles",
+          "topic": "mbbs-y1-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-08",
+          "title": "DNA replication and repair",
+          "topic": "mbbs-y1-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-09",
+          "title": "Gene expression",
+          "topic": "mbbs-y1-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-10",
+          "title": "Cell cycle and signaling",
+          "topic": "mbbs-y1-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-11",
+          "title": "Mendelian and multifactorial inheritance",
+          "topic": "mbbs-y1-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-12",
+          "title": "Blood and muscle",
+          "topic": "medical-foundations",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-13",
+          "title": "Cardiovascular and respiratory physiology",
+          "topic": "medical-foundations",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-14",
+          "title": "Renal fluid regulation",
+          "topic": "medical-foundations",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-15",
+          "title": "Digestion and endocrine feedback",
+          "topic": "medical-foundations",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-16",
+          "title": "Neurophysiology",
+          "topic": "medical-foundations",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-17",
+          "title": "Biomolecule structure",
+          "topic": "mbbs-y1-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-18",
+          "title": "Enzyme kinetics",
+          "topic": "mbbs-y1-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-19",
+          "title": "Carbohydrate and lipid metabolism",
+          "topic": "mbbs-y1-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-20",
+          "title": "Amino acids and nucleotides",
+          "topic": "mbbs-y1-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-21",
+          "title": "Vitamins and nutritional assessment",
+          "topic": "mbbs-y1-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-22",
+          "title": "Human development",
+          "topic": "mbbs-y1-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-23",
+          "title": "Social determinants of health",
+          "topic": "mbbs-y1-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-24",
+          "title": "Ethics, consent and confidentiality",
+          "topic": "mbbs-y1-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-25",
+          "title": "Communication and cultural safety",
+          "topic": "mbbs-y1-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-26",
+          "title": "Bhutan healthcare context",
+          "topic": "mbbs-y1-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-27",
+          "title": "Medical terminology",
+          "topic": "mbbs-y1-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-28",
+          "title": "Observation versus inference",
+          "topic": "mbbs-y1-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-29",
+          "title": "Basic measurement and uncertainty",
+          "topic": "mbbs-y1-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-30",
+          "title": "Literature searching and study design",
+          "topic": "mbbs-y1-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y1-sub-31",
+          "title": "Infection prevention and patient safety",
+          "topic": "mbbs-y1-m6",
+          "reviewStatus": "draft"
+        }
+      ]
     },
     {
       "subject": "mbbs",
