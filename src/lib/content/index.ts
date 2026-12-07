@@ -1,5 +1,6 @@
 import type { Entry, Subject, SubjectId, Topic, TopicId } from "@/lib/content-types";
 
+import { expandSubject } from "@/lib/content/expanded-lessons";
 import { pharmacology, pharmacy } from "@/lib/content/drug-sciences";
 import { microbiology } from "@/lib/content/microbiology";
 import { anatomy } from "@/lib/content/anatomy";
@@ -24,7 +25,7 @@ export const SUBJECTS: readonly Subject[] = [
   microbiology,
   pharmacology,
   pharmacy,
-] as const;
+].map(expandSubject);
 
 /** Disciplines only — the areas that hold canonical topic content. */
 export const DISCIPLINES: readonly Subject[] = SUBJECTS.filter(
