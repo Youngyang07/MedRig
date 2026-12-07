@@ -1,0 +1,2 @@
+# Detailed course expansion
+27 new original study chapters across nine disciplines. 14 additional topic groups. Each chapter includes a measurable learning objective, foundations, mechanism, application/limitations, labelled conceptual map, 4-option knowledge check, linked existing activity and further reading. Selected links are broad references and not evidence of full scientific validation. No accreditation or institutional branding is displayed. Not a complete accredited course; all material requires qualified review. Existing simulations preserved. No AI tutor.

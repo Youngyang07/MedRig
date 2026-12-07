@@ -147,7 +147,10 @@ export type DrugScienceTopicId =
   "pharmacy-ethics" |
   "pharmacy-safety";
 
+export type ExtendedTopicId = "clinical-pathology" | "clinical-medicine" | "population-health" | "nursing-adult-health" | "nursing-maternal-child" | "nursing-community" | "lipid-metabolism" | "nitrogen-metabolism" | "nucleotide-metabolism" | "population-genetics" | "genomics-interpretation" | "bioinformatics" | "bioprocess-quality" | "clinical-microbiology";
+
 export type TopicId =
+  | ExtendedTopicId
   | DrugScienceTopicId
   | MicrobiologyTopicId
   | AnatomyTopicId

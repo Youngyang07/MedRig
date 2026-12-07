@@ -1,3 +1,4 @@
+import {CHAPTER_QUESTIONS} from "@/lib/content/detailed-chapters";
 import {EXPANDED_QUESTIONS} from "@/lib/content/expanded-lessons";
 import {DRUG_QUESTIONS} from "@/lib/content/drug-sciences";
 import type { LearningLevel, QuizQuestion, SubjectId, TopicId } from "@/lib/content-types";
@@ -14,6 +15,7 @@ import type { LearningLevel, QuizQuestion, SubjectId, TopicId } from "@/lib/cont
 export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
   ...DRUG_QUESTIONS,
   ...EXPANDED_QUESTIONS,
+  ...CHAPTER_QUESTIONS,
   // ---------------------------------------------------------------- school
   {
     id: "q-heart-chambers",
