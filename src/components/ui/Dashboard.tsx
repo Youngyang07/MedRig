@@ -11,6 +11,7 @@ import { DashboardIcon as Icon } from "./dashboard/DashboardIcon";
 import { lessonUrl, organUrl, type ReferenceCatalogue } from "@/lib/reference-types";
 import { useLevel } from "@/components/ui/useLevel";
 import { ALL_TOPICS, SUBJECTS, getSubject, getTopic, searchEntries } from "@/lib/content";
+import { MICRO_LABS } from "@/lib/microbiology-labs";
 import { BIOCHEMISTRY_LABS } from "@/lib/biochemistry-labs";
 import { GENETICS_LABS } from "@/lib/genetics-labs";
 import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
@@ -47,6 +48,7 @@ function findResults(query: string, catalogue: ReferenceCatalogue) {
       label: topic.name, detail: getSubject(topic.subject)?.name ?? "Topic",
       href: `/subjects/${topic.subject}#topic-${topic.id}`,
     })),
+    ...MICRO_LABS.filter(lab=>matches(lab.name,lab.description,"microbiology simulation")).map(lab=>({label:lab.name,detail:"Microbiology 3D simulation",href:`/subjects/microbiology#entry-${lab.id}`})),
     ...BIOCHEMISTRY_LABS.filter(lab=>matches(lab.name,lab.description,"biochemistry simulation")).map(lab=>({label:lab.name,detail:"Biochemistry simulation",href:`/subjects/biochemistry#entry-${lab.id}`})),
     ...GENETICS_LABS.filter(lab=>matches(lab.name,lab.description,"genetics simulation")).map(lab=>({label:lab.name,detail:"Genetics simulation",href:`/subjects/genetics#topic-${lab.topic}`})),
     ...PHYSIOLOGY_MODULES.filter((module) => matches(module.name, module.tagline, "simulation")).map((module) => ({
@@ -124,18 +126,18 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
           <dl className="student-stats" aria-label="Study activity">
             <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses</dt><dd>{SUBJECTS.length}</dd></div></div>
             <div><span className="stat-icon"><Icon name="cube" size={34}/></span><div><dt>3D Models</dt><dd>{catalogue.organs.length}</dd></div></div>
-            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length + GENETICS_LABS.length + BIOCHEMISTRY_LABS.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length + GENETICS_LABS.length + BIOCHEMISTRY_LABS.length + MICRO_LABS.length}</dd></div></div>
             <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
           </dl>
           <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">
             <h2 id="dashboard-disciplines-heading" className="dashboard-section-title">Explore disciplines</h2>
             <ul className="discipline-grid">
-              {[...SUBJECTS].sort((a,b) => ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(a.id) - ["mbbs","nursing","biochemistry","genetics","biotechnology","anatomy"].indexOf(b.id)).map(subject => (
+              {[...SUBJECTS].sort((a,b) => ["mbbs","nursing","biochemistry","genetics","biotechnology","microbiology","anatomy"].indexOf(a.id) - ["mbbs","nursing","biochemistry","genetics","biotechnology","microbiology","anatomy"].indexOf(b.id)).map(subject => (
                 <li key={subject.id}>
                   <Link href={`/subjects/${subject.id}`} className="discipline-card">
                     <div className={`discipline-cover discipline-${subject.id}`} aria-hidden="true"><Icon name={subject.id === "anatomy" || subject.id === "mbbs" ? "pulse" : subject.id === "nursing" ? "cap" : "cube"} size={54}/></div>
                     <h3>{subject.id === "anatomy" ? "Anatomy" : subject.name}</h3>
-                    <p>{{mbbs:"Medicine & clinical sciences",nursing:"Clinical skills & patient care",biochemistry:"Molecules & metabolism",genetics:"DNA & inheritance",biotechnology:"Virtual laboratories",anatomy:"Interactive human body"}[subject.id]}</p>
+                    <p>{{mbbs:"Medicine & clinical sciences",nursing:"Clinical skills & patient care",biochemistry:"Molecules & metabolism",genetics:"DNA & inheritance",biotechnology:"Virtual laboratories",microbiology:"Microbes & virtual microscopy",anatomy:"Interactive human body"}[subject.id]}</p>
                     <span className="discipline-action">Explore <Icon name="arrow" size={16}/></span>
                   </Link>
                 </li>

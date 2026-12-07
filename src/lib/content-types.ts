@@ -55,6 +55,7 @@ export type SubjectId =
   | "biochemistry"
   | "genetics"
   | "biotechnology"
+  | "microbiology"
   | "mbbs"
   | "nursing";
 
@@ -63,6 +64,7 @@ export const SUBJECT_IDS: readonly SubjectId[] = [
   "biochemistry",
   "genetics",
   "biotechnology",
+  "microbiology",
   "mbbs",
   "nursing",
 ] as const;
@@ -108,7 +110,10 @@ export type MbbsTopicId = "clinical-foundations" | "pharmacology-basics";
 
 export type NursingTopicId = "fundamentals-of-care" | "medication-administration";
 
+export type MicrobiologyTopicId = "bacteriology" | "virology" | "mycology" | "parasitology" | "microbial-immunology" | "diagnostic-microbiology";
+
 export type TopicId =
+  | MicrobiologyTopicId
   | AnatomyTopicId
   | BiochemistryTopicId
   | GeneticsTopicId

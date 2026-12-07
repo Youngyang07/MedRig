@@ -6,7 +6,7 @@ import { SUBJECTS } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Subjects",
   description:
-    "Explore medicine, nursing, anatomy, biochemistry, genetics and biotechnology in one learning library.",
+    "Explore medicine, nursing, anatomy, biochemistry, genetics, biotechnology and microbiology in one learning library.",
 };
 
 export default function SubjectsPage() {
@@ -17,7 +17,7 @@ export default function SubjectsPage() {
           Subjects
         </h1>
         <p className="mt-0.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-          Explore all six disciplines in one unified learning library.
+          Explore all seven disciplines in one unified learning library.
         </p>
       </div>
 

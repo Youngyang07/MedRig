@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
 import { useLevel } from "@/components/ui/useLevel";
+import { MicrobiologyLab } from "@/components/ui/MicrobiologyLab";
 import { BiochemistryLab } from "@/components/ui/BiochemistryLab";
 import { GeneticsLab } from "@/components/ui/GeneticsLab";
 import { StructurePanel } from "@/components/ui/StructurePanel";
@@ -113,6 +114,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
           <p className="text-sm text-slate-500">Pick a topic to start reading.</p>
         )}
 
+        {subject.id === "microbiology" && selected && <MicrobiologyLab key={selected.entry.id} entry={selected.entry.id} />}
         {subject.id === "biochemistry" && selected && <BiochemistryLab key={selected.entry.id} topic={selected.topic.id} entry={selected.entry.id} />}
         {subject.id === "genetics" && selected && <GeneticsLab key={selected.topic.id} topic={selected.topic.id} />}
 
