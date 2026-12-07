@@ -876,7 +876,7 @@
         "practical": "3D atlas identification, histology comparison, pathway maps and physiological models.",
         "assessment": "Foundational science examination, annotated structure-function portfolio and supervised introductory skills (separate from MedRig)."
       },
-      "designStatus": "31 of 31 named syllabus topics have individual draft lessons; textbook depth and independent scientific review pending.",
+      "designStatus": "31 of 31 named syllabus topics have individual draft lessons; textbook depth and independent review pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y1-sub-01",
@@ -1250,7 +1250,7 @@
         "practical": "Microscopy schematics, cell injury cases, diagnostic probability and normalized pharmacology labs.",
         "assessment": "Mechanism-based written examination, integrated case and laboratory interpretation portfolio."
       },
-      "designStatus": "30 of 30 named syllabus topics have individual draft lessons; textbook depth and independent scientific review pending.",
+      "designStatus": "30 of 30 named syllabus topics have individual draft lessons; textbook depth and independent review pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y2-m1-sub5",
@@ -1582,7 +1582,7 @@
         "practical": "Fictional clinical cases, physiology readouts, anatomy models and structured handover exercises.",
         "assessment": "Case-based exam and simulated station preparation; clinical examination must be assessed by qualified supervisors."
       },
-      "designStatus": "30 of 30 named syllabus topics have individual draft lessons; textbook depth and independent scientific review pending.",
+      "designStatus": "30 of 30 named syllabus topics have individual draft lessons; textbook depth and independent review pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y3-m1-sub3",
@@ -1914,7 +1914,7 @@
         "practical": "Multisystem fictional cases, 3D anatomy, histology and integrated physiological simulations.",
         "assessment": "Specialty case portfolio, image interpretation and supervised clinical performance assessments outside the platform."
       },
-      "designStatus": "11 of 30 named syllabus topics have individual draft lessons; textbook depth and independent scientific review pending.",
+      "designStatus": "30 of 30 named syllabus topics have individual draft lessons; textbook depth and independent review pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y4-m1-sub1",
@@ -1979,6 +1979,120 @@
         {
           "id": "mbbs-clin-y4-m6-s5",
           "title": "Human factors and escalation",
+          "topic": "mbbs-y4-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m1-s4",
+          "title": "Hematology and oncology",
+          "topic": "clinical-medicine",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m1-s5",
+          "title": "Rheumatology and infectious disease",
+          "topic": "clinical-medicine",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m2-s1",
+          "title": "Abdominal and thoracic conditions",
+          "topic": "mbbs-y4-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m2-s3",
+          "title": "Surgical oncology",
+          "topic": "mbbs-y4-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m2-s5",
+          "title": "Perioperative patient safety",
+          "topic": "mbbs-y4-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m3-s2",
+          "title": "Pediatric respiratory and gastrointestinal disease",
+          "topic": "mbbs-y4-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m3-s3",
+          "title": "Developmental disorders",
+          "topic": "mbbs-y4-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m3-s4",
+          "title": "Gynecologic pathology",
+          "topic": "mbbs-y4-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m3-s5",
+          "title": "Adolescent health",
+          "topic": "mbbs-y4-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m4-s1",
+          "title": "Neurological localization",
+          "topic": "mbbs-y4-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m4-s3",
+          "title": "Cognitive disorders",
+          "topic": "mbbs-y4-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m4-s4",
+          "title": "Mood and psychotic disorders",
+          "topic": "mbbs-y4-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m4-s5",
+          "title": "Psychosocial assessment",
+          "topic": "mbbs-y4-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m5-s2",
+          "title": "Otolaryngology",
+          "topic": "mbbs-y4-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m5-s3",
+          "title": "Dermatology",
+          "topic": "mbbs-y4-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m5-s4",
+          "title": "Urology",
+          "topic": "mbbs-y4-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m5-s5",
+          "title": "Rehabilitation and disability",
+          "topic": "mbbs-y4-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m6-s1",
+          "title": "Recognition of deterioration",
+          "topic": "mbbs-y4-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-special-y4-m6-s3",
+          "title": "Shock mechanisms",
           "topic": "mbbs-y4-m6",
           "reviewStatus": "draft"
         }
@@ -2132,7 +2246,7 @@
         "practical": "Diagnostic probability, relative/absolute risk labs, fictional community datasets and evidence appraisal.",
         "assessment": "Critical appraisal, quantitative exam and mentor-reviewed research or quality-improvement proposal."
       },
-      "designStatus": "10 of 30 named syllabus topics have individual draft lessons; textbook depth and independent scientific review pending.",
+      "designStatus": "10 of 30 named syllabus topics have individual draft lessons; textbook depth and independent review pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y5-m1-sub3",
@@ -2348,7 +2462,7 @@
         "practical": "Branching teaching cases, handover exercises, evidence portfolio and interprofessional simulation concepts.",
         "assessment": "Mentor-reviewed capstone and supervised workplace assessments; MedRig cannot deliver or certify an internship."
       },
-      "designStatus": "9 of 30 named syllabus topics have individual draft lessons; textbook depth and independent scientific review pending.",
+      "designStatus": "9 of 30 named syllabus topics have individual draft lessons; textbook depth and independent review pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y6-m1-sub1",
