@@ -36,6 +36,7 @@ function emptyFragment() {
  */
 export function SubjectBrowser({ subject }: { subject: Subject }) {
   const { level } = useLevel();
+  const [query,setQuery]=useState("");
   const fragment = useSyncExternalStore(subscribeToFragment, readFragment, emptyFragment);
   const [selection, setSelection] = useState<{ fragment: string; id: string } | null>(null);
   const linkedTopic = subject.topics.find((topic) => fragment === `#topic-${topic.id}`);
@@ -55,11 +56,16 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
     })
     .find((hit) => hit !== null);
 
+  const entries=subject.topics.flatMap(t=>t.entries);
+  const position=entries.findIndex(e=>e.id===selectedId);
+  const search=query.trim().toLowerCase();
+  function choose(id:string){setSelection({fragment,id});window.history.replaceState(null,"","#entry-"+encodeURIComponent(id));window.dispatchEvent(new HashChangeEvent("hashchange"));}
+  const visible=subject.topics.map(t=>({...t,entries:t.entries.filter(e=>!search||[t.name,e.name,e.summary].some(s=>s.toLowerCase().includes(search)))})).filter(t=>t.entries.length>0);
   return (
     <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
       {/* ------------------------------------------------------- contents */}
-      <aside className="space-y-5">
-        {subject.topics.map((topic) => (
+      <aside className="space-y-5"><div className="rounded-xl border p-3"><label className="text-sm font-semibold">Find a lesson<input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search this course" className="mt-2 w-full rounded-lg border bg-transparent p-2 text-sm"/></label><p className="mt-2 text-xs">{visible.reduce((n,t)=>n+t.entries.length,0)} of {entries.length} lessons</p></div>
+        {visible.map((topic) => (
           <div key={topic.id} id={`topic-${topic.id}`} className="scroll-mt-20">
             <h2 className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <span
@@ -74,7 +80,8 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
                 <li key={entry.id} id={`entry-${entry.id}`} className="scroll-mt-20">
                   <button
                     type="button"
-                    onClick={() => setSelection({ fragment, id: entry.id })}
+                    aria-current={selectedId===entry.id?"page":undefined}
+                    onClick={() => choose(entry.id)}
                     className={`w-full rounded px-2 py-1 text-left text-sm transition-colors ${
                       selectedId === entry.id
                         ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
@@ -91,7 +98,8 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
       </aside>
 
       {/* --------------------------------------------------------- reading */}
-      <div className="space-y-4">
+      <div className="min-w-0 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3"><span className="text-sm font-semibold">Lesson {position+1} of {entries.length}</span><div className="flex gap-2"><button className="rounded-lg border px-3 py-2 text-sm disabled:opacity-40" disabled={position<=0} onClick={()=>choose(entries[position-1].id)}>← Previous</button><button className="rounded-lg bg-teal-700 px-3 py-2 text-sm text-white disabled:opacity-40" disabled={position<0||position>=entries.length-1} onClick={()=>choose(entries[position+1].id)}>Next →</button></div></div>
         <div className="flex items-start justify-between gap-3">
           <p className="max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             {atLevel(subject.overview, level)}

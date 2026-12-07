@@ -1,5 +1,6 @@
 "use client";
 
+import {ANIMATIONS,animationHref} from "@/lib/animations/registry";
 import { JourneyCards } from "@/components/ui/JourneyCards";
 import { SIMULATION_REGISTRY, simulationHref } from "@/lib/simulation-registry";
 import dynamic from "next/dynamic";
@@ -48,6 +49,7 @@ function findResults(query: string, catalogue: ReferenceCatalogue) {
       href: `/subjects/${topic.subject}#topic-${topic.id}`,
     })),
     ...SIMULATION_REGISTRY.filter(l=>matches(l.name,l.description,l.subject,"simulation")).map(l=>({label:l.name,detail:l.subject+" · "+l.format,href:simulationHref(l)})),
+    ...ANIMATIONS.filter(a=>matches(a.title,a.subject,"animation")).map(a=>({label:a.title,detail:a.subject+" · Animation",href:animationHref(a)})),
     ...(matches(explorer.label, explorer.detail, "model atlas") ? [explorer] : []),
     ...catalogue.organs.filter(organ => matches(organ.name, organ.id, organ.system)).map(organ => ({
       label: organ.name, detail: "3D model · " + organ.sex, href: organUrl(organ),
@@ -115,7 +117,7 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
         </section>
       ) : (
         <>
-          <section className="medrig-welcome" aria-labelledby="medrig-welcome-title"><div><p className="medrig-eyebrow">YOUR MEDICAL LEARNING WORKSPACE · VERSION 1.0</p><h1 id="medrig-welcome-title">Discover science.<br/>Understand life.</h1><p>Explore the human body, investigate molecular mechanisms and connect science to clinical practice.</p><div className="medrig-actions"><Link href="/simulations">Open Simulation Studio →</Link><Link href="/journeys">Start a learning journey</Link></div></div><div className="medrig-orbit" aria-hidden="true"><span/><span/><span/><Icon name="pulse" size={76}/></div></section><div className="medrig-cycle" aria-label="MedRig learning method">{["Explore","Understand","Simulate","Apply","Master"].map((stage,i)=><span key={stage}><b>{String(i+1).padStart(2,"0")}</b>{stage}</span>)}</div>
+          <section className="medrig-welcome" aria-labelledby="medrig-welcome-title"><div><p className="medrig-eyebrow">YOUR MEDICAL LEARNING WORKSPACE · VERSION 1.0</p><h1 id="medrig-welcome-title">Discover science.<br/>Understand life.</h1><p>Explore the human body, investigate molecular mechanisms and connect science to clinical practice.</p><div className="medrig-actions"><Link href="/simulations">Open Simulation Studio →</Link><Link href="/animations">Watch scientific animations</Link><Link href="/journeys">Start a learning journey</Link></div></div><div className="medrig-orbit" aria-hidden="true"><span/><span/><span/><Icon name="pulse" size={76}/></div></section><div className="medrig-cycle" aria-label="MedRig learning method">{["Explore","Understand","Simulate","Apply","Master"].map((stage,i)=><span key={stage}><b>{String(i+1).padStart(2,"0")}</b>{stage}</span>)}</div>
           <dl className="student-stats" aria-label="Study activity">
             <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses</dt><dd>{SUBJECTS.length}</dd></div></div>
             <div><span className="stat-icon"><Icon name="cube" size={34}/></span><div><dt>3D Models</dt><dd>{catalogue.organs.length}</dd></div></div>
@@ -129,7 +131,7 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
                 <li key={subject.id}>
                   <Link href={`/subjects/${subject.id}`} className="discipline-card">
                     <div className={`discipline-cover discipline-${subject.id}`} aria-hidden="true"><Icon name={subject.id === "anatomy" || subject.id === "mbbs" ? "pulse" : subject.id === "nursing" ? "cap" : "cube"} size={54}/></div>
-                    <h3>{subject.id === "anatomy" ? "Anatomy" : subject.name}</h3>
+                    <h3>{subject.name}</h3>
                     <p>{{mbbs:"Medicine & clinical sciences",nursing:"Clinical skills & patient care",biochemistry:"Molecules & metabolism",genetics:"DNA & inheritance",biotechnology:"Virtual laboratories",microbiology:"Microbes & virtual microscopy",anatomy:"Interactive human body",pharmacology:"Drug action & therapeutic mechanisms",pharmacy:"Medicines, formulation & patient safety"}[subject.id]}</p>
                     <span className="discipline-action">Explore <Icon name="arrow" size={16}/></span>
                   </Link>
