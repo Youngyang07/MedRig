@@ -7,6 +7,7 @@ import { useLevel } from "@/components/ui/useLevel";
 import { MicrobiologyLab } from "@/components/ui/MicrobiologyLab";
 import { BiochemistryLab } from "@/components/ui/BiochemistryLab";
 import { GeneticsLab } from "@/components/ui/GeneticsLab";
+import { UniversityLesson } from "@/components/ui/UniversityLesson";
 import { StructurePanel } from "@/components/ui/StructurePanel";
 import { getSubject, getTopic } from "@/lib/content";
 import { atLevel, type Subject } from "@/lib/content-types";
@@ -114,6 +115,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
           <p className="text-sm text-slate-500">Pick a topic to start reading.</p>
         )}
 
+        {selected && <UniversityLesson key={selected.entry.id} entry={selected.entry} topic={selected.topic}/>}
         {subject.id === "microbiology" && selected && <MicrobiologyLab key={selected.entry.id} entry={selected.entry.id} />}
         {subject.id === "biochemistry" && selected && <BiochemistryLab key={selected.entry.id} topic={selected.topic.id} entry={selected.entry.id} />}
         {subject.id === "genetics" && selected && <GeneticsLab key={selected.topic.id} topic={selected.topic.id} />}
