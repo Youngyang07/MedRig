@@ -1914,6 +1914,27 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Reproducibility",
             "Scientific communication"
           ]
+        },
+        {
+          "title": "Bioinstrumentation",
+          "topicIds": [
+            "bioinstrumentation"
+          ],
+          "subtopics": [
+            "Sensors and transducers",
+            "Measurement and signal conditioning",
+            "UV-visible spectrophotometry",
+            "Beer–Lambert law and optical measurement",
+            "Fluorescence and microscopy",
+            "Calibration, noise and uncertainty",
+            "Electrochemical sensing and chromatography concepts"
+          ],
+          "related": [
+            {
+              "name": "Synthetic signal calibration",
+              "href": "/simulations/biotechnology/signal-calibration"
+            }
+          ]
         }
       ],
       "outcome": "Explain what molecular measurements reveal and model measurement uncertainty.",
@@ -1989,6 +2010,31 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Environmental impact",
             "Quality by design principles",
             "Risk communication"
+          ]
+        },
+        {
+          "title": "Molecular mechanisms",
+          "topicIds": [
+            "biotech-molecular-mechanisms"
+          ],
+          "subtopics": [
+            "Protein structure and molecular recognition",
+            "Ligand binding, affinity and occupancy",
+            "Receptor signaling and molecular switches",
+            "Enzyme mechanisms and inhibition",
+            "Gene expression and regulatory networks",
+            "Molecular response and feedback",
+            "Structure prediction and experimental evidence"
+          ],
+          "related": [
+            {
+              "name": "Molecular atlas",
+              "href": "/molecular-atlas"
+            },
+            {
+              "name": "Receptor occupancy",
+              "href": "/simulations/pharmacology/pharmacology-dynamics-lesson"
+            }
           ]
         }
       ],
@@ -2074,6 +2120,27 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Model validation",
             "Data provenance"
           ]
+        },
+        {
+          "title": "Drug discovery",
+          "topicIds": [
+            "drug-discovery"
+          ],
+          "subtopics": [
+            "Therapeutic hypotheses and target validation",
+            "Target-based and phenotypic discovery",
+            "Screening principles and assay interference",
+            "Hit-to-lead characterization",
+            "Structure–activity relationship interpretation",
+            "Computational discovery and docking limitations",
+            "Selectivity, exposure and safety evidence"
+          ],
+          "related": [
+            {
+              "name": "Pharmacology",
+              "href": "/subjects/pharmacology#year-1"
+            }
+          ]
         }
       ],
       "outcome": "Analyze fictional biotechnological measurement and quality data and justify a conceptual design.",
@@ -2149,6 +2216,27 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Evidence synthesis",
             "Conceptual model",
             "Scientific presentation"
+          ]
+        },
+        {
+          "title": "Translational drug development",
+          "topicIds": [
+            "translational-drug-development"
+          ],
+          "subtopics": [
+            "Nonclinical evidence and translation",
+            "Biomarkers and model limitations",
+            "Clinical research and trial phases",
+            "Benefit-risk and regulatory review",
+            "Post-market safety",
+            "Research ethics and reproducibility",
+            "Drug discovery evidence capstone"
+          ],
+          "related": [
+            {
+              "name": "Clinical evidence data lab",
+              "href": "/simulations/mbbs/risk-comparison"
+            }
           ]
         }
       ],

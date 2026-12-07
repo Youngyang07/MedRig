@@ -3382,9 +3382,10 @@
     {
       "subject": "biotechnology",
       "year": 1,
-      "title": "Core molecular methods",
+      "title": "Core molecular methods and bioinstrumentation",
       "existingTopicIds": [
-        "core-techniques"
+        "core-techniques",
+        "bioinstrumentation"
       ],
       "relatedResources": [],
       "benchmarkIds": [
@@ -3482,20 +3483,42 @@
               "Reproducibility",
               "Scientific communication"
             ]
+          },
+          {
+            "title": "Bioinstrumentation",
+            "topicIds": [
+              "bioinstrumentation"
+            ],
+            "subtopics": [
+              "Sensors and transducers",
+              "Measurement and signal conditioning",
+              "UV-visible spectrophotometry",
+              "Beer–Lambert law and optical measurement",
+              "Fluorescence and microscopy",
+              "Calibration, noise and uncertainty",
+              "Electrochemical sensing and chromatography concepts"
+            ],
+            "related": [
+              {
+                "name": "Synthetic signal calibration",
+                "href": "/simulations/biotechnology/signal-calibration"
+              }
+            ]
           }
         ],
         "outcome": "Explain what molecular measurements reveal and model measurement uncertainty.",
         "practical": "Conceptual molecular animations and fictional calibration or measurement datasets.",
         "assessment": "Foundational science exam and interpretation portfolio; practical work needs authorized supervision."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Partial coverage: added original teaching chapters; further lesson, practical and independent review pending"
     },
     {
       "subject": "biotechnology",
       "year": 2,
-      "title": "Genetic engineering concepts",
+      "title": "Molecular mechanisms and genetic engineering",
       "existingTopicIds": [
-        "genetic-engineering"
+        "genetic-engineering",
+        "biotech-molecular-mechanisms"
       ],
       "relatedResources": [],
       "benchmarkIds": [
@@ -3587,21 +3610,47 @@
               "Quality by design principles",
               "Risk communication"
             ]
+          },
+          {
+            "title": "Molecular mechanisms",
+            "topicIds": [
+              "biotech-molecular-mechanisms"
+            ],
+            "subtopics": [
+              "Protein structure and molecular recognition",
+              "Ligand binding, affinity and occupancy",
+              "Receptor signaling and molecular switches",
+              "Enzyme mechanisms and inhibition",
+              "Gene expression and regulatory networks",
+              "Molecular response and feedback",
+              "Structure prediction and experimental evidence"
+            ],
+            "related": [
+              {
+                "name": "Molecular atlas",
+                "href": "/molecular-atlas"
+              },
+              {
+                "name": "Receptor occupancy",
+                "href": "/simulations/pharmacology/pharmacology-dynamics-lesson"
+              }
+            ]
           }
         ],
         "outcome": "Compare conceptual biotechnology designs and explain physical, biological and ethical constraints.",
         "practical": "Conceptual gene expression and protein-binding visualization; safe synthetic systems analysis.",
         "assessment": "Conceptual design and evidence critique without operational genetic engineering protocols."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Partial coverage: added original teaching chapters; further lesson, practical and independent review pending"
     },
     {
       "subject": "biotechnology",
       "year": 3,
-      "title": "Biotechnology applications and quality",
+      "title": "Biotechnology applications and drug discovery",
       "existingTopicIds": [
         "applications",
-        "bioprocess-quality"
+        "bioprocess-quality",
+        "drug-discovery"
       ],
       "relatedResources": [],
       "benchmarkIds": [
@@ -3701,20 +3750,42 @@
               "Model validation",
               "Data provenance"
             ]
+          },
+          {
+            "title": "Drug discovery",
+            "topicIds": [
+              "drug-discovery"
+            ],
+            "subtopics": [
+              "Therapeutic hypotheses and target validation",
+              "Target-based and phenotypic discovery",
+              "Screening principles and assay interference",
+              "Hit-to-lead characterization",
+              "Structure–activity relationship interpretation",
+              "Computational discovery and docking limitations",
+              "Selectivity, exposure and safety evidence"
+            ],
+            "related": [
+              {
+                "name": "Pharmacology",
+                "href": "/subjects/pharmacology#year-1"
+              }
+            ]
           }
         ],
         "outcome": "Analyze fictional biotechnological measurement and quality data and justify a conceptual design.",
         "practical": "Signal calibration lab, antibody animation and synthetic quality-data interpretation.",
         "assessment": "Case-based engineering assessment and quality interpretation portfolio."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Partial coverage: added original teaching chapters; further lesson, practical and independent review pending"
     },
     {
       "subject": "biotechnology",
       "year": 4,
-      "title": "Bioinformatics and integrated interpretation",
+      "title": "Bioinformatics and translational drug development",
       "existingTopicIds": [
-        "bioinformatics"
+        "bioinformatics",
+        "translational-drug-development"
       ],
       "relatedResources": [],
       "benchmarkIds": [
@@ -3806,13 +3877,34 @@
               "Conceptual model",
               "Scientific presentation"
             ]
+          },
+          {
+            "title": "Translational drug development",
+            "topicIds": [
+              "translational-drug-development"
+            ],
+            "subtopics": [
+              "Nonclinical evidence and translation",
+              "Biomarkers and model limitations",
+              "Clinical research and trial phases",
+              "Benefit-risk and regulatory review",
+              "Post-market safety",
+              "Research ethics and reproducibility",
+              "Drug discovery evidence capstone"
+            ],
+            "related": [
+              {
+                "name": "Clinical evidence data lab",
+                "href": "/simulations/mbbs/risk-comparison"
+              }
+            ]
           }
         ],
         "outcome": "Evaluate evidence and create a responsible conceptual biotechnology research or design project.",
         "practical": "Sequence-evidence exercises, synthetic data modeling and concept visualizations.",
         "assessment": "Mentored research/design capstone with safety, reproducibility and scientific communication rubric."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Partial coverage: added original teaching chapters; further lesson, practical and independent review pending"
     },
     {
       "subject": "microbiology",

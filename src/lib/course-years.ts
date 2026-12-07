@@ -277,34 +277,38 @@ export const COURSE_YEARS:Record<SubjectId,StudyYear[]>={
   "biotechnology": [
     {
       "year": 1,
-      "title": "Core molecular methods",
+      "title": "Core molecular methods and bioinstrumentation",
       "topics": [
-        "core-techniques"
+        "core-techniques",
+        "bioinstrumentation"
       ],
       "related": []
     },
     {
       "year": 2,
-      "title": "Genetic engineering concepts",
+      "title": "Molecular mechanisms and genetic engineering",
       "topics": [
-        "genetic-engineering"
+        "genetic-engineering",
+        "biotech-molecular-mechanisms"
       ],
       "related": []
     },
     {
       "year": 3,
-      "title": "Biotechnology applications and quality",
+      "title": "Biotechnology applications and drug discovery",
       "topics": [
         "applications",
-        "bioprocess-quality"
+        "bioprocess-quality",
+        "drug-discovery"
       ],
       "related": []
     },
     {
       "year": 4,
-      "title": "Bioinformatics and integrated interpretation",
+      "title": "Bioinformatics and translational drug development",
       "topics": [
-        "bioinformatics"
+        "bioinformatics",
+        "translational-drug-development"
       ],
       "related": []
     }

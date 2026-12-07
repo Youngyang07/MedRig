@@ -147,7 +147,7 @@ export type DrugScienceTopicId =
   "pharmacy-ethics" |
   "pharmacy-safety";
 
-export type ExtendedTopicId = "medical-foundations" | "clinical-transition" | "integrated-physiology" | "clinical-biochemistry" | "clinical-pathology" | "clinical-medicine" | "population-health" | "nursing-adult-health" | "nursing-maternal-child" | "nursing-community" | "lipid-metabolism" | "nitrogen-metabolism" | "nucleotide-metabolism" | "population-genetics" | "genomics-interpretation" | "bioinformatics" | "bioprocess-quality" | "clinical-microbiology";
+export type ExtendedTopicId = "bioinstrumentation" | "biotech-molecular-mechanisms" | "drug-discovery" | "translational-drug-development" | "medical-foundations" | "clinical-transition" | "integrated-physiology" | "clinical-biochemistry" | "clinical-pathology" | "clinical-medicine" | "population-health" | "nursing-adult-health" | "nursing-maternal-child" | "nursing-community" | "lipid-metabolism" | "nitrogen-metabolism" | "nucleotide-metabolism" | "population-genetics" | "genomics-interpretation" | "bioinformatics" | "bioprocess-quality" | "clinical-microbiology";
 
 export type TopicId =
   | ExtendedTopicId

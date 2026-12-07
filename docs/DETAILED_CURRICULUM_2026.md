@@ -588,3 +588,7 @@ Assessment: Mentor-reviewed capstone and authorized experiential assessments; no
 - ASBMB: conceptual learning, communication, assessment and hands-on laboratory experience. https://www.asbmb.org/education/accreditation/characteristics
 
 Added ASM and ASBMB disciplinary guidance to the reference register. Cross-course learning links are explicit internal references; they do not count as completed required modules. No AI tutor or external study links added.
+
+## Biotechnology expansion — 7 December 2026
+
+Four additional modules (232 total across MedRig; 1169 defined subtopics), 11 original teaching chapters, 11 concept diagrams and 11 questions. Year 1 Bioinstrumentation; Year 2 Molecular Mechanisms; Year 3 Drug Discovery; Year 4 Translational Drug Development. Some listed subtopics remain planned. Relevant existing MedRig simulations are linked; no new interactive model is claimed. Source references were checked on 7 December 2026: NCBI Assay Guidance Manual (NBK53196, NBK92015, NBK343429), Molecular Biology of the Cell (NBK21054, NBK26813), IUPAC Beer–Lambert law (DOI 10.1351/goldbook.B00626), FDA Drug Development Process and Biomarker Qualification education. These original chapters are conceptual and require independent scientific review; no external study links or operational laboratory protocols.
