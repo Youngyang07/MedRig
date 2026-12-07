@@ -23,3 +23,5 @@
 - Year 4: 30/30
 - Year 5: 10/30
 - Year 6: 9/30
+
+Additional assets: original auditory pathway and skin morphology SVGs, two staged three-question cases (shock and auditory localization), two expanded textbook notes with four additional sections each. Nine total staged cases, 17 lesson mappings. Source-level pre-change/after-change case count and mapping assertions executed; repository TypeScript/node test suite not executed. The plate illustrations are conceptual and not diagnostic photographs. No claim of clinical competence or independent medical validation.

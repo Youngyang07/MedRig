@@ -429,5 +429,51 @@ export const MBBS_EXPANDED_SECTIONS:Record<string,{sections:[string,string][];re
     "refs": [
       "Anatomy and Physiology 2e, §22.4; oxygen transport and circulation foundations."
     ]
+  },
+  "mbbs-special-y4-m6-s3": {
+    "sections": [
+      [
+        "Flow versus pressure",
+        "Mean arterial pressure and flow are not equivalent. In a simplified circulation, pressure difference relates to flow and resistance. Increased resistance may maintain pressure despite decreased flow. Local microvascular regulation, venous pressure and vascular compliance further limit this approximation."
+      ],
+      [
+        "Four mechanisms and overlap",
+        "Reduced effective circulating volume can impair venous return, while pump impairment can reduce forward flow. Mechanical obstruction may interfere with filling or ejection. Distributive processes alter vascular tone and regional distribution; total output may vary. Multiple processes can occur simultaneously."
+      ],
+      [
+        "Oxygen transport and metabolism",
+        "Oxygen delivery depends on flow and arterial content, whereas consumption also depends on extraction. Global measurements cannot quantify every tissue's perfusion. Lactate is influenced by production and clearance and should not be interpreted as a unique measure of one shock mechanism."
+      ],
+      [
+        "Worked model",
+        "A synthetic flow of 4 L/min and content 16 mL/dL yield 640 mL/min delivery. At flow 4 and content 10, delivery is 400 mL/min. At flow 2.5 and content 16, delivery is also 400 mL/min. Different mechanisms can generate identical global quantities. No clinical thresholds or treatment targets are implied."
+      ]
+    ],
+    "refs": [
+      "MSD Manual Professional: Shock; OpenStax Anatomy and Physiology 2e, cardiovascular and respiratory chapters. Public overview checks, independent review pending."
+    ]
+  },
+  "mbbs-special-y4-m5-s2": {
+    "sections": [
+      [
+        "Mechanical transmission",
+        "The tympanic membrane moves in response to pressure variations. The ossicular chain transmits vibration toward the oval window. The middle-ear system helps match acoustic impedance between air and cochlear fluid, allowing more effective energy transfer."
+      ],
+      [
+        "Cochlear mechanics",
+        "Pressure waves travel within cochlear fluid and displace the basilar membrane. Mechanical properties vary along its length, contributing to frequency-dependent responses: higher frequencies are represented toward the base and lower frequencies toward the apex."
+      ],
+      [
+        "Hair-cell signaling",
+        "Displacement of hair-cell stereocilia changes mechanosensitive channel activity. Changes in membrane potential affect signaling at synapses with auditory nerve fibers. Outer hair cells contribute to mechanical amplification and tuning; inner hair cells provide most afferent auditory signaling."
+      ],
+      [
+        "Interpretation exercise",
+        "If a fictional model preserves cochlear response but weakens sound transmission through the middle ear, identify a conductive mechanism. If transmission is intact but neural encoding is altered, identify a sensory or neural mechanism. Actual hearing assessment requires appropriate examination and audiometry."
+      ]
+    ],
+    "refs": [
+      "OpenStax Anatomy and Physiology 2e, chapter 14 review and sensory physiology. Foundational teaching notes; independent review pending."
+    ]
   }
 };

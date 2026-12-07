@@ -280,7 +280,87 @@ export const CLINICAL_CASES:ClinicalCase[]=[
         "explanation": "A schematic cannot establish individual healing quality or clinical outcome."
       }
     ]
+  },
+  {
+    "id": "shock-comparison",
+    "title": "Case · Circulatory failure mechanisms",
+    "intro": "Three independent synthetic teaching observations. Compare physiological mechanisms rather than attempting to diagnose or manage an actual patient.",
+    "stages": [
+      {
+        "finding": "A fictional circulation model has arterial oxygen content 18 mL/dL and cardiac output 5 L/min. Output then falls to 3 L/min; content is held constant.",
+        "question": "What is the calculated global oxygen delivery after the change?",
+        "options": [
+          "540 mL/min",
+          "54 mL/min",
+          "900 mL/min"
+        ],
+        "answer": 0,
+        "explanation": "Convert flow to 30 dL/min, then multiply by 18 mL/dL. The resulting 540 mL/min is a simplified global quantity."
+      },
+      {
+        "finding": "In the same model, flow is reduced but there is no information about circulating volume, ventricular function or outflow resistance.",
+        "question": "Can the type of shock be determined from reduced flow alone?",
+        "options": [
+          "It must be cardiogenic.",
+          "It must be hypovolemic.",
+          "No; several mechanisms can reduce flow."
+        ],
+        "answer": 2,
+        "explanation": "Volume loss, pump impairment and impeded flow can each reduce output; mixed mechanisms and altered vascular distribution are possible."
+      },
+      {
+        "finding": "A separate fictional record has unchanged saturation but worsening alertness and respiratory effort.",
+        "question": "Which interpretation is most defensible?",
+        "options": [
+          "Stable saturation rules out deterioration.",
+          "The concerning changes need qualified assessment; saturation is not a complete physiological assessment.",
+          "The observations establish one specific shock mechanism."
+        ],
+        "answer": 1,
+        "explanation": "Saturation alone does not quantify ventilation, perfusion, hemoglobin concentration or neurological function. Actual deterioration needs prompt professional evaluation."
+      }
+    ]
+  },
+  {
+    "id": "auditory-localization",
+    "title": "Case · Sound transmission and sensory transduction",
+    "intro": "Follow a sound signal through a fictional auditory system and distinguish mechanical transmission from neural encoding.",
+    "stages": [
+      {
+        "finding": "An educational model represents sound reaching the eardrum and moving the middle-ear ossicles.",
+        "question": "What do these structures primarily do?",
+        "options": [
+          "Generate visual signals.",
+          "Transmit mechanical vibration toward the inner ear.",
+          "Determine the person's cognitive ability."
+        ],
+        "answer": 1,
+        "explanation": "The tympanic membrane and ossicles participate in mechanical transmission of sound energy."
+      },
+      {
+        "finding": "A second model has preserved middle-ear motion but altered cochlear hair-cell response.",
+        "question": "Which mechanism is illustrated?",
+        "options": [
+          "Altered sensory transduction.",
+          "A guaranteed external ear obstruction.",
+          "A change in kidney filtration."
+        ],
+        "answer": 0,
+        "explanation": "Cochlear hair cells convert mechanical displacement into electrical signaling. Reduced response can arise at a different stage from conductive impairment."
+      },
+      {
+        "finding": "Two fictional people describe similar hearing difficulty, with no examination or audiometric information.",
+        "question": "Can the anatomical site of impairment be determined?",
+        "options": [
+          "Both must have the same condition.",
+          "Both must have a cochlear disorder.",
+          "No; similar symptoms can reflect different sites and require appropriate assessment."
+        ],
+        "answer": 2,
+        "explanation": "Symptom similarity does not prove identical mechanisms. Professional assessment and appropriate tests help localize dysfunction."
+      }
+    ]
   }
 ];
-export const CASE_FOR_LESSON:Record<string,string>={"mbbs-y1-sub-13":"oxygen-content-case","mbbs-depth-2":"oxygen-content-case","mbbs-y6-m3-sub2":"oxygen-content-case","mbbs-depth-8":"oxygen-content-case","mbbs-y5-m1-sub3":"screening-evidence-case","mbbs-depth-6":"screening-evidence-case","mbbs-y6-m1-sub1":"handover-case","mbbs-depth-10":"handover-case","mbbs-core-y2-m1-s3":"edema-case","mbbs-core-y2-m2-s3":"liver-lab-case","mbbs-clin-y3-m2-s2":"clinical-jaundice","mbbs-clin-y4-m1-s3":"clinical-jaundice","mbbs-clin-y3-m3-s2":"clinical-healing","mbbs-clin-y4-m2-s4":"clinical-healing"};
+export const CASE_FOR_LESSON:Record<string,string>={"mbbs-y1-sub-13":"oxygen-content-case","mbbs-depth-2":"oxygen-content-case","mbbs-y6-m3-sub2":"oxygen-content-case","mbbs-depth-8":"oxygen-content-case","mbbs-y5-m1-sub3":"screening-evidence-case","mbbs-depth-6":"screening-evidence-case","mbbs-y6-m1-sub1":"handover-case","mbbs-depth-10":"handover-case","mbbs-core-y2-m1-s3":"edema-case","mbbs-core-y2-m2-s3":"liver-lab-case","mbbs-clin-y3-m2-s2":"clinical-jaundice","mbbs-clin-y4-m1-s3":"clinical-jaundice","mbbs-clin-y3-m3-s2":"clinical-healing","mbbs-clin-y4-m2-s4":"clinical-healing","mbbs-special-y4-m6-s3":"shock-comparison","mbbs-special-y4-m6-s1":"shock-comparison","mbbs-special-y4-m5-s2":"auditory-localization"};
 export function clinicalCaseForLesson(id:string){return CLINICAL_CASES.find(c=>c.id===CASE_FOR_LESSON[id])}
