@@ -2,164 +2,293 @@ import type {SubjectId} from "@/lib/content-types";
 export const BENCHMARKS=[
   {
     "id": "mit",
-    "name": "MIT OpenCourseWare — Genetics",
+    "name": "MIT Biology major requirements",
     "role": "Curriculum benchmark",
-    "scope": "Molecular genetics and biological reasoning; not endorsement.",
-    "url": "https://ocw.mit.edu/courses/7-03-genetics-fall-2004/"
+    "scope": "Current undergraduate biology requirements; scientific foundations and depth; not endorsement.",
+    "url": "https://biology.mit.edu/undergraduate/biology-major-and-minor-requirements/",
+    "version": "Current official page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "mit-bio",
     "name": "MIT Biology catalogue",
     "role": "Curriculum benchmark",
-    "scope": "Biochemistry, genetics and molecular biology coverage.",
-    "url": "https://catalog.mit.edu/schools/science/biology/"
+    "scope": "Molecular, cellular and organismal biology, genetics and biochemistry.",
+    "url": "https://catalog.mit.edu/schools/science/biology/",
+    "version": "2026–27 catalogue context",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
+  },
+  {
+    "id": "mit-be",
+    "name": "MIT Biological Engineering Course 20",
+    "role": "Curriculum benchmark",
+    "scope": "Core chemistry, physics, calculus, genetics, cell biology, thermodynamics, computing, laboratory measurement, communication and senior design.",
+    "url": "https://be.mit.edu/undergraduate-program/major-degree-requirements/",
+    "version": "Current official requirements",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "hms",
-    "name": "Harvard Medical School — Genetics Fundamentals",
+    "name": "Harvard Medical School Pathways and HST",
     "role": "Curriculum benchmark",
-    "scope": "Biomedical mechanisms and clinical applications.",
-    "url": "https://learn.hms.harvard.edu/programs/genetics-fundamentals"
+    "scope": "Preclerkship and clerkship progression, examinations and clinical training.",
+    "url": "https://medstudenthandbook.hms.harvard.edu/103-course-and-examination-requirements-md-degree-new-pathway-pathways-and-hst",
+    "version": "Current handbook page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "harvard",
-    "name": "Harvard MCB course catalogue",
+    "name": "Harvard Molecular and Cellular Biology",
     "role": "Curriculum benchmark",
-    "scope": "Molecular and cellular biology, biochemistry and microscopy.",
-    "url": "https://www.mcb.harvard.edu/undergraduate/molecular-and-cellular-biology-mcb/courses/"
+    "scope": "Progressive science courses, literature appraisal, laboratory research and thesis options.",
+    "url": "https://www.mcb.harvard.edu/undergraduate/molecular-and-cellular-biology-mcb/requirements/",
+    "version": "Current official requirements",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "stanford",
     "name": "Stanford Teaching Commons",
     "role": "Learning design",
-    "scope": "Observable learning outcomes and Bloom's taxonomy.",
-    "url": "https://teachingcommons.stanford.edu/teaching-guides/foundations-course-design/course-planning/creating-learning-outcomes"
+    "scope": "Observable outcomes, action verbs and assessment alignment.",
+    "url": "https://teachingcommons.stanford.edu/teaching-guides/foundations-course-design/course-planning/creating-learning-outcomes",
+    "version": "Current official page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "stanford-md",
-    "name": "Stanford MD learning outcomes",
+    "name": "Stanford Discovery Curriculum",
     "role": "Curriculum benchmark",
-    "scope": "Medical competencies and discovery; no equivalence to MD.",
-    "url": "https://bulletin.stanford.edu/programs/graduate/medicine/doctor-of-medicine/learning-outcomes"
+    "scope": "Integrated biomedical and behavioral science, early clinical experience, clerkship and scholarship; not degree equivalence.",
+    "url": "https://med.stanford.edu/md/discovery-curriculum.html",
+    "version": "Current official description; schematic listed separately",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
+  },
+  {
+    "id": "stanford-bio",
+    "name": "Stanford Biology undergraduate requirements",
+    "role": "Curriculum benchmark",
+    "scope": "Foundations, chemistry, quantitative prerequisites, lab work, specialized pathways, writing and capstone.",
+    "url": "https://biology.stanford.edu/academics/undergraduate-program/undergraduate-major-biology",
+    "version": "2026–27 checklists listed",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "ace",
     "name": "ACE Learning Evaluations",
     "role": "Potential credit evaluation",
-    "scope": "External review of eligible nontraditional courses; credit recommendations are not accreditation or guaranteed transfer.",
-    "url": "https://www.acenet.edu/Programs-Services/Pages/Credit-Transcripts/Evaluation-Standards.aspx"
+    "scope": "Review for eligible nontraditional learning; institutions decide credit acceptance.",
+    "url": "https://www.acenet.edu/Programs-Services/Pages/Credit-Transcripts/Evaluation-Standards.aspx",
+    "version": "Current official page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "nccrs",
-    "name": "NCCRS",
+    "name": "National College Credit Recommendation Service",
     "role": "Potential credit evaluation",
-    "scope": "Independent course evaluation; receiving institutions decide whether to award credit.",
-    "url": "https://www.nationalccrs.org/about/process"
+    "scope": "Formal instruction, qualified personnel, assessment and identity assurance for online learning; no evaluation submitted.",
+    "url": "https://www.nationalccrs.org/about/process",
+    "version": "Current official process",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "whed",
     "name": "WHED / IAU",
     "role": "Institutional information",
-    "scope": "Directory of recognized institutions, not course accreditation.",
-    "url": "https://iau.global/whed"
+    "scope": "Directory of qualifying recognized degree-conferring institutions; not accreditation of courses.",
+    "url": "https://whed.net/home.html",
+    "version": "Current official criteria",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "usde",
     "name": "U.S. Department of Education",
     "role": "Accreditor recognition",
-    "scope": "DAPIP lists recognized accreditation information; department does not accredit this platform.",
-    "url": "https://ope.ed.gov/dapip/"
+    "scope": "Recognized agencies and accreditation information; not direct accreditation of MedRig.",
+    "url": "https://www.ed.gov/laws-and-policy/higher-education-laws-and-policy/college-accreditation",
+    "version": "Current official page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "chea",
     "name": "CHEA",
     "role": "Accreditor recognition",
-    "scope": "Recognizes accrediting organizations; not a course approval pathway.",
-    "url": "https://www.chea.org/search-accreditors-results-table?field_accreditor_type=All"
+    "scope": "Directory of recognized accrediting organizations; not direct course approval.",
+    "url": "https://www.chea.org/chea-and-usde-recognized-accrediting-organizations",
+    "version": "Current recognition chart; 2025 CHEA standards referenced",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "enic",
     "name": "UK ENIC",
     "role": "Qualification comparability",
-    "scope": "Evaluates qualifications, not standalone learning-platform approval.",
-    "url": "https://www.enic.org.uk/individuals/statement-of-comparability"
+    "scope": "Comparison of awarded qualifications; not platform accreditation or licensing.",
+    "url": "https://www.enic.org.uk/individuals/statement-of-comparability",
+    "version": "Current official service",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "nmc",
     "name": "NMC / UGMEB India",
     "role": "Medical curriculum benchmark",
-    "scope": "Undergraduate medical education competencies and assessment; not MBBS recognition for MedRig.",
-    "url": "https://nmc.org.in/page/information-desk-for-colleges-ug-curriculum"
+    "scope": "CBME competency-based undergraduate medical education. Regulatory listing reviewed, not an element-by-element review of the complete curriculum.",
+    "url": "https://oldnmc.nmc.org.in/rules-regulations-nmc/",
+    "version": "CBME revised 12 September 2024",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "lcme",
-    "name": "LCME / AAMC",
-    "role": "Medical program accreditation",
-    "scope": "Eligible MD programs; AMA and AAMC co-sponsor LCME, which decides independently.",
-    "url": "https://www.aamc.org/medical-school-accreditation"
+    "name": "LCME",
+    "role": "MD program accreditation",
+    "scope": "Eligible medical degree programs; standards and policies, not standalone online study accreditation.",
+    "url": "https://lcme.org/publications/",
+    "version": "2026–27 cycle; publications change notice 15 April 2026",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
+  },
+  {
+    "id": "ama",
+    "name": "American Medical Association / AAMC",
+    "role": "Professional education / LCME sponsorship",
+    "scope": "LCME independently sets standards and makes accreditation decisions; AMA sponsorship is not course approval.",
+    "url": "https://www.aamc.org/medical-school-accreditation",
+    "version": "Current official AAMC explanation",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "coca",
-    "name": "COCA",
-    "role": "Osteopathic program accreditation",
-    "scope": "Colleges of osteopathic medicine; not standalone course accreditation.",
-    "url": "https://osteopathic.org/accreditation/"
+    "name": "Commission on Osteopathic College Accreditation",
+    "role": "DO program accreditation",
+    "scope": "Standards for new, developing and continuing osteopathic medical colleges. DO-specific requirements not imported as MBBS equivalents.",
+    "url": "https://osteopathic.org/accreditation/standards/",
+    "version": "2026 standards",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "acgme",
     "name": "ACGME",
-    "role": "Graduate medical education",
-    "scope": "Residency and fellowship accreditation; not undergraduate course accreditation.",
-    "url": "https://www.acgme.org/about/physician-education/"
+    "role": "Postgraduate medical education",
+    "scope": "Residency and fellowship requirements; professional transition reference only, not undergraduate accreditation.",
+    "url": "https://www.acgme.org/programs-and-institutions/programs/common-program-requirements/",
+    "version": "July 1, 2026 requirements; check applicable specialty and effective date",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "wfme",
-    "name": "WFME",
-    "role": "Medical education standards",
-    "scope": "Benchmarks across medical training; recognition applies to accrediting agencies, not MedRig.",
-    "url": "https://wfme.org/standards/"
+    "name": "WFME basic medical education",
+    "role": "Medical education quality framework",
+    "scope": "Principles-based contextual quality framework; not a universal syllabus.",
+    "url": "https://wfme.org/standards/bme/",
+    "version": "2020 third edition",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "wfme-rec",
     "name": "WFME recognition programme",
     "role": "Accreditor recognition",
-    "scope": "WFME recognizes eligible accrediting agencies, not individual medical schools.",
-    "url": "https://wfme.org/recognition/bme-recognition/"
+    "scope": "Recognition of eligible accreditation agencies rather than individual schools or platforms.",
+    "url": "https://wfme.org/recognition/bme-recognition/bme-recognition-criteria/",
+    "version": "Criteria effective January 1, 2025",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
+  },
+  {
+    "id": "wfme-ddl",
+    "name": "WFME distributed and distance learning",
+    "role": "Digital medical education framework",
+    "scope": "Evaluate delivery, educational design, resources, support and assessment alongside basic medical standards.",
+    "url": "https://wfme.org/about-wfme/further-projects/distributed-and-distance-learning/",
+    "version": "2021 standards",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "edmo",
-    "name": "EDMO (European Digital Media Observatory)",
-    "role": "Media literacy reference only",
-    "scope": "Not a higher education accreditor; another organization with this acronym would require identification.",
-    "url": "https://edmo.eu/about-us/edmoeu/"
+    "name": "European Digital Media Observatory (EDMO)",
+    "role": "Media literacy only",
+    "scope": "EU disinformation and media literacy initiative, not a higher education accreditation body. If another EDMO is intended, obtain its legal name.",
+    "url": "https://edmo.eu/about-us/edmoeu/our-vision-and-mission/",
+    "version": "Current official mission",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "aacn",
     "name": "AACN Essentials",
     "role": "Nursing competency benchmark",
-    "scope": "Observable nursing competencies; supervised performance requires qualified assessment.",
-    "url": "https://www.aacnnursing.org/essentials/tool-kit/domains-concepts"
+    "scope": "Competency-based nursing education; simulation supplements, does not establish clinical competency.",
+    "url": "https://www.aacnnursing.org/essentials",
+    "version": "2026 edition announced April 2026",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
+  },
+  {
+    "id": "ccne",
+    "name": "CCNE accreditation standards",
+    "role": "Nursing program accreditation",
+    "scope": "Baccalaureate and graduate nursing program standards; maintain effective-date distinction.",
+    "url": "https://www.aacnnursing.org/ccne-accreditation/accreditation-resources/standards-procedures-guidelines",
+    "version": "2024 standards through Dec 31 2026; revised 2026 standards effective Jan 1 2027",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "acpe",
-    "name": "ACPE",
-    "role": "Pharmacy degree benchmark",
-    "scope": "Professional PharmD program accreditation; no standalone MedRig degree equivalence.",
-    "url": "https://www.acpe-accredit.org/program/pharmd-program-accreditation/"
+    "name": "ACPE PharmD program accreditation",
+    "role": "Pharmacy program benchmark",
+    "scope": "Professional pharmacy program accreditation and outcomes; not equivalence to four-year pharmacy learning pathway.",
+    "url": "https://www.acpe-accredit.org/program/pharmd-program-accreditation/",
+    "version": "Standards effective July 1 2025",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
+  },
+  {
+    "id": "acpe-international",
+    "name": "ACPE International Services",
+    "role": "International pharmacy education benchmark",
+    "scope": "International evaluation framework, separate from US PharmD accreditation.",
+    "url": "https://www.acpe-accredit.org/program/international-services-program/",
+    "version": "Current official program page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "bqpca",
-    "name": "BQPCA / HEQC Bhutan",
+    "name": "BQPCA / Higher Education Quality Council Bhutan",
     "role": "Local quality assurance",
-    "scope": "Consult for applicable institutional and qualification requirements in Bhutan.",
-    "url": "https://bqpca.education.gov.bt/higher-education-quality-council/"
+    "scope": "Institutional accreditation, qualification recognition and academic quality; consult authority for eligibility.",
+    "url": "https://bqpca.education.gov.bt/higher-education-quality-council/",
+    "version": "BQF 2023; 2026 institutional accreditation resources listed",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   },
   {
     "id": "mhpc",
     "name": "BQPCA / Medical and Health Professionals Council",
     "role": "Professional regulation",
-    "scope": "Consult regarding regulated health-professional education and practice.",
-    "url": "https://bqpca.education.gov.bt/medical-and-health-professionals-council/"
+    "scope": "Regulation of health professional education, qualifications and practice in Bhutan.",
+    "url": "https://bqpca.education.gov.bt/medical-and-health-professionals-council/",
+    "version": "Current official council page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public page / listing; no formal evaluation"
   }
 ];
 export interface CourseOutcome {id:string;level:string;objective:string;evidence:string;href:string|null;status:string}

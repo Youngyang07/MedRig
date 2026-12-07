@@ -1,0 +1,1171 @@
+{
+  "reviewedOn": "2026-12-07",
+  "scope": "Official public page/listing review and internal year-topic gap comparison; not formal accreditation or clinical competency verification",
+  "yearCount": 38,
+  "sourceRecords": [
+    {
+      "id": "mit",
+      "name": "MIT Biology major requirements",
+      "role": "Curriculum benchmark",
+      "scope": "Current undergraduate biology requirements; scientific foundations and depth; not endorsement.",
+      "url": "https://biology.mit.edu/undergraduate/biology-major-and-minor-requirements/",
+      "version": "Current official page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "mit-bio",
+      "name": "MIT Biology catalogue",
+      "role": "Curriculum benchmark",
+      "scope": "Molecular, cellular and organismal biology, genetics and biochemistry.",
+      "url": "https://catalog.mit.edu/schools/science/biology/",
+      "version": "2026–27 catalogue context",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "mit-be",
+      "name": "MIT Biological Engineering Course 20",
+      "role": "Curriculum benchmark",
+      "scope": "Core chemistry, physics, calculus, genetics, cell biology, thermodynamics, computing, laboratory measurement, communication and senior design.",
+      "url": "https://be.mit.edu/undergraduate-program/major-degree-requirements/",
+      "version": "Current official requirements",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "hms",
+      "name": "Harvard Medical School Pathways and HST",
+      "role": "Curriculum benchmark",
+      "scope": "Preclerkship and clerkship progression, examinations and clinical training.",
+      "url": "https://medstudenthandbook.hms.harvard.edu/103-course-and-examination-requirements-md-degree-new-pathway-pathways-and-hst",
+      "version": "Current handbook page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "harvard",
+      "name": "Harvard Molecular and Cellular Biology",
+      "role": "Curriculum benchmark",
+      "scope": "Progressive science courses, literature appraisal, laboratory research and thesis options.",
+      "url": "https://www.mcb.harvard.edu/undergraduate/molecular-and-cellular-biology-mcb/requirements/",
+      "version": "Current official requirements",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "stanford",
+      "name": "Stanford Teaching Commons",
+      "role": "Learning design",
+      "scope": "Observable outcomes, action verbs and assessment alignment.",
+      "url": "https://teachingcommons.stanford.edu/teaching-guides/foundations-course-design/course-planning/creating-learning-outcomes",
+      "version": "Current official page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "stanford-md",
+      "name": "Stanford Discovery Curriculum",
+      "role": "Curriculum benchmark",
+      "scope": "Integrated biomedical and behavioral science, early clinical experience, clerkship and scholarship; not degree equivalence.",
+      "url": "https://med.stanford.edu/md/discovery-curriculum.html",
+      "version": "Current official description; schematic listed separately",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "stanford-bio",
+      "name": "Stanford Biology undergraduate requirements",
+      "role": "Curriculum benchmark",
+      "scope": "Foundations, chemistry, quantitative prerequisites, lab work, specialized pathways, writing and capstone.",
+      "url": "https://biology.stanford.edu/academics/undergraduate-program/undergraduate-major-biology",
+      "version": "2026–27 checklists listed",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "ace",
+      "name": "ACE Learning Evaluations",
+      "role": "Potential credit evaluation",
+      "scope": "Review for eligible nontraditional learning; institutions decide credit acceptance.",
+      "url": "https://www.acenet.edu/Programs-Services/Pages/Credit-Transcripts/Evaluation-Standards.aspx",
+      "version": "Current official page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "nccrs",
+      "name": "National College Credit Recommendation Service",
+      "role": "Potential credit evaluation",
+      "scope": "Formal instruction, qualified personnel, assessment and identity assurance for online learning; no evaluation submitted.",
+      "url": "https://www.nationalccrs.org/about/process",
+      "version": "Current official process",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "whed",
+      "name": "WHED / IAU",
+      "role": "Institutional information",
+      "scope": "Directory of qualifying recognized degree-conferring institutions; not accreditation of courses.",
+      "url": "https://whed.net/home.html",
+      "version": "Current official criteria",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "usde",
+      "name": "U.S. Department of Education",
+      "role": "Accreditor recognition",
+      "scope": "Recognized agencies and accreditation information; not direct accreditation of MedRig.",
+      "url": "https://www.ed.gov/laws-and-policy/higher-education-laws-and-policy/college-accreditation",
+      "version": "Current official page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "chea",
+      "name": "CHEA",
+      "role": "Accreditor recognition",
+      "scope": "Directory of recognized accrediting organizations; not direct course approval.",
+      "url": "https://www.chea.org/chea-and-usde-recognized-accrediting-organizations",
+      "version": "Current recognition chart; 2025 CHEA standards referenced",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "enic",
+      "name": "UK ENIC",
+      "role": "Qualification comparability",
+      "scope": "Comparison of awarded qualifications; not platform accreditation or licensing.",
+      "url": "https://www.enic.org.uk/individuals/statement-of-comparability",
+      "version": "Current official service",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "nmc",
+      "name": "NMC / UGMEB India",
+      "role": "Medical curriculum benchmark",
+      "scope": "CBME competency-based undergraduate medical education. Regulatory listing reviewed, not an element-by-element review of the complete curriculum.",
+      "url": "https://oldnmc.nmc.org.in/rules-regulations-nmc/",
+      "version": "CBME revised 12 September 2024",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "lcme",
+      "name": "LCME",
+      "role": "MD program accreditation",
+      "scope": "Eligible medical degree programs; standards and policies, not standalone online study accreditation.",
+      "url": "https://lcme.org/publications/",
+      "version": "2026–27 cycle; publications change notice 15 April 2026",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "ama",
+      "name": "American Medical Association / AAMC",
+      "role": "Professional education / LCME sponsorship",
+      "scope": "LCME independently sets standards and makes accreditation decisions; AMA sponsorship is not course approval.",
+      "url": "https://www.aamc.org/medical-school-accreditation",
+      "version": "Current official AAMC explanation",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "coca",
+      "name": "Commission on Osteopathic College Accreditation",
+      "role": "DO program accreditation",
+      "scope": "Standards for new, developing and continuing osteopathic medical colleges. DO-specific requirements not imported as MBBS equivalents.",
+      "url": "https://osteopathic.org/accreditation/standards/",
+      "version": "2026 standards",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "acgme",
+      "name": "ACGME",
+      "role": "Postgraduate medical education",
+      "scope": "Residency and fellowship requirements; professional transition reference only, not undergraduate accreditation.",
+      "url": "https://www.acgme.org/programs-and-institutions/programs/common-program-requirements/",
+      "version": "July 1, 2026 requirements; check applicable specialty and effective date",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "wfme",
+      "name": "WFME basic medical education",
+      "role": "Medical education quality framework",
+      "scope": "Principles-based contextual quality framework; not a universal syllabus.",
+      "url": "https://wfme.org/standards/bme/",
+      "version": "2020 third edition",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "wfme-rec",
+      "name": "WFME recognition programme",
+      "role": "Accreditor recognition",
+      "scope": "Recognition of eligible accreditation agencies rather than individual schools or platforms.",
+      "url": "https://wfme.org/recognition/bme-recognition/bme-recognition-criteria/",
+      "version": "Criteria effective January 1, 2025",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "wfme-ddl",
+      "name": "WFME distributed and distance learning",
+      "role": "Digital medical education framework",
+      "scope": "Evaluate delivery, educational design, resources, support and assessment alongside basic medical standards.",
+      "url": "https://wfme.org/about-wfme/further-projects/distributed-and-distance-learning/",
+      "version": "2021 standards",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "edmo",
+      "name": "European Digital Media Observatory (EDMO)",
+      "role": "Media literacy only",
+      "scope": "EU disinformation and media literacy initiative, not a higher education accreditation body. If another EDMO is intended, obtain its legal name.",
+      "url": "https://edmo.eu/about-us/edmoeu/our-vision-and-mission/",
+      "version": "Current official mission",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "aacn",
+      "name": "AACN Essentials",
+      "role": "Nursing competency benchmark",
+      "scope": "Competency-based nursing education; simulation supplements, does not establish clinical competency.",
+      "url": "https://www.aacnnursing.org/essentials",
+      "version": "2026 edition announced April 2026",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "ccne",
+      "name": "CCNE accreditation standards",
+      "role": "Nursing program accreditation",
+      "scope": "Baccalaureate and graduate nursing program standards; maintain effective-date distinction.",
+      "url": "https://www.aacnnursing.org/ccne-accreditation/accreditation-resources/standards-procedures-guidelines",
+      "version": "2024 standards through Dec 31 2026; revised 2026 standards effective Jan 1 2027",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "acpe",
+      "name": "ACPE PharmD program accreditation",
+      "role": "Pharmacy program benchmark",
+      "scope": "Professional pharmacy program accreditation and outcomes; not equivalence to four-year pharmacy learning pathway.",
+      "url": "https://www.acpe-accredit.org/program/pharmd-program-accreditation/",
+      "version": "Standards effective July 1 2025",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "acpe-international",
+      "name": "ACPE International Services",
+      "role": "International pharmacy education benchmark",
+      "scope": "International evaluation framework, separate from US PharmD accreditation.",
+      "url": "https://www.acpe-accredit.org/program/international-services-program/",
+      "version": "Current official program page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "bqpca",
+      "name": "BQPCA / Higher Education Quality Council Bhutan",
+      "role": "Local quality assurance",
+      "scope": "Institutional accreditation, qualification recognition and academic quality; consult authority for eligibility.",
+      "url": "https://bqpca.education.gov.bt/higher-education-quality-council/",
+      "version": "BQF 2023; 2026 institutional accreditation resources listed",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    },
+    {
+      "id": "mhpc",
+      "name": "BQPCA / Medical and Health Professionals Council",
+      "role": "Professional regulation",
+      "scope": "Regulation of health professional education, qualifications and practice in Bhutan.",
+      "url": "https://bqpca.education.gov.bt/medical-and-health-professionals-council/",
+      "version": "Current official council page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public page / listing; no formal evaluation"
+    }
+  ],
+  "crosswalk": [
+    {
+      "subject": "mbbs",
+      "year": 1,
+      "title": "Medical science foundations",
+      "existingTopicIds": [
+        "medical-foundations"
+      ],
+      "relatedResources": [
+        {
+          "name": "Anatomy & physiology",
+          "href": "/subjects/anatomy"
+        },
+        {
+          "name": "Biochemistry",
+          "href": "/subjects/biochemistry"
+        },
+        {
+          "name": "Molecular genetics",
+          "href": "/subjects/genetics"
+        }
+      ],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "stanford-md",
+        "wfme",
+        "wfme-ddl",
+        "lcme"
+      ],
+      "outcome": "Explain anatomical, cellular and biochemical foundations in a mechanistic case.",
+      "proposedAssessment": "Annotated structure-function and homeostasis explanation",
+      "coverageGap": "Gross anatomy and embryology, complete histology, physiology and biochemical syllabus; basic behavioral science and early supervised clinical exposure",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "mbbs",
+      "year": 2,
+      "title": "Disease mechanisms and pharmacology",
+      "existingTopicIds": [
+        "clinical-pathology",
+        "pharmacology-basics"
+      ],
+      "relatedResources": [
+        {
+          "name": "Microbiology",
+          "href": "/subjects/microbiology"
+        },
+        {
+          "name": "Pharmacology",
+          "href": "/subjects/pharmacology"
+        }
+      ],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "stanford-md",
+        "wfme",
+        "wfme-ddl",
+        "lcme"
+      ],
+      "outcome": "Analyze general pathology, host defense and drug mechanisms.",
+      "proposedAssessment": "Mechanism-based pathology and pharmacology case",
+      "coverageGap": "Systemic pathology, microbiology, immunology, pharmacology breadth, forensic medicine and longitudinal professional development",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "mbbs",
+      "year": 3,
+      "title": "Clinical methods and examination",
+      "existingTopicIds": [
+        "clinical-foundations"
+      ],
+      "relatedResources": [
+        {
+          "name": "Clinical cases",
+          "href": "/cases"
+        },
+        {
+          "name": "Physiology",
+          "href": "/physiology"
+        }
+      ],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "stanford-md",
+        "wfme",
+        "wfme-ddl",
+        "lcme"
+      ],
+      "outcome": "Demonstrate structured clinical reasoning in a fictional encounter.",
+      "proposedAssessment": "Case-based history and examination reasoning; supervised OSCE required separately",
+      "coverageGap": "History and examination by system, diagnostic reasoning, communication and supervised clinical skills",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "mbbs",
+      "year": 4,
+      "title": "Clinical medicine and integrated mechanisms",
+      "existingTopicIds": [
+        "clinical-medicine"
+      ],
+      "relatedResources": [
+        {
+          "name": "Histology and pathology",
+          "href": "/histology"
+        },
+        {
+          "name": "Clinical cases",
+          "href": "/cases"
+        }
+      ],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "stanford-md",
+        "wfme",
+        "wfme-ddl",
+        "lcme"
+      ],
+      "outcome": "Integrate biomedical mechanisms with presentations across specialties.",
+      "proposedAssessment": "Comparative fictional clinical case portfolio",
+      "coverageGap": "Internal medicine, surgery, pediatrics, obstetrics and gynecology, psychiatry, ophthalmology, ENT, dermatology and related clerkships",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "mbbs",
+      "year": 5,
+      "title": "Population health and evidence-based medicine",
+      "existingTopicIds": [
+        "population-health"
+      ],
+      "relatedResources": [
+        {
+          "name": "Scientific data labs",
+          "href": "/simulations"
+        },
+        {
+          "name": "Clinical cases",
+          "href": "/cases"
+        }
+      ],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "stanford-md",
+        "wfme",
+        "wfme-ddl",
+        "lcme"
+      ],
+      "outcome": "Evaluate study design, disease burden and preventive strategies.",
+      "proposedAssessment": "Critical appraisal with effect-size and uncertainty calculations",
+      "coverageGap": "Epidemiology, biostatistics, public and community health, ethics and research methods; more advanced specialty exposure",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "mbbs",
+      "year": 6,
+      "title": "Clinical integration and professional practice",
+      "existingTopicIds": [
+        "clinical-transition"
+      ],
+      "relatedResources": [
+        {
+          "name": "Clinical cases",
+          "href": "/cases"
+        },
+        {
+          "name": "Review clinical foundations",
+          "href": "/subjects/mbbs#topic-clinical-foundations"
+        },
+        {
+          "name": "Assessments",
+          "href": "/quiz"
+        }
+      ],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "stanford-md",
+        "wfme",
+        "wfme-ddl",
+        "lcme"
+      ],
+      "outcome": "Construct a safe fictional handover and identify limits of competence.",
+      "proposedAssessment": "Faculty-scored portfolio and supervised workplace observation required",
+      "coverageGap": "Formal rotations, clinical logbooks, longitudinal assessment, transition to practice and actual supervised internship; ACGME is postgraduate only",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "nursing",
+      "year": 1,
+      "title": "Fundamentals and patient assessment",
+      "existingTopicIds": [
+        "fundamentals-of-care"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "aacn",
+        "ccne",
+        "wfme-ddl"
+      ],
+      "outcome": "Explain person-centered assessment and infection prevention.",
+      "proposedAssessment": "Structured observation and escalation scenario",
+      "coverageGap": "Health assessment across systems, communication, fundamentals, safety, health equity and supervised basic nursing skills",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "nursing",
+      "year": 2,
+      "title": "Adult health and medication safety",
+      "existingTopicIds": [
+        "nursing-adult-health",
+        "medication-administration"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "aacn",
+        "ccne",
+        "wfme-ddl"
+      ],
+      "outcome": "Analyze fictional adult health cases and medication discrepancies.",
+      "proposedAssessment": "Case-based care reasoning and medication safety assessment",
+      "coverageGap": "Adult acute/chronic care, pathophysiology, nutrition, pharmacology, interdisciplinary care and supervised clinical placements",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "nursing",
+      "year": 3,
+      "title": "Maternal and newborn health",
+      "existingTopicIds": [
+        "nursing-maternal-child"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "aacn",
+        "ccne",
+        "wfme-ddl"
+      ],
+      "outcome": "Compare maternal, newborn and child health needs.",
+      "proposedAssessment": "Developmental and maternal-newborn fictional case",
+      "coverageGap": "Pediatric nursing, mental health, reproductive health, maternal/newborn care breadth and supervised placements",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "nursing",
+      "year": 4,
+      "title": "Community health and professional communication",
+      "existingTopicIds": [
+        "nursing-community"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "aacn",
+        "ccne",
+        "wfme-ddl"
+      ],
+      "outcome": "Evaluate community needs and construct an evidence-informed improvement proposal.",
+      "proposedAssessment": "Rubric-scored community health and quality-improvement project",
+      "coverageGap": "Population health, informatics, leadership, research, health policy, quality improvement and supervised competency assessment",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "anatomy",
+      "year": 1,
+      "title": "Foundations and movement",
+      "existingTopicIds": [
+        "skeletal",
+        "muscular",
+        "integumentary"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "nmc",
+        "mit-bio",
+        "stanford-bio",
+        "hms"
+      ],
+      "outcome": "Identify structures and explain tissue organization and movement.",
+      "proposedAssessment": "Labelled atlas and tissue comparison",
+      "coverageGap": "General anatomy, embryology, histology, cell biology and regional anatomy with more comprehensive spatial relations",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "anatomy",
+      "year": 2,
+      "title": "Circulation, respiration and visceral systems",
+      "existingTopicIds": [
+        "cardiovascular",
+        "respiratory",
+        "digestive",
+        "urinary"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "nmc",
+        "mit-bio",
+        "stanford-bio",
+        "hms"
+      ],
+      "outcome": "Explain circulation, ventilation, digestion and renal transport.",
+      "proposedAssessment": "Comparative physiological mechanism analysis",
+      "coverageGap": "Complete regional anatomy, neurovascular supply, autonomic regulation and quantitative organ physiology",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "anatomy",
+      "year": 3,
+      "title": "Neural, endocrine and reproductive regulation",
+      "existingTopicIds": [
+        "nervous",
+        "sense-organs",
+        "endocrine",
+        "reproductive",
+        "lymphatic"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "nmc",
+        "mit-bio",
+        "stanford-bio",
+        "hms"
+      ],
+      "outcome": "Analyze neural, endocrine, immune and reproductive regulation.",
+      "proposedAssessment": "Integrated system map and structure-function questions",
+      "coverageGap": "Neuroanatomy, sensory pathways, reproductive development, endocrine feedback and lymphatic physiology in depth",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "anatomy",
+      "year": 4,
+      "title": "Integrated physiology and application",
+      "existingTopicIds": [
+        "integrated-physiology"
+      ],
+      "relatedResources": [
+        {
+          "name": "Physiology simulations",
+          "href": "/physiology"
+        },
+        {
+          "name": "Histology",
+          "href": "/histology"
+        }
+      ],
+      "benchmarkIds": [
+        "nmc",
+        "mit-bio",
+        "stanford-bio",
+        "hms"
+      ],
+      "outcome": "Construct and justify an integrated physiological model.",
+      "proposedAssessment": "Rubric-scored integrative diagram or research appraisal",
+      "coverageGap": "System integration, experimental physiology, pathology correlation, research methods and supervised practical work",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biochemistry",
+      "year": 1,
+      "title": "Biomolecules, enzymes and cofactors",
+      "existingTopicIds": [
+        "proteins",
+        "enzymes",
+        "vitamins"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Explain biomolecular structure, enzyme catalysis and cofactor roles.",
+      "proposedAssessment": "Molecular structure annotation and kinetics problems",
+      "coverageGap": "General/organic chemistry, pH/buffers, thermodynamics, carbohydrates, lipids, nucleic acids and molecular laboratory foundations",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biochemistry",
+      "year": 2,
+      "title": "Energy metabolism",
+      "existingTopicIds": [
+        "carbohydrate-metabolism",
+        "lipid-metabolism"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Analyze metabolic flux and energetic coupling.",
+      "proposedAssessment": "Quantitative pathway and regulation comparison",
+      "coverageGap": "Glycogen metabolism, gluconeogenesis, pentose phosphate pathway, lipid synthesis and regulation across tissues",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biochemistry",
+      "year": 3,
+      "title": "Nitrogen and nucleotide metabolism",
+      "existingTopicIds": [
+        "nitrogen-metabolism",
+        "nucleotide-metabolism"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Explain nitrogen and nucleotide turnover and regulatory connections.",
+      "proposedAssessment": "Integrated pathway calculations and mechanistic case",
+      "coverageGap": "Individual amino acid pathways, one-carbon metabolism, nucleotide synthesis/degradation and molecular signaling",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biochemistry",
+      "year": 4,
+      "title": "Clinical and integrated biochemistry",
+      "existingTopicIds": [
+        "clinical-biochemistry"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Evaluate biochemical evidence and construct an integrated metabolic explanation.",
+      "proposedAssessment": "Research appraisal and synthetic data capstone",
+      "coverageGap": "Clinical biochemical methods, systems biology, omics, experimental design, statistics and mentored capstone",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "genetics",
+      "year": 1,
+      "title": "Molecular genetics",
+      "existingTopicIds": [
+        "molecular-genetics"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "harvard",
+        "stanford-bio",
+        "stanford"
+      ],
+      "outcome": "Explain DNA organization, replication, expression and regulation.",
+      "proposedAssessment": "Annotated molecular mechanisms and sequence reasoning",
+      "coverageGap": "Chromatin, replication/repair, RNA processing, gene regulation, cell biology and molecular experimental foundations",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "genetics",
+      "year": 2,
+      "title": "Inheritance and chromosomal variation",
+      "existingTopicIds": [
+        "inheritance",
+        "mutation"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "harvard",
+        "stanford-bio",
+        "stanford"
+      ],
+      "outcome": "Analyze inheritance and chromosomal variation in fictional pedigrees.",
+      "proposedAssessment": "Pedigree and chromosome reasoning portfolio",
+      "coverageGap": "Linkage, recombination, mapping, non-Mendelian inheritance, quantitative genetics and cytogenetic methods",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "genetics",
+      "year": 3,
+      "title": "Population genetics",
+      "existingTopicIds": [
+        "population-genetics"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "harvard",
+        "stanford-bio",
+        "stanford"
+      ],
+      "outcome": "Calculate and interpret population-genetic expectations.",
+      "proposedAssessment": "Population-frequency data lab and model limitations",
+      "coverageGap": "Selection, drift, migration, mutation, population structure, quantitative genetics and statistics",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "genetics",
+      "year": 4,
+      "title": "Genomics and evidence interpretation",
+      "existingTopicIds": [
+        "genomics-interpretation"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit",
+        "harvard",
+        "stanford-bio",
+        "stanford"
+      ],
+      "outcome": "Evaluate genomic evidence and explain variant interpretation uncertainty.",
+      "proposedAssessment": "Rubric-scored genomics evidence appraisal",
+      "coverageGap": "Sequencing data interpretation, bioinformatics, genomics, ethics, counseling concepts and research capstone",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biotechnology",
+      "year": 1,
+      "title": "Core molecular methods",
+      "existingTopicIds": [
+        "core-techniques"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Explain what common molecular measurements reveal and their limitations.",
+      "proposedAssessment": "Interpret synthetic molecular data",
+      "coverageGap": "Chemistry, calculus, physics, cell biology, statistics, computational foundations and supervised laboratory skills",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biotechnology",
+      "year": 2,
+      "title": "Genetic engineering concepts",
+      "existingTopicIds": [
+        "genetic-engineering"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Compare conceptual genetic engineering approaches and their limitations.",
+      "proposedAssessment": "Conceptual design and ethical appraisal, not an experimental protocol",
+      "coverageGap": "Biomolecular thermodynamics, cellular systems analysis, computation, responsible design and supervised practicals",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biotechnology",
+      "year": 3,
+      "title": "Biotechnology applications and quality",
+      "existingTopicIds": [
+        "applications",
+        "bioprocess-quality"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Analyze quality attributes and synthetic sensor measurements.",
+      "proposedAssessment": "Signal-calibration lab and quality interpretation",
+      "coverageGap": "Engineering analysis, instrumentation, biomaterials, downstream concepts, bioprocess systems and quality assurance",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "biotechnology",
+      "year": 4,
+      "title": "Bioinformatics and integrated interpretation",
+      "existingTopicIds": [
+        "bioinformatics"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-be",
+        "harvard",
+        "stanford-bio"
+      ],
+      "outcome": "Evaluate computational evidence and construct a research design at a safe conceptual level.",
+      "proposedAssessment": "Literature and data capstone with reproducibility rubric",
+      "coverageGap": "Programming, statistics, systems biology, bioinformatics, design project, scientific writing and supervised research",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "microbiology",
+      "year": 1,
+      "title": "Bacteriology and microbial structure",
+      "existingTopicIds": [
+        "bacteriology"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-bio",
+        "harvard",
+        "stanford-bio",
+        "nmc"
+      ],
+      "outcome": "Compare major microbial structures and cellular functions.",
+      "proposedAssessment": "Labelled comparison and structure-function interpretation",
+      "coverageGap": "Microbial diversity, metabolism, ecology, cell biology, basic immunology and safe supervised microscopy",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "microbiology",
+      "year": 2,
+      "title": "Virology, mycology and parasitology",
+      "existingTopicIds": [
+        "virology",
+        "mycology",
+        "parasitology"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-bio",
+        "harvard",
+        "stanford-bio",
+        "nmc"
+      ],
+      "outcome": "Distinguish viral, fungal and parasitic biological features.",
+      "proposedAssessment": "Conceptual comparison with evidence limitations",
+      "coverageGap": "Diversity, life cycles, host interactions, evolution, taxonomy and supervised safe practicals",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "microbiology",
+      "year": 3,
+      "title": "Host response and immunity",
+      "existingTopicIds": [
+        "microbial-immunology"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-bio",
+        "harvard",
+        "stanford-bio",
+        "nmc"
+      ],
+      "outcome": "Analyze the interaction between host defenses and microbial presence.",
+      "proposedAssessment": "Immune mechanism case and conceptual model",
+      "coverageGap": "Innate/adaptive signaling, immunopathology, microbial ecology, antimicrobial mechanisms and stewardship principles",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "microbiology",
+      "year": 4,
+      "title": "Diagnostic and clinical microbiology",
+      "existingTopicIds": [
+        "diagnostic-microbiology",
+        "clinical-microbiology"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "mit-bio",
+        "harvard",
+        "stanford-bio",
+        "nmc"
+      ],
+      "outcome": "Evaluate diagnostic data and uncertainty without diagnosing a patient.",
+      "proposedAssessment": "Synthetic diagnostic-probability analysis and capstone",
+      "coverageGap": "Diagnostic performance, epidemiology, public health, infection prevention, research methods and supervised laboratory assessment",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacology",
+      "year": 1,
+      "title": "General principles, kinetics and dynamics",
+      "existingTopicIds": [
+        "pharmacology-general",
+        "pharmacology-kinetics",
+        "pharmacology-dynamics"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "acpe",
+        "mit-bio"
+      ],
+      "outcome": "Calculate normalized pharmacokinetic and pharmacodynamic quantities.",
+      "proposedAssessment": "Normalized receptor and elimination model interpretation",
+      "coverageGap": "Chemistry, physiology, receptors, signaling, ADME, pharmacokinetic model assumptions and quantitative foundations",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacology",
+      "year": 2,
+      "title": "Autonomic, cardiovascular, neural and endocrine pharmacology",
+      "existingTopicIds": [
+        "pharmacology-autonomic",
+        "pharmacology-cardiac",
+        "pharmacology-neural",
+        "pharmacology-endocrine"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "acpe",
+        "mit-bio"
+      ],
+      "outcome": "Analyze system-specific drug mechanisms and evidence limitations.",
+      "proposedAssessment": "Conceptual mechanism comparison",
+      "coverageGap": "Expanded autonomic, cardiovascular, neural and endocrine drug classes, mechanisms, safety and evidence",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacology",
+      "year": 3,
+      "title": "System pharmacology and antimicrobial principles",
+      "existingTopicIds": [
+        "pharmacology-respiratory",
+        "pharmacology-renal",
+        "pharmacology-gi",
+        "pharmacology-antimicrobial",
+        "pharmacology-immune"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "acpe",
+        "mit-bio"
+      ],
+      "outcome": "Compare organ-system drug effects and antimicrobial principles.",
+      "proposedAssessment": "Fictional mechanism-based cases",
+      "coverageGap": "Respiratory, renal, gastrointestinal, immune, antimicrobial and oncology pharmacology breadth; safety and resistance",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacology",
+      "year": 4,
+      "title": "Toxicology and clinical pharmacology",
+      "existingTopicIds": [
+        "pharmacology-toxicology",
+        "pharmacology-clinical"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "nmc",
+        "hms",
+        "acpe",
+        "mit-bio"
+      ],
+      "outcome": "Evaluate pharmacology evidence and distinguish toxicity from efficacy.",
+      "proposedAssessment": "Evidence appraisal and nonclinical synthetic data capstone",
+      "coverageGap": "Toxicology, clinical trials, pharmacovigilance, pharmacogenomics, ethics, statistics and supervised research",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacy",
+      "year": 1,
+      "title": "Pharmaceutical foundations",
+      "existingTopicIds": [
+        "pharmacy-pharmaceutics",
+        "pharmacy-chemistry",
+        "pharmacy-physical",
+        "pharmacy-natural"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "acpe",
+        "acpe-international",
+        "mit-be"
+      ],
+      "outcome": "Explain dosage form and material properties.",
+      "proposedAssessment": "Conceptual formulation-quality comparison",
+      "coverageGap": "Pharmaceutical chemistry, foundational biomedicine, mathematics, pharmaceutics, pharmacognosy and supervised practicals",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacy",
+      "year": 2,
+      "title": "Medicinal chemistry, analysis and biopharmaceutics",
+      "existingTopicIds": [
+        "pharmacy-medicinal",
+        "pharmacy-analysis",
+        "pharmacy-microbiology",
+        "pharmacy-biopharmaceutics"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "acpe",
+        "acpe-international",
+        "mit-be"
+      ],
+      "outcome": "Analyze synthetic quality and biopharmaceutic measurements.",
+      "proposedAssessment": "Accuracy/precision and release-model data labs",
+      "coverageGap": "Medicinal chemistry, validated analytical methods, microbiology, biopharmaceutics and supervised laboratories",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacy",
+      "year": 3,
+      "title": "Industrial, biotechnology and hospital pharmacy",
+      "existingTopicIds": [
+        "pharmacy-industry",
+        "pharmacy-biotech",
+        "pharmacy-hospital"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "acpe",
+        "acpe-international",
+        "mit-be"
+      ],
+      "outcome": "Compare pharmaceutical quality systems and professional responsibilities.",
+      "proposedAssessment": "Fictional quality and hospital workflow analysis",
+      "coverageGap": "Manufacturing quality, biotechnology, stability, regulation, hospital systems and supervised experiential learning",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    },
+    {
+      "subject": "pharmacy",
+      "year": 4,
+      "title": "Clinical and community pharmacy, ethics and safety",
+      "existingTopicIds": [
+        "pharmacy-clinical",
+        "pharmacy-community",
+        "pharmacy-ethics",
+        "pharmacy-safety"
+      ],
+      "relatedResources": [],
+      "benchmarkIds": [
+        "acpe",
+        "acpe-international",
+        "mit-be"
+      ],
+      "outcome": "Evaluate medication information and construct a safety-focused fictional review.",
+      "proposedAssessment": "Rubric-scored medication reconciliation and quality capstone",
+      "coverageGap": "Clinical and community practice, evidence-based pharmacy, ethics, pharmacovigilance, interprofessional practice and supervised placements",
+      "coverageStatus": "partial; topic-level comparison only",
+      "assessmentStatus": "development and independent review required"
+    }
+  ]
+}
