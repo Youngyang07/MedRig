@@ -876,7 +876,7 @@
         "practical": "3D atlas identification, histology comparison, pathway maps and physiological models.",
         "assessment": "Foundational science examination, annotated structure-function portfolio and supervised introductory skills (separate from MedRig)."
       },
-      "designStatus": "31 of 31 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
+      "designStatus": "31 of 31 exact named syllabus topics have individual draft lessons. Further textbook depth and independent validation pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y1-sub-01",
@@ -1250,7 +1250,7 @@
         "practical": "Microscopy schematics, cell injury cases, diagnostic probability and normalized pharmacology labs.",
         "assessment": "Mechanism-based written examination, integrated case and laboratory interpretation portfolio."
       },
-      "designStatus": "7 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
+      "designStatus": "30 of 30 exact named syllabus topics have individual draft lessons. Further textbook depth and independent validation pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y2-m1-sub5",
@@ -1292,6 +1292,144 @@
           "id": "mbbs-depth-3",
           "title": "Cardiovascular and respiratory disease mechanisms",
           "topic": "mbbs-y2-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m1-s1",
+          "title": "Cell injury and death",
+          "topic": "clinical-pathology",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m1-s2",
+          "title": "Inflammation and repair",
+          "topic": "clinical-pathology",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m1-s3",
+          "title": "Hemodynamic disorders",
+          "topic": "clinical-pathology",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m1-s4",
+          "title": "Immune-mediated disease",
+          "topic": "clinical-pathology",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m2-s3",
+          "title": "Hepatic and endocrine disorders",
+          "topic": "mbbs-y2-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m2-s4",
+          "title": "Neurological and musculoskeletal pathology",
+          "topic": "mbbs-y2-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m2-s5",
+          "title": "Reproductive and hematologic pathology",
+          "topic": "mbbs-y2-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m3-s1",
+          "title": "Microbial structure and diversity",
+          "topic": "mbbs-y2-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m3-s3",
+          "title": "Pathogenesis and transmission concepts",
+          "topic": "mbbs-y2-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m3-s4",
+          "title": "Diagnostic principles",
+          "topic": "mbbs-y2-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m3-s5",
+          "title": "Infection prevention and antimicrobial resistance",
+          "topic": "mbbs-y2-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m4-s2",
+          "title": "Absorption, distribution, metabolism and excretion",
+          "topic": "pharmacology-basics",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m4-s3",
+          "title": "Pharmacokinetic models",
+          "topic": "pharmacology-basics",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m4-s4",
+          "title": "Dose-response and adverse effects",
+          "topic": "pharmacology-basics",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m4-s5",
+          "title": "Drug interaction principles",
+          "topic": "pharmacology-basics",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m5-s2",
+          "title": "Respiratory and renal mechanisms",
+          "topic": "mbbs-y2-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m5-s3",
+          "title": "Endocrine and neural mechanisms",
+          "topic": "mbbs-y2-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m5-s4",
+          "title": "Antimicrobial and anticancer principles",
+          "topic": "mbbs-y2-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m5-s5",
+          "title": "Drug safety",
+          "topic": "mbbs-y2-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m6-s2",
+          "title": "Diagnostic test performance",
+          "topic": "mbbs-y2-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m6-s3",
+          "title": "Histopathology interpretation",
+          "topic": "mbbs-y2-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m6-s4",
+          "title": "Medical law and forensic principles",
+          "topic": "mbbs-y2-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y2-m6-s5",
+          "title": "Research integrity",
+          "topic": "mbbs-y2-m6",
           "reviewStatus": "draft"
         }
       ]
@@ -1444,7 +1582,7 @@
         "practical": "Fictional clinical cases, physiology readouts, anatomy models and structured handover exercises.",
         "assessment": "Case-based exam and simulated station preparation; clinical examination must be assessed by qualified supervisors."
       },
-      "designStatus": "8 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
+      "designStatus": "8 of 30 exact named syllabus topics have individual draft lessons. Further textbook depth and independent validation pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y3-m1-sub3",
@@ -1644,7 +1782,7 @@
         "practical": "Multisystem fictional cases, 3D anatomy, histology and integrated physiological simulations.",
         "assessment": "Specialty case portfolio, image interpretation and supervised clinical performance assessments outside the platform."
       },
-      "designStatus": "8 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
+      "designStatus": "8 of 30 exact named syllabus topics have individual draft lessons. Further textbook depth and independent validation pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y4-m1-sub1",
@@ -1844,7 +1982,7 @@
         "practical": "Diagnostic probability, relative/absolute risk labs, fictional community datasets and evidence appraisal.",
         "assessment": "Critical appraisal, quantitative exam and mentor-reviewed research or quality-improvement proposal."
       },
-      "designStatus": "7 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
+      "designStatus": "10 of 30 exact named syllabus topics have individual draft lessons. Further textbook depth and independent validation pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y5-m1-sub3",
@@ -1886,6 +2024,24 @@
           "id": "mbbs-depth-9",
           "title": "Study designs",
           "topic": "population-health",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y5-m1-s1",
+          "title": "Incidence and prevalence",
+          "topic": "population-health",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y5-m2-s1",
+          "title": "Risk measures",
+          "topic": "mbbs-y5-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y5-m2-s3",
+          "title": "Diagnostic accuracy",
+          "topic": "mbbs-y5-m2",
           "reviewStatus": "draft"
         }
       ]
@@ -2042,7 +2198,7 @@
         "practical": "Branching teaching cases, handover exercises, evidence portfolio and interprofessional simulation concepts.",
         "assessment": "Mentor-reviewed capstone and supervised workplace assessments; MedRig cannot deliver or certify an internship."
       },
-      "designStatus": "7 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
+      "designStatus": "9 of 30 exact named syllabus topics have individual draft lessons. Further textbook depth and independent validation pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y6-m1-sub1",
@@ -2084,6 +2240,18 @@
           "id": "mbbs-depth-10",
           "title": "Documentation and reconciliation concepts",
           "topic": "clinical-transition",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y6-m1-s3",
+          "title": "Prioritization and escalation",
+          "topic": "clinical-transition",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-core-y6-m3-s3",
+          "title": "Human factors",
+          "topic": "mbbs-y6-m3",
           "reviewStatus": "draft"
         }
       ]

@@ -120,7 +120,87 @@ export const CLINICAL_CASES:ClinicalCase[]=[
         "explanation": "Safe handover makes uncertainty and responsibility explicit. Reconciliation is not independent prescribing authority."
       }
     ]
+  },
+  {
+    "id": "edema-case",
+    "title": "Case · Fluid distribution and edema",
+    "intro": "A fictional physiology case exploring capillary exchange without diagnosing or treating a patient.",
+    "stages": [
+      {
+        "finding": "Interstitial fluid volume increases in the model while total body water is held constant.",
+        "question": "What can account for the increase?",
+        "options": [
+          "Redistribution of fluid between compartments",
+          "Only a rise in total body water",
+          "A confirmed infection"
+        ],
+        "answer": 0,
+        "explanation": "Fluid can redistribute between vascular and interstitial spaces; edema does not prove total water gain."
+      },
+      {
+        "finding": "The model increases venous outflow resistance and upstream capillary pressure.",
+        "question": "What is a plausible consequence?",
+        "options": [
+          "Reduced filtration in every tissue",
+          "Increased net filtration when other factors remain fixed",
+          "A guaranteed diagnosis of thrombosis"
+        ],
+        "answer": 1,
+        "explanation": "Elevated capillary hydrostatic pressure may favor filtration, but the model does not identify the cause."
+      },
+      {
+        "finding": "Lymphatic return is also reduced in the synthetic model.",
+        "question": "How should the combined findings be interpreted?",
+        "options": [
+          "They establish one clinical diagnosis",
+          "They prove a particular treatment is required",
+          "Multiple exchange mechanisms may contribute to interstitial accumulation"
+        ],
+        "answer": 2,
+        "explanation": "Edema reflects net filtration and drainage; actual cause requires clinical context."
+      }
+    ]
+  },
+  {
+    "id": "liver-lab-case",
+    "title": "Case · Liver test patterns and uncertainty",
+    "intro": "Compare fictional laboratory patterns and distinguish cellular injury from function.",
+    "stages": [
+      {
+        "finding": "A fictional panel has increased aminotransferases. Bilirubin, albumin and other results are not supplied.",
+        "question": "Which interpretation is justified?",
+        "options": [
+          "All hepatic functions are measured",
+          "There is evidence compatible with cellular injury, but function is not fully characterized",
+          "The cause is confirmed"
+        ],
+        "answer": 1,
+        "explanation": "Aminotransferase activity can reflect cell injury; it does not measure every liver function."
+      },
+      {
+        "finding": "A second fictional panel has increased bilirubin and a different enzyme pattern.",
+        "question": "What should the learner distinguish?",
+        "options": [
+          "Bilirubin handling and bile-related mechanisms from cellular injury",
+          "Both panels prove identical disease",
+          "An isolated value determines treatment"
+        ],
+        "answer": 0,
+        "explanation": "Markers reflect distinct physiological processes and may overlap across conditions."
+      },
+      {
+        "finding": "History, serial trends and imaging context are absent.",
+        "question": "What is the best conclusion?",
+        "options": [
+          "The cause must be inferred from one marker",
+          "The pattern proves stage",
+          "Several mechanisms remain possible; additional evidence is needed"
+        ],
+        "answer": 2,
+        "explanation": "Laboratory patterns are not diagnoses or stage determinations."
+      }
+    ]
   }
 ];
-export const CASE_FOR_LESSON:Record<string,string>={"mbbs-y1-sub-13":"oxygen-content-case","mbbs-depth-2":"oxygen-content-case","mbbs-y6-m3-sub2":"oxygen-content-case","mbbs-depth-8":"oxygen-content-case","mbbs-y5-m1-sub3":"screening-evidence-case","mbbs-depth-6":"screening-evidence-case","mbbs-y6-m1-sub1":"handover-case","mbbs-depth-10":"handover-case"};
+export const CASE_FOR_LESSON:Record<string,string>={"mbbs-y1-sub-13":"oxygen-content-case","mbbs-depth-2":"oxygen-content-case","mbbs-y6-m3-sub2":"oxygen-content-case","mbbs-depth-8":"oxygen-content-case","mbbs-y5-m1-sub3":"screening-evidence-case","mbbs-depth-6":"screening-evidence-case","mbbs-y6-m1-sub1":"handover-case","mbbs-depth-10":"handover-case","mbbs-core-y2-m1-s3":"edema-case","mbbs-core-y2-m2-s3":"liver-lab-case"};
 export function clinicalCaseForLesson(id:string){return CLINICAL_CASES.find(c=>c.id===CASE_FOR_LESSON[id])}
