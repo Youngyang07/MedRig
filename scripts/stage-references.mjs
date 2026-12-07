@@ -64,6 +64,15 @@ export function stageReferences(root) {
     if (sheets !== Math.ceil(rows.length / 64) || !buffers.length) throw Error("Incomplete reference body: " + sex);
     bodies[sex] = geometry.attach(rows, buffers);
   }
+  // The offline edition embeds a frozen renderer. Load the current shared
+  // runtime for hosted whole-body views, as the hosted organ viewer does.
+  for (const [file, marker] of [["geometry.js", "const MRGeometry ="], ["renderer.js", "class MedRigRenderer {"]]) {
+    const markerAt = html.indexOf(marker);
+    const start = html.lastIndexOf("<script>", markerAt);
+    const end = html.indexOf("</script>", markerAt);
+    if (markerAt < 0 || start < 0 || end < 0) throw Error("Missing embedded " + file);
+    html = html.slice(0, start) + '<script src="atlas/' + file + '"></script>' + html.slice(end + 9);
+  }
   const finalScript = html.lastIndexOf("<script>");
   if (finalScript < 0 || !html.slice(finalScript).includes("function openModel(sex)")) throw Error("Atlas player not found");
   html = html.slice(0, finalScript) + '<script src="atlas/app.js"></script>' + html.slice(html.indexOf("</script>", finalScript) + 9);

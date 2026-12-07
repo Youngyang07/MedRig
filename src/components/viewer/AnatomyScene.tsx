@@ -34,36 +34,14 @@ export function AnatomyScene({
   const focusing = Boolean(focusIds?.length);
   const isFocus = (id: string) => Boolean(focusIds?.includes(id));
 
-  /**
-   * Whether to draw this entry from its catalogue organ model.
-   *
-   * The organ files are uncompressed, unlike the meshopt-packed body
-   * model, so fetching every one up front would add 6 MB to the male
-   * view and 9 MB to the female — several times the body model itself,
-   * on the page a student opens first. This app is built for patchy
-   * connections, so an organ is fetched when it is actually wanted:
-   * when its structure is selected, or highlighted by a physiology
-   * step. Everything else keeps the geometry it has today, so nothing
-   * disappears and the default view costs exactly what it did before.
-   */
+  // Prefer a real organ wherever the compact body has no surface for this entry.
+  // Upgrade existing body meshes on focus to avoid eagerly downloading both.
   const drawsOrgan = (entry: BodySystem["entries"][number]) =>
     organsFor(entry, model).length > 0 &&
-    (selectedId === entry.id || isFocus(entry.id));
+    (nodesFor(entry, model).length === 0 || selectedId === entry.id || isFocus(entry.id));
 
   return (
     <>
-      {/* Lit entirely with explicit lights rather than an HDR environment
-          map. drei's <Environment preset> downloads a multi-megabyte .hdr
-          from a public CDN at runtime: that is a hard dependency on an
-          external host, a slow first paint on a phone connection, and a
-          renderer crash when the fetch fails. Students on patchy networks
-          are exactly who this app is for, so the scene is lit locally.
-          Key, fill and rim give the organs readable form without it. */}
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[3, 5, 4]} intensity={1.15} />
-      <directionalLight position={[-3, 2, -4]} intensity={0.5} />
-      <directionalLight position={[0, 2, -5]} intensity={0.35} />
-
       <BodyShell visible={showShell} />
 
       {/* Three sources of geometry, best first: a dedicated organ model
@@ -146,6 +124,7 @@ export function AnatomyScene({
       )}
 
       <OrbitControls
+        regress
         // Target chest height rather than the origin, so the first view is
         // centred on the body instead of its feet.
         target={[0, 1.1, 0]}

@@ -35,22 +35,23 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
   const { level } = useLevel();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
 
   const [interactive, setInteractive] = useState(false);
   const model = module.id === "menstrual-cycle" ? "female" : "male";
   const step = module.steps[index];
   const system = getSystem(module.topic);
 
-  // Advance on a timer while playing. The interval is derived from the
-  // step count so every module takes about the same time to watch.
+  // Follow the curriculum timeline. An endpoint at 1 still needs a visible
+  // hold before the teaching cycle loops back to its opening phase.
+  const span = Math.max(0.08, (module.steps[index + 1]?.at ?? 1) - step.at);
   useEffect(() => {
     if (!playing) return;
-    const perStep = CYCLE_MS / module.steps.length;
-    const timer = window.setInterval(() => {
-      setIndex((i) => (i + 1) % module.steps.length);
-    }, perStep);
-    return () => window.clearInterval(timer);
-  }, [playing, module.steps.length]);
+    const timer = window.setTimeout(() => {
+      setIndex(i => (i + 1) % module.steps.length);
+    }, CYCLE_MS * span / speed);
+    return () => window.clearTimeout(timer);
+  }, [playing, index, span, speed, module.steps.length]);
 
   // Any system that owns a highlighted structure is shown, so a module can
   // span systems (gas exchange reaches into the cardiovascular system)
@@ -96,7 +97,7 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
         {/* Timeline. Each step is a button so the whole process stays
             keyboard-reachable, not just scrubbing by mouse. */}
         <div>
-          <div className="mb-2 flex items-center gap-2">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
@@ -124,6 +125,9 @@ export function ModulePlayer({ module }: { module: PhysiologyModule }) {
             >
               Next ›
             </button>
+            <label className="text-xs">Speed <select value={speed} onChange={e => setSpeed(Number(e.target.value))} className="rounded border bg-transparent p-1">
+              {[0.5, 1, 2].map(rate => <option key={rate} value={rate}>{rate}×</option>)}
+            </select></label>
             <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">
               Step {index + 1} of {module.steps.length}
             </span>

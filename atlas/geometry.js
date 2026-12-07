@@ -119,7 +119,11 @@ const MRGeometry = (() => {
   function lighting(nx,ny,nz) {
     // The light is fixed to the camera. Thin two-sided anatomical surfaces remain legible.
     if (nz<0) {nx=-nx;ny=-ny;nz=-nz}
-    return .43+.63*Math.max(0,-.43*nx+.56*ny+.71*nz)+.105*Math.max(0,.77*nx+.25*ny+.39*nz);
+    return .32+.64*Math.max(0,-.45*nx+.59*ny+.67*nz)+.16*Math.max(0,.81*nx+.32*ny+.49*nz);
+  }
+  function reflection(nx,ny,nz) {
+    if (nz<0) {nx=-nx;ny=-ny;nz=-nz}
+    return 255*(.13*Math.pow(Math.max(0,-.246*nx+.323*ny+.914*nz),20)+.065*Math.pow(1-Math.min(1,nz),3));
   }
   function raster(parts, w, h, camera, {background=null, selected=-1, picking=false, outline=true}={}) {
     const rgba=new Uint8ClampedArray(w*h*4), pixels=new Uint32Array(rgba.buffer);
@@ -130,16 +134,18 @@ const MRGeometry = (() => {
     const ox=w*(.5+panX)-scale*cx, oy=h*(.5+panY)+scale*cyView;
     let touched=0;
     for (const p of parts) {
-      const xyz=p.xyz,nrm=p.normal,tri=p.faces, v=new Float32Array(p.vertexCount*4);
+      const xyz=p.xyz,nrm=p.normal,tri=p.faces, v=new Float32Array(p.vertexCount*5);
       const color=p.index===selected?[251,204,112]:p.rgb;
-      for(let i=0,j=0;i<xyz.length;i+=3,j+=4){
+      for(let i=0,j=0;i<xyz.length;i+=3,j+=5){
         const x=xyz[i],y=xyz[i+1],z=xyz[i+2],vz=-sy*x+cy*z;
         v[j]=ox+scale*(cy*x+sy*z);v[j+1]=oy-scale*(cp*y-sp*vz);v[j+2]=sp*y+cp*vz;
         const nx=nrm[i]/32767,ny=nrm[i+1]/32767,nz=nrm[i+2]/32767,rz=-sy*nx+cy*nz;
-        v[j+3]=lighting(cy*nx+sy*nz,cp*ny-sp*rz,sp*ny+cp*rz);
+        const vx=cy*nx+sy*nz, vy=cp*ny-sp*rz, vzNormal=sp*ny+cp*rz;
+        v[j+3]=lighting(vx,vy,vzNormal);
+        v[j+4]=reflection(vx,vy,vzNormal);
       }
       for(let i=0;i<tri.length;i+=3){
-        const a=tri[i]*4,b=tri[i+1]*4,c=tri[i+2]*4,ax=v[a],ay=v[a+1],bx=v[b],by=v[b+1],cx2=v[c],cy2=v[c+1];
+        const a=tri[i]*5,b=tri[i+1]*5,c=tri[i+2]*5,ax=v[a],ay=v[a+1],bx=v[b],by=v[b+1],cx2=v[c],cy2=v[c+1];
         const ux=bx-ax,uy=by-ay,vx=cx2-ax,vy=cy2-ay,det=ux*vy-uy*vx;
         if(Math.abs(det)<1e-10)continue;
         const minX=Math.max(0,Math.ceil(Math.min(ax,bx,cx2)-.5)),maxX=Math.min(w-1,Math.floor(Math.max(ax,bx,cx2)-.5));
@@ -147,6 +153,7 @@ const MRGeometry = (() => {
         if(minX>maxX||minY>maxY)continue;
         const du=vy/det,dv=-uy/det,udy=-vx/det,vdy=ux/det;
         const dz1=v[b+2]-v[a+2],dz2=v[c+2]-v[a+2],dl1=v[b+3]-v[a+3],dl2=v[c+3]-v[a+3];
+        const dh1=v[b+4]-v[a+4],dh2=v[c+4]-v[a+4];
         let rowU=(minX+.5-ax)*du+(minY+.5-ay)*udy,rowV=(minX+.5-ax)*dv+(minY+.5-ay)*vdy;
         for(let y=minY;y<=maxY;y++,rowU+=udy,rowV+=vdy){
           let u=rowU,t=rowV,at=y*w+minX;
@@ -157,7 +164,8 @@ const MRGeometry = (() => {
             if(zbuf[at]===-Infinity)touched++;
             zbuf[at]=depth;
             const l=v[a+3]+u*dl1+t*dl2;
-            const r=Math.min(255,color[0]*l)|0,g=Math.min(255,color[1]*l)|0,bl=Math.min(255,color[2]*l)|0;
+            const highlight=v[a+4]+u*dh1+t*dh2;
+            const r=Math.min(255,color[0]*l+highlight)|0,g=Math.min(255,color[1]*l+highlight)|0,bl=Math.min(255,color[2]*l+highlight)|0;
             pixels[at]=(255<<24)|(bl<<16)|(g<<8)|r;
             if(ids)ids[at]=p.index+1;
           }

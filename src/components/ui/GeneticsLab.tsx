@@ -5,8 +5,12 @@ import {GENETICS_LABS,cleanDNA,complement,translate,cross,chromosomeGametes,MUTA
 const inputClass="rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-600 dark:bg-slate-800";
 const action="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-40";
 const tile="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800";
+const baseColor: Record<string,string> = {
+  A:"bg-emerald-100 text-emerald-950", T:"bg-rose-100 text-rose-950",
+  U:"bg-violet-100 text-violet-950", C:"bg-sky-100 text-sky-950", G:"bg-amber-100 text-amber-950",
+};
 function Strand({label,sequence}:{label:string;sequence:string}){
- return <div className="my-3"><p className="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-300">{label}</p><div className="flex flex-wrap gap-1">{sequence.split("").map((base,i)=><span key={i} className="grid h-8 w-7 place-items-center rounded bg-teal-100 font-mono text-sm font-bold text-teal-900 dark:bg-teal-900 dark:text-teal-100">{base}</span>)}</div></div>;
+ return <div className="my-3"><p className="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-300">{label}</p><div className="flex flex-wrap gap-1">{sequence.split("").map((base,i)=><span key={i} className={"grid h-8 w-7 place-items-center rounded border-b-2 border-black/20 font-mono text-sm font-bold "+(baseColor[base] ?? "")}>{base}</span>)}</div></div>;
 }
 function Molecular({id}:{id:GeneticsLabId}){
  const [dna,setDNA]=useState("TACCTTAAAATT");

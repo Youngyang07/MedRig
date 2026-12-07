@@ -1,14 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
-import {
-  Color,
-  Mesh,
-  MeshStandardMaterial,
-  Object3D,
-  type Object3DEventMap,
-} from "three";
+import { type Object3D } from "three";
+import { copyAnatomyMaterials, highlightMaterials } from "./anatomy-material";
 
 import type { BodyModelId, Entry } from "@/lib/content-types";
 
@@ -61,7 +56,7 @@ function normalizeNodeName(name: string): string {
  * across structures, so tinting a selection in place would light up
  * every organ that happens to share its material.
  */
-function cloneForEntry(source: Object3D, color: string): Object3D<Object3DEventMap> {
+function cloneForEntry(source: Object3D, color: string) {
   source.updateWorldMatrix(true, false);
   const clone = source.clone(true);
 
@@ -70,24 +65,7 @@ function cloneForEntry(source: Object3D, color: string): Object3D<Object3DEventM
   clone.matrix.copy(source.matrixWorld);
   clone.matrix.decompose(clone.position, clone.quaternion, clone.scale);
 
-  const tint = new Color(color);
-  clone.traverse((child) => {
-    if (!(child instanceof Mesh)) return;
-    const base = Array.isArray(child.material) ? child.material[0] : child.material;
-    const mat = new MeshStandardMaterial({
-      color: tint,
-      roughness: 0.55,
-      metalness: 0.02,
-    });
-    // Keep whatever the source said about double-sidedness; anatomical
-    // meshes are often open shells and vanish from the inside otherwise.
-    if (base && "side" in base) mat.side = base.side;
-    child.material = mat;
-    child.castShadow = false;
-    child.receiveShadow = false;
-  });
-
-  return clone;
+  return { object: clone, materials: copyAnatomyMaterials(clone, color) };
 }
 
 interface EntryMeshProps {
@@ -120,30 +98,12 @@ function EntryMesh({
     [entry, model, nodes, color],
   );
 
-  const opacity = selected ? 1 : muted ? 0.12 : 1;
-  const emissive = selected ? 0.35 : 0;
-
-  // Re-tint in place on selection instead of re-cloning.
-  //
-  // `transparent` is set only when the mesh actually needs blending.
-  // Leaving it on at full opacity puts solid anatomy into the sorted
-  // transparent pass, where the translucent body shell in front of it
-  // washes it out — which is what hid the vertebral column.
-  useMemo(() => {
-    for (const obj of objects) {
-      obj.traverse((child) => {
-        if (!(child instanceof Mesh)) return;
-        const mat = child.material as MeshStandardMaterial;
-        const blended = opacity < 1;
-        mat.transparent = blended;
-        mat.opacity = opacity;
-        mat.depthWrite = !blended;
-        mat.emissive.set(color);
-        mat.emissiveIntensity = emissive;
-        mat.needsUpdate = true;
-      });
-    }
-  }, [objects, opacity, emissive, color]);
+  useEffect(() => {
+    for (const item of objects) highlightMaterials(item.materials, color, selected, muted);
+  }, [objects, color, selected, muted]);
+  useEffect(() => () => {
+    for (const item of objects) item.materials.forEach(material => material.dispose());
+  }, [objects]);
 
   if (objects.length === 0) return null;
 
@@ -162,7 +122,7 @@ function EntryMesh({
       }}
     >
       {objects.map((obj, i) => (
-        <primitive key={`${entry.id}-${i}`} object={obj} />
+        <primitive key={`${entry.id}-${i}`} object={obj.object} />
       ))}
     </group>
   );

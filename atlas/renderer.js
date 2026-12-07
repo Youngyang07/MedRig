@@ -53,9 +53,12 @@ class MedRigRenderer {
         if(picking){color=vec4(float(vKey&255)/255.,float((vKey>>8)&255)/255.,0.,1.);return;}
         vec3 n=normalize(vNormal);
         if(n.z<0.)n=-n;
-        float light=.43+.63*max(0.,dot(n,vec3(-.43,.56,.71)))+.105*max(0.,dot(n,vec3(.77,.25,.39)));
+        // Broad key and cool reflected light keep curved surfaces legible as they rotate.
+        float diffuse=.32+.64*max(0.,dot(n,vec3(-.45,.59,.67)))+.16*max(0.,dot(n,vec3(.81,.32,.49)));
+        float sheen=.13*pow(max(0.,dot(n,vec3(-.246,.323,.914))),20.);
+        float edge=.075*pow(1.-clamp(n.z,0.,1.),3.);
         vec3 base=vKey==selected?vec3(.984,.800,.439):vTint;
-        color=vec4(base*light,1.);
+        color=vec4(base*diffuse+vec3(sheen)+edge*vec3(.73,.84,1.),1.);
       }`;
     const prog=gl.createProgram();
     for(const [kind,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){

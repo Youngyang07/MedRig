@@ -1,6 +1,7 @@
 "use client";
 import {useRef,useState,useMemo} from "react";
-import {Canvas,useFrame} from "@react-three/fiber";
+import {useFrame} from "@react-three/fiber";
+import {StudioCanvas} from "./StudioCanvas";
 import {OrbitControls} from "@react-three/drei";
 import {CatmullRomCurve3,Vector3, type Group} from "three";
 import type {BioLabId} from "@/lib/biochemistry-labs";
@@ -8,7 +9,7 @@ type Vec=[number,number,number];
 export type BioSceneProps={id:BioLabId;phase?:number;amount?:number;activity?:number;mode?:string;flags?:boolean[]};
 const teal="#39c7b5",gold="#fbbf24",red="#fb7185",blue="#60a5fa",purple="#a78bfa",gray="#94a3b8";
 function Ball({p,r=.22,color=teal}:{p:Vec;r?:number;color?:string}){
-return <mesh position={p}><sphereGeometry args={[r,24,16]}/><meshStandardMaterial color={color} roughness={.36}/></mesh>;
+return <mesh position={p}><sphereGeometry args={[r,40,24]}/><meshStandardMaterial color={color} roughness={.36}/></mesh>;
 }
 function Stick({a,b,color=gray,r=.045}:{a:Vec;b:Vec;color?:string;r?:number}){
 const start=new Vector3(...a),end=new Vector3(...b),dir=end.clone().sub(start);const length=dir.length();
@@ -41,5 +42,5 @@ return <>{flags.map((ok,i)=><group key={i} position={[(i-(flags.length-1)/2)*1.7
 }
 export function BioScene(props:BioSceneProps){
 const [paused,setPaused]=useState(true),[reset,setReset]=useState(0);
-return <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950 text-white"><div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"><span className="text-xs font-semibold text-teal-300">3D teaching model</span><div className="flex gap-2"><button type="button" className="rounded border border-slate-600 px-2 py-1 text-xs" onClick={()=>setPaused(p=>!p)}>{paused?"Play":"Pause"}</button><button type="button" className="rounded border border-slate-600 px-2 py-1 text-xs" onClick={()=>setReset(n=>n+1)}>Reset camera</button></div></div><div className="h-[280px] w-full sm:h-[350px]" role="img" aria-label={props.id+" interactive 3D teaching schematic"}><Canvas key={reset} camera={{position:[5,3.2,6],fov:42}} dpr={[1,1.5]} fallback={<p className="p-4">3D requires WebGL. The simulation controls and readouts remain available below.</p>}><color attach="background" args={["#071525"]}/><ambientLight intensity={1.2}/><directionalLight position={[4,6,5]} intensity={2}/><directionalLight position={[-3,1,-4]} intensity={1} color="#8abfff"/><Content {...props} paused={paused}/><OrbitControls enablePan={false} minDistance={3} maxDistance={14}/></Canvas></div><p className="px-3 py-2 text-xs text-slate-300">Drag to rotate · scroll or pinch to zoom. Stylized geometry, not experimentally resolved molecular structures. Particle motion is illustrative.</p></div>;
+return <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950 text-white"><div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2"><span className="text-xs font-semibold text-teal-300">3D teaching model</span><div className="flex gap-2"><button type="button" className="rounded border border-slate-600 px-2 py-1 text-xs" onClick={()=>setPaused(p=>!p)}>{paused?"Play":"Pause"}</button><button type="button" className="rounded border border-slate-600 px-2 py-1 text-xs" onClick={()=>setReset(n=>n+1)}>Reset camera</button></div></div><div className="h-[280px] w-full sm:h-[350px]" role="img" aria-label={props.id+" interactive 3D teaching schematic"}><StudioCanvas key={reset} frameloop={paused?"demand":"always"} camera={{position:[5,3.2,6],fov:42}} fallback={<p className="p-4">3D requires WebGL. The simulation controls and readouts remain available below.</p>}><color attach="background" args={["#071525"]}/><Content {...props} paused={paused}/><OrbitControls regress enablePan={false} minDistance={3} maxDistance={14}/></StudioCanvas></div><p className="px-3 py-2 text-xs text-slate-300">Drag to rotate · scroll or pinch to zoom. Stylized geometry, not experimentally resolved molecular structures. Particle motion is illustrative.</p></div>;
 }

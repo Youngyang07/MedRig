@@ -68,7 +68,7 @@ export function renderOrganCards(root, records) {
     }
     const parts = organModel.surfaces(model);
     if (parts.length !== entry.surfaces) throw Error("Incomplete organ model: " + source);
-    const width = 384, height = 236;
+    const width = 768, height = 472;
     const camera = geometry.frame(parts, width, height, ...pose, 1, 0, 0, .88);
     const image = geometry.raster(parts, width, height, camera);
     if (!image.touched) throw Error("Empty organ rendering: " + source);
@@ -111,7 +111,7 @@ export function renderPhases(root, bodies) {
         for (const part of parts) scene.set(part.id, part);
       }
       const parts = [...scene.values()];
-      const width = 720, height = 495;
+      const width = 1440, height = 990;
       const camera = geometry.frame(parts, width, height, -.22, .09, 1, 0, 0, .88);
       const image = geometry.raster(parts, width, height, camera);
       if (!image.touched) throw Error("Empty simulation rendering: " + step.id);

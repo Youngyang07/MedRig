@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 import { StudyRoom } from "@/components/ui/StudyRoom";
@@ -21,6 +22,7 @@ export default function StudyPage() {
           rest.
         </p>
       </div>
+      <Link href="/study/revision" className="mb-5 inline-block rounded-lg bg-teal-800 px-4 py-2 font-semibold text-white">Mind maps &amp; notes →</Link>
       <StudyRoom />
     </div>
   );
