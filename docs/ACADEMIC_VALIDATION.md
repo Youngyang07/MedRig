@@ -1,0 +1,3 @@
+# Academic validation readiness
+
+External official references checked 2026-12-07; no endorsements, applications, approvals or awards of credit. The 54 proposed course outcomes are an initial crosswalk using revised Bloom. Linked activities are learning opportunities, not proof of assessment validity or mastery. Higher-level rubric-based tasks, supervised clinical skills, academic workload, accessibility, learner records and independent reviewers must be developed and documented before seeking external evaluation. ACE/NCCRS credit recommendations do not guarantee institutional acceptance. If based in Bhutan consult BQPCA/HEQC and MHPC for applicable legal requirements. No formal evaluation has been requested. No AI tutor integration.

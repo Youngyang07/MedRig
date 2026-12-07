@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import {CourseOutcomes} from "@/components/ui/CourseOutcomes";
 import {CURRICULUM_TARGETS} from "@/lib/curriculum-targets";
 import { SubjectBrowser } from "@/components/ui/SubjectBrowser";
 import { SUBJECTS, getSubject } from "@/lib/content";
@@ -55,6 +56,7 @@ export default async function SubjectPage({
       </div>
 
       <details className="mb-5 rounded-xl border p-4"><summary className="cursor-pointer font-semibold">University curriculum roadmap · {subject.topics.length} available topics</summary><p className="mt-2 text-sm">Target syllabus groups below are planned scope, not a claim of completed or accredited coverage. Available lessons are listed in the course navigator.</p><ul className="mt-3 grid gap-2 sm:grid-cols-2">{CURRICULUM_TARGETS[subject.id].map(name=><li key={name} className="rounded-lg bg-slate-100 p-2 text-sm dark:bg-slate-800">{name}</li>)}</ul></details>
+      <CourseOutcomes subject={subject.id}/>
       <SubjectBrowser subject={subject} />
     </div>
   );
