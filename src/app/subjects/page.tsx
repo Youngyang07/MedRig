@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {CourseCover} from "@/components/ui/CourseCover";
 
+import {COURSE_YEARS} from "@/lib/course-years";
 import { SUBJECTS } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export default function SubjectsPage() {
                   {subject.tagline}
                 </p>
                 <p className="mt-auto pt-1 text-[11px] text-slate-500 dark:text-slate-500">
-                  {subject.topics.length} topics · {entries} entries
+                  {COURSE_YEARS[subject.id].length} years · {subject.topics.length} topics · {entries} lessons
                 </p>
               </Link>
             </li>

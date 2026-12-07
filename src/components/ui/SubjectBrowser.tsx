@@ -12,6 +12,7 @@ import { DrugScienceLab } from "@/components/ui/DrugScienceLab";
 import { CourseLesson } from "@/components/ui/CourseLesson";
 import { getSubject, getTopic } from "@/lib/content";
 import { type Subject } from "@/lib/content-types";
+import {COURSE_YEARS,yearLabel,yearForFragment,topicsForYear} from "@/lib/course-years";
 
 function subscribeToFragment(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -39,33 +40,45 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
   const [query,setQuery]=useState("");
   const fragment = useSyncExternalStore(subscribeToFragment, readFragment, emptyFragment);
   const [selection, setSelection] = useState<{ fragment: string; id: string } | null>(null);
-  const linkedTopic = subject.topics.find((topic) => fragment === `#topic-${topic.id}`);
-  const linkedEntry = linkedTopic?.entries[0] ?? subject.topics
+  const years=COURSE_YEARS[subject.id];
+  const year=yearForFragment(subject,fragment);
+  const current=years.find(y=>y.year===year)!;
+  const yearTopics=topicsForYear(subject,year);
+  function selectYear(n:number){setQuery("");setSelection(null);const hash="#year-"+n;window.history.pushState(null,"",hash);window.dispatchEvent(new HashChangeEvent("hashchange"));}
+  const linkedTopic = yearTopics.find((topic) => fragment === `#topic-${topic.id}`);
+  const linkedEntry = linkedTopic?.entries[0] ?? yearTopics
     .flatMap((topic) => topic.entries)
     .find((entry) => fragment === `#entry-${encodeURIComponent(entry.id)}`);
   const selectedId =
     (selection?.fragment === fragment ? selection.id : null) ??
     linkedEntry?.id ??
-    subject.topics[0]?.entries[0]?.id ??
+    yearTopics[0]?.entries[0]?.id ??
     null;
 
-  const selected = subject.topics
+  const selected = yearTopics
     .map((topic) => {
       const entry = topic.entries.find((e) => e.id === selectedId);
       return entry ? { entry, topic } : null;
     })
     .find((hit) => hit !== null);
 
-  const entries=subject.topics.flatMap(t=>t.entries);
+  const entries=yearTopics.flatMap(t=>t.entries);
   const position=entries.findIndex(e=>e.id===selectedId);
   const search=query.trim().toLowerCase();
   function choose(id:string){const hash="#entry-"+encodeURIComponent(id);setSelection({fragment:hash,id});window.history.replaceState(null,"",hash);window.dispatchEvent(new HashChangeEvent("hashchange"));if(window.matchMedia("(max-width:1023px)").matches){window.requestAnimationFrame(()=>reading.current?.scrollIntoView({block:"start",behavior:"auto"}));}}
-  const visible=subject.topics.map(t=>({...t,entries:t.entries.filter(e=>!search||[t.name,e.name,e.summary].some(s=>s.toLowerCase().includes(search)))})).filter(t=>t.entries.length>0);
+  const visible=yearTopics.map(t=>({...t,entries:t.entries.filter(e=>!search||[t.name,e.name,e.summary].some(s=>s.toLowerCase().includes(search)))})).filter(t=>t.entries.length>0);
   return (
-    <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
+    <div className="space-y-5">
+      <section aria-label="Study year" className="space-y-3 rounded-2xl border p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">Select your study year</h2><span className="text-xs">{years.length}-year MedRig learning pathway</span></div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">{years.map(y=><button key={y.year} type="button" aria-pressed={year===y.year} onClick={()=>selectYear(y.year)} className={"rounded-xl border px-3 py-3 text-left "+(year===y.year?"border-teal-700 bg-teal-700 text-white":"hover:border-teal-600")}><span className="block font-semibold capitalize">{yearLabel(y.year)}</span><span className="block mt-1 text-xs">{topicsForYear(subject,y.year).reduce((n,t)=>n+t.entries.length,0)} lessons</span></button>)}</div>
+        <div className="rounded-lg bg-slate-100 p-3 dark:bg-slate-800"><p className="text-xs font-semibold uppercase tracking-wider">Year {year}</p><h3 className="mt-1 font-bold">{current.title}</h3><p className="mt-1 text-xs">MedRig study sequence · content coverage is growing; this does not represent an accredited degree timetable.</p></div>
+        {current.related.length>0&&<div><p className="text-sm font-semibold">Related learning for this year</p><div className="mt-2 flex flex-wrap gap-2">{current.related.map(r=><Link key={r.href} href={r.href} className="rounded-lg border px-3 py-2 text-sm underline">{r.name}</Link>)}</div></div>}
+      </section>
+      <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
       {/* ------------------------------------------------------- contents */}
-      <aside aria-label="Course topics" className="space-y-4"><h2 className="text-lg font-bold">Course topics</h2><div className="rounded-xl border p-3"><label className="text-sm font-semibold">Find a lesson<input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search this course" className="mt-2 w-full rounded-lg border bg-transparent p-2 text-sm"/></label><p className="mt-2 text-xs">{visible.reduce((n,t)=>n+t.entries.length,0)} of {entries.length} lessons</p></div>
-        {visible.length===0&&<p className="rounded-lg border p-3 text-sm">No matching lessons. Try another search.</p>}
+      <aside aria-label="Course topics" className="space-y-4"><h2 className="text-lg font-bold">Year {year} topics</h2><div className="rounded-xl border p-3"><label className="text-sm font-semibold">Find a lesson<input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search this year" className="mt-2 w-full rounded-lg border bg-transparent p-2 text-sm"/></label><p className="mt-2 text-xs">{visible.reduce((n,t)=>n+t.entries.length,0)} of {entries.length} lessons</p></div>
+        {visible.length===0&&<p className="rounded-lg border p-3 text-sm">{entries.length?"No matching lessons. Try another search.":"Lessons for this year are in development."}</p>}
         {visible.map((topic) => (
           <div key={topic.id} id={`topic-${topic.id}`} className="scroll-mt-20 rounded-xl border p-3">
             <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
@@ -74,7 +87,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: topic.color }}
               />
-              <span>{subject.topics.findIndex(t=>t.id===topic.id)+1}. {topic.name}</span>
+              <span>{yearTopics.findIndex(t=>t.id===topic.id)+1}. {topic.name}</span>
             </h3>
             <ul className="space-y-0.5">
               {topic.entries.map((entry) => (
@@ -100,8 +113,8 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
 
       {/* --------------------------------------------------------- reading */}
       <div ref={reading} className="min-w-0 scroll-mt-20 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3"><span className="text-sm font-semibold">Lesson {position+1} of {entries.length}</span><div className="flex gap-2"><button className="rounded-lg border px-3 py-2 text-sm disabled:opacity-40" disabled={position<=0} onClick={()=>choose(entries[position-1].id)}>← Previous</button><button className="rounded-lg bg-teal-700 px-3 py-2 text-sm text-white disabled:opacity-40" disabled={position<0||position>=entries.length-1} onClick={()=>choose(entries[position+1].id)}>Next →</button></div></div>
-        {selected ? <CourseLesson key={selected.entry.id} entry={selected.entry} topic={selected.topic}/> : <p className="text-sm text-slate-500">Pick a topic to start reading.</p>}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3"><span className="text-sm font-semibold">Year {year} · Lesson {position+1} of {entries.length}</span><div className="flex gap-2"><button className="rounded-lg border px-3 py-2 text-sm disabled:opacity-40" disabled={position<=0} onClick={()=>choose(entries[position-1].id)}>← Previous</button><button className="rounded-lg bg-teal-700 px-3 py-2 text-sm text-white disabled:opacity-40" disabled={position<0||position>=entries.length-1} onClick={()=>choose(entries[position+1].id)}>Next →</button></div></div>
+        {selected ? <CourseLesson key={selected.entry.id} entry={selected.entry} topic={selected.topic}/> : <p className="text-sm text-slate-500">Select an available lesson to start reading.</p>}
         {selected && dataLabForEntry(selected.entry.id) && <ScientificDataLab key={selected.entry.id} id={dataLabForEntry(selected.entry.id)!.id}/>}
         {selected && (subject.id==="pharmacology"||subject.id==="pharmacy") && <DrugScienceLab key={selected.entry.id} entry={selected.entry.id}/>}
         {subject.id === "microbiology" && selected && <MicrobiologyLab key={selected.entry.id} entry={selected.entry.id} />}
@@ -163,6 +176,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
           </Link>
           .
         </p>
+      </div>
       </div>
     </div>
   );

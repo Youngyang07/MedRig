@@ -1,0 +1,3 @@
+# Year-based learning pathways
+
+MBBS has six selectable years; all other eight courses have four. The mapping assigns existing actual topics to pedagogical study years; deep links infer the correct year, and selectors use URL fragments. Four new foundation/integration chapters fill previously unrepresented years. This is MedRig's own study sequence, not a claim that degree lengths or placement requirements are universal. Clinical practice requires supervision; year six does not constitute an internship. Academic content coverage and assessment validation remain in development. No external study links or AI tutor.
