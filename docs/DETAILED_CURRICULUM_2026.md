@@ -32,14 +32,14 @@ Official public HTML pages consulted in this pass (not complete curriculum PDF o
 - Kursk: 2025 general medicine curriculum listing. https://vc.kurskmed.com/sveden/education/programs/lechebnoe-delo-31.05.01.html
 - Shanghai Jiao Tong: 2025 six-year MBBS programme. https://www.shsmu.edu.cn/iso/ENGLISH/Policies/Teaching_Management.htm
 
-The prior registry retains all 60 requested benchmark records, including institutions and agencies not independently rechecked in this pass. It is a working reference register, not confirmation that each source or prior version label is current. Individual module-to-source validation, full lesson authoring, update/retraction checks, qualified faculty review, workload design, practical assets, and assessment validity remain required. Recognition/credit agencies do not prescribe a universal course syllabus. No institutional branding, external study navigation or AI tutor is added.
+The registry retains the prior 60 benchmark records, including institutions and agencies not independently rechecked in this pass. It is a working reference register, not confirmation that each source or prior version label is current. Individual module-to-source validation, full lesson authoring, update/retraction checks, qualified faculty review, workload design, practical assets, and assessment validity remain required. Recognition/credit agencies do not prescribe a universal course syllabus. No institutional branding, external study navigation or AI tutor is added.
 
 ## Full year-by-year syllabus
 ### mbbs
 #### Year 1
-- **Human structure and development:** Anatomical terminology; Embryonic development and congenital anomalies; Upper and lower limb; Thorax, abdomen and pelvis; Head and neck; Histology and tissue organization. Existing topic IDs: medical-foundations.
+- **Human structure and development:** Anatomical terminology; Embryonic development and congenital anomalies; Upper and lower limb; Thorax, abdomen and pelvis; Head and neck; Histology and tissue organization. Related internal anatomy resources; further content development required.
 - **Cell and molecular medicine:** Cell membranes and organelles; DNA replication and repair; Gene expression; Cell cycle and signaling; Mendelian and multifactorial inheritance. Content development required.
-- **Physiology and homeostasis:** Blood and muscle; Cardiovascular and respiratory physiology; Renal fluid regulation; Digestion and endocrine feedback; Neurophysiology. Content development required.
+- **Physiology and homeostasis:** Blood and muscle; Cardiovascular and respiratory physiology; Renal fluid regulation; Digestion and endocrine feedback; Neurophysiology. Existing topic IDs: medical-foundations.
 - **Medical biochemistry and nutrition:** Biomolecule structure; Enzyme kinetics; Carbohydrate and lipid metabolism; Amino acids and nucleotides; Vitamins and nutritional assessment. Content development required.
 - **Behavioral science and professionalism:** Human development; Social determinants of health; Ethics, consent and confidentiality; Communication and cultural safety; Bhutan healthcare context. Content development required.
 - **Scientific methods and early clinical foundations:** Medical terminology; Observation versus inference; Basic measurement and uncertainty; Literature searching and study design; Infection prevention and patient safety. Content development required.
@@ -575,3 +575,16 @@ Outcome: Evaluate medicine information and construct a safety-focused fictional 
 Practical: Fictional reconciliation cases, scientific data labs and evidence appraisal.
 
 Assessment: Mentor-reviewed capstone and authorized experiential assessments; no pharmacist licensure or degree equivalence.
+
+## Additional public reference checks
+- Pirogov: 2026 programme listing; individual documents not audited. https://rsmu.ru/academics/undergraduate/general-medicine/ld-oop/
+- Peking University: 16 October 2026 international medicine programme overview: foundational sciences and clinical disciplines. https://oic.bjmu.edu.cn/lxby/zyml/d7bc2113cdfb40c7931eb48b62520aaf.htm
+- Tsinghua University: science and interdisciplinary clinical research. https://www.med.tsinghua.edu.cn/en/info/1063/1365.htm
+- Tsinghua pharmaceutical sciences: experimental and multidisciplinary pharmaceutical education. https://www.med.tsinghua.edu.cn/en/info/1271/2629.htm
+- Zhejiang: public descriptions of clinical and family medicine modules. https://ism.zju.edu.cn/Curriculum/list.htm
+- Science Tokyo: interdisciplinary medical and engineering education; not a year-by-year medical syllabus. https://www.isct.ac.jp/en/011/education/programs/integrated-education
+- Yonsei: CDP2023 curriculum listed; newer version not established. https://medicine.yonsei.ac.kr/medicine/education/college/grade-curriculum.do
+- NUS pharmacy: integrated basic, clinical and systems science. https://pharmacy.nus.edu.sg/study/undergraduate/bachelor-of-pharmacy/
+- ASBMB: conceptual learning, communication, assessment and hands-on laboratory experience. https://www.asbmb.org/education/accreditation/characteristics
+
+Added ASM and ASBMB disciplinary guidance to the reference register. Cross-course learning links are explicit internal references; they do not count as completed required modules. No AI tutor or external study links added.

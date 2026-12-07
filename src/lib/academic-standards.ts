@@ -661,6 +661,26 @@ export const BENCHMARKS=[
     "version": "July 2026 and July 2027 intake",
     "checkedOn": "2026-12-07",
     "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+  },
+  {
+    "id": "asm-curriculum",
+    "name": "American Society for Microbiology",
+    "role": "Undergraduate curriculum guidance",
+    "scope": "Microbial literacy, conceptual understanding and scientific reasoning; actual practical competence requires supervised work.",
+    "url": "https://asm.org/guideline/asm-curriculum-guidelines-for-undergraduate-microb",
+    "version": "2024 guidelines",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official overview consulted; full document not audited"
+  },
+  {
+    "id": "asbmb-curriculum",
+    "name": "American Society for Biochemistry and Molecular Biology",
+    "role": "Undergraduate disciplinary benchmark",
+    "scope": "Conceptual understanding, laboratory experience, scientific communication and assessment; no MedRig accreditation.",
+    "url": "https://www.asbmb.org/education/accreditation/characteristics",
+    "version": "Current public characteristics page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official page consulted; not a formal accreditation audit"
   }
 ];
 export interface CourseOutcome {id:string;level:string;objective:string;evidence:string;href:string|null;status:string}

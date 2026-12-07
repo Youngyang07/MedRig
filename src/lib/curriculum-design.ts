@@ -1,5 +1,5 @@
 import type {SubjectId,TopicId} from "@/lib/content-types";
-export interface CurriculumModule {title:string;topicIds:TopicId[];subtopics:string[]}
+export interface CurriculumModule {title:string;topicIds:TopicId[];subtopics:string[];related?:{name:string;href:string}[]}
 export interface CurriculumYear {year:number;modules:CurriculumModule[];outcome:string;practical:string;assessment:string}
 export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
   "mbbs": [
@@ -8,9 +8,7 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
       "modules": [
         {
           "title": "Human structure and development",
-          "topicIds": [
-            "medical-foundations"
-          ],
+          "topicIds": [],
           "subtopics": [
             "Anatomical terminology",
             "Embryonic development and congenital anomalies",
@@ -18,6 +16,16 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Thorax, abdomen and pelvis",
             "Head and neck",
             "Histology and tissue organization"
+          ],
+          "related": [
+            {
+              "name": "Regional anatomy and histology",
+              "href": "/subjects/anatomy#year-1"
+            },
+            {
+              "name": "Histology",
+              "href": "/histology"
+            }
           ]
         },
         {
@@ -29,17 +37,35 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Gene expression",
             "Cell cycle and signaling",
             "Mendelian and multifactorial inheritance"
+          ],
+          "related": [
+            {
+              "name": "Molecular genetics",
+              "href": "/subjects/genetics#year-1"
+            }
           ]
         },
         {
           "title": "Physiology and homeostasis",
-          "topicIds": [],
+          "topicIds": [
+            "medical-foundations"
+          ],
           "subtopics": [
             "Blood and muscle",
             "Cardiovascular and respiratory physiology",
             "Renal fluid regulation",
             "Digestion and endocrine feedback",
             "Neurophysiology"
+          ],
+          "related": [
+            {
+              "name": "Organ physiology",
+              "href": "/physiology"
+            },
+            {
+              "name": "Organ systems",
+              "href": "/subjects/anatomy#year-2"
+            }
           ]
         },
         {
@@ -51,6 +77,16 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Carbohydrate and lipid metabolism",
             "Amino acids and nucleotides",
             "Vitamins and nutritional assessment"
+          ],
+          "related": [
+            {
+              "name": "Biochemical foundations",
+              "href": "/subjects/biochemistry#year-1"
+            },
+            {
+              "name": "Metabolism",
+              "href": "/subjects/biochemistry#year-2"
+            }
           ]
         },
         {
@@ -116,6 +152,16 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Pathogenesis and transmission concepts",
             "Diagnostic principles",
             "Infection prevention and antimicrobial resistance"
+          ],
+          "related": [
+            {
+              "name": "Microbial biology",
+              "href": "/subjects/microbiology"
+            },
+            {
+              "name": "Host defenses",
+              "href": "/subjects/microbiology#year-3"
+            }
           ]
         },
         {
@@ -129,6 +175,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Pharmacokinetic models",
             "Dose-response and adverse effects",
             "Drug interaction principles"
+          ],
+          "related": [
+            {
+              "name": "General pharmacology",
+              "href": "/subjects/pharmacology#year-1"
+            }
           ]
         },
         {
@@ -140,6 +192,16 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Endocrine and neural mechanisms",
             "Antimicrobial and anticancer principles",
             "Drug safety"
+          ],
+          "related": [
+            {
+              "name": "System pharmacology",
+              "href": "/subjects/pharmacology#year-2"
+            },
+            {
+              "name": "System pharmacology and antimicrobials",
+              "href": "/subjects/pharmacology#year-3"
+            }
           ]
         },
         {
@@ -151,6 +213,16 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Histopathology interpretation",
             "Medical law and forensic principles",
             "Research integrity"
+          ],
+          "related": [
+            {
+              "name": "Clinical biochemistry",
+              "href": "/subjects/biochemistry#year-4"
+            },
+            {
+              "name": "Diagnostic microbiology",
+              "href": "/subjects/microbiology#year-4"
+            }
           ]
         }
       ],
@@ -489,6 +561,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Renal and digestive systems",
             "Neurological and endocrine systems",
             "Reproductive anatomy"
+          ],
+          "related": [
+            {
+              "name": "Anatomy and physiology",
+              "href": "/subjects/anatomy"
+            }
           ]
         },
         {
@@ -500,6 +578,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Enzymes and metabolism",
             "Nutritional needs",
             "Biochemical measurement limitations"
+          ],
+          "related": [
+            {
+              "name": "Biochemistry and nutrition foundations",
+              "href": "/subjects/biochemistry"
+            }
           ]
         },
         {
@@ -511,6 +595,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Host immunity",
             "Standard precautions",
             "Safe healthcare environments"
+          ],
+          "related": [
+            {
+              "name": "Microbiology",
+              "href": "/subjects/microbiology"
+            }
           ]
         },
         {
@@ -565,6 +655,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Perfusion and fluid balance",
             "Pain and stress responses",
             "Tissue repair"
+          ],
+          "related": [
+            {
+              "name": "General pathology",
+              "href": "/subjects/mbbs#topic-clinical-pathology"
+            }
           ]
         },
         {
@@ -578,6 +674,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Error prevention",
             "Adverse reactions",
             "Patient education and documentation"
+          ],
+          "related": [
+            {
+              "name": "Drug mechanisms",
+              "href": "/subjects/pharmacology#year-1"
+            }
           ]
         },
         {
@@ -1121,6 +1223,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Protein folding",
             "Structural levels",
             "Hemoglobin and binding"
+          ],
+          "related": [
+            {
+              "name": "Molecular Atlas",
+              "href": "/molecular-atlas"
+            }
           ]
         },
         {
@@ -1303,6 +1411,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "RNA processing",
             "Translation",
             "Protein turnover"
+          ],
+          "related": [
+            {
+              "name": "Gene expression",
+              "href": "/subjects/genetics#year-1"
+            }
           ]
         },
         {
@@ -1446,6 +1560,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Enzymes",
             "Membranes",
             "Energy metabolism"
+          ],
+          "related": [
+            {
+              "name": "Biochemistry",
+              "href": "/subjects/biochemistry#year-1"
+            }
           ]
         },
         {
@@ -1743,6 +1863,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Gene expression",
             "Proteins",
             "Membranes"
+          ],
+          "related": [
+            {
+              "name": "Molecular genetics",
+              "href": "/subjects/genetics#year-1"
+            }
           ]
         },
         {
@@ -1919,6 +2045,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Sensitivity",
             "Background noise",
             "Measurement validation"
+          ],
+          "related": [
+            {
+              "name": "Synthetic signal calibration",
+              "href": "/simulations/biotechnology/signal-calibration"
+            }
           ]
         },
         {
@@ -2062,6 +2194,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Energy metabolism",
             "Genetic information",
             "Cell regulation"
+          ],
+          "related": [
+            {
+              "name": "Biochemistry foundations",
+              "href": "/subjects/biochemistry#year-1"
+            }
           ]
         },
         {
@@ -2229,6 +2367,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Susceptibility interpretation",
             "Stewardship",
             "Adverse-effect concepts"
+          ],
+          "related": [
+            {
+              "name": "Antimicrobial pharmacology",
+              "href": "/subjects/pharmacology#topic-pharmacology-antimicrobial"
+            }
           ]
         },
         {
@@ -2389,6 +2533,16 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Biochemistry",
             "Molecular targets",
             "Homeostasis"
+          ],
+          "related": [
+            {
+              "name": "Cellular and metabolic science",
+              "href": "/subjects/biochemistry"
+            },
+            {
+              "name": "Physiology",
+              "href": "/physiology"
+            }
           ]
         },
         {
@@ -2728,6 +2882,20 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Microbiology",
             "Pharmacology principles",
             "Nutrition"
+          ],
+          "related": [
+            {
+              "name": "Anatomy",
+              "href": "/subjects/anatomy"
+            },
+            {
+              "name": "Biochemistry",
+              "href": "/subjects/biochemistry"
+            },
+            {
+              "name": "Pharmacology",
+              "href": "/subjects/pharmacology#year-1"
+            }
           ]
         },
         {
@@ -2810,6 +2978,12 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
             "Renal and respiratory mechanisms",
             "Antimicrobial concepts",
             "Adverse effects"
+          ],
+          "related": [
+            {
+              "name": "System pharmacology",
+              "href": "/subjects/pharmacology#year-2"
+            }
           ]
         },
         {

@@ -664,6 +664,26 @@
       "version": "July 2026 and July 2027 intake",
       "checkedOn": "2026-12-07",
       "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+    },
+    {
+      "id": "asm-curriculum",
+      "name": "American Society for Microbiology",
+      "role": "Undergraduate curriculum guidance",
+      "scope": "Microbial literacy, conceptual understanding and scientific reasoning; actual practical competence requires supervised work.",
+      "url": "https://asm.org/guideline/asm-curriculum-guidelines-for-undergraduate-microb",
+      "version": "2024 guidelines",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official overview consulted; full document not audited"
+    },
+    {
+      "id": "asbmb-curriculum",
+      "name": "American Society for Biochemistry and Molecular Biology",
+      "role": "Undergraduate disciplinary benchmark",
+      "scope": "Conceptual understanding, laboratory experience, scientific communication and assessment; no MedRig accreditation.",
+      "url": "https://www.asbmb.org/education/accreditation/characteristics",
+      "version": "Current public characteristics page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official page consulted; not a formal accreditation audit"
     }
   ],
   "crosswalk": [
@@ -733,9 +753,7 @@
         "modules": [
           {
             "title": "Human structure and development",
-            "topicIds": [
-              "medical-foundations"
-            ],
+            "topicIds": [],
             "subtopics": [
               "Anatomical terminology",
               "Embryonic development and congenital anomalies",
@@ -743,6 +761,16 @@
               "Thorax, abdomen and pelvis",
               "Head and neck",
               "Histology and tissue organization"
+            ],
+            "related": [
+              {
+                "name": "Regional anatomy and histology",
+                "href": "/subjects/anatomy#year-1"
+              },
+              {
+                "name": "Histology",
+                "href": "/histology"
+              }
             ]
           },
           {
@@ -754,17 +782,35 @@
               "Gene expression",
               "Cell cycle and signaling",
               "Mendelian and multifactorial inheritance"
+            ],
+            "related": [
+              {
+                "name": "Molecular genetics",
+                "href": "/subjects/genetics#year-1"
+              }
             ]
           },
           {
             "title": "Physiology and homeostasis",
-            "topicIds": [],
+            "topicIds": [
+              "medical-foundations"
+            ],
             "subtopics": [
               "Blood and muscle",
               "Cardiovascular and respiratory physiology",
               "Renal fluid regulation",
               "Digestion and endocrine feedback",
               "Neurophysiology"
+            ],
+            "related": [
+              {
+                "name": "Organ physiology",
+                "href": "/physiology"
+              },
+              {
+                "name": "Organ systems",
+                "href": "/subjects/anatomy#year-2"
+              }
             ]
           },
           {
@@ -776,6 +822,16 @@
               "Carbohydrate and lipid metabolism",
               "Amino acids and nucleotides",
               "Vitamins and nutritional assessment"
+            ],
+            "related": [
+              {
+                "name": "Biochemical foundations",
+                "href": "/subjects/biochemistry#year-1"
+              },
+              {
+                "name": "Metabolism",
+                "href": "/subjects/biochemistry#year-2"
+              }
             ]
           },
           {
@@ -901,6 +957,16 @@
               "Pathogenesis and transmission concepts",
               "Diagnostic principles",
               "Infection prevention and antimicrobial resistance"
+            ],
+            "related": [
+              {
+                "name": "Microbial biology",
+                "href": "/subjects/microbiology"
+              },
+              {
+                "name": "Host defenses",
+                "href": "/subjects/microbiology#year-3"
+              }
             ]
           },
           {
@@ -914,6 +980,12 @@
               "Pharmacokinetic models",
               "Dose-response and adverse effects",
               "Drug interaction principles"
+            ],
+            "related": [
+              {
+                "name": "General pharmacology",
+                "href": "/subjects/pharmacology#year-1"
+              }
             ]
           },
           {
@@ -925,6 +997,16 @@
               "Endocrine and neural mechanisms",
               "Antimicrobial and anticancer principles",
               "Drug safety"
+            ],
+            "related": [
+              {
+                "name": "System pharmacology",
+                "href": "/subjects/pharmacology#year-2"
+              },
+              {
+                "name": "System pharmacology and antimicrobials",
+                "href": "/subjects/pharmacology#year-3"
+              }
             ]
           },
           {
@@ -936,6 +1018,16 @@
               "Histopathology interpretation",
               "Medical law and forensic principles",
               "Research integrity"
+            ],
+            "related": [
+              {
+                "name": "Clinical biochemistry",
+                "href": "/subjects/biochemistry#year-4"
+              },
+              {
+                "name": "Diagnostic microbiology",
+                "href": "/subjects/microbiology#year-4"
+              }
             ]
           }
         ],
@@ -1544,6 +1636,12 @@
               "Renal and digestive systems",
               "Neurological and endocrine systems",
               "Reproductive anatomy"
+            ],
+            "related": [
+              {
+                "name": "Anatomy and physiology",
+                "href": "/subjects/anatomy"
+              }
             ]
           },
           {
@@ -1555,6 +1653,12 @@
               "Enzymes and metabolism",
               "Nutritional needs",
               "Biochemical measurement limitations"
+            ],
+            "related": [
+              {
+                "name": "Biochemistry and nutrition foundations",
+                "href": "/subjects/biochemistry"
+              }
             ]
           },
           {
@@ -1566,6 +1670,12 @@
               "Host immunity",
               "Standard precautions",
               "Safe healthcare environments"
+            ],
+            "related": [
+              {
+                "name": "Microbiology",
+                "href": "/subjects/microbiology"
+              }
             ]
           },
           {
@@ -1653,6 +1763,12 @@
               "Perfusion and fluid balance",
               "Pain and stress responses",
               "Tissue repair"
+            ],
+            "related": [
+              {
+                "name": "General pathology",
+                "href": "/subjects/mbbs#topic-clinical-pathology"
+              }
             ]
           },
           {
@@ -1666,6 +1782,12 @@
               "Error prevention",
               "Adverse reactions",
               "Patient education and documentation"
+            ],
+            "related": [
+              {
+                "name": "Drug mechanisms",
+                "href": "/subjects/pharmacology#year-1"
+              }
             ]
           },
           {
@@ -2404,7 +2526,8 @@
         "iisc",
         "iisc-foundations",
         "nus-pharm",
-        "kgumsb-mbbs"
+        "kgumsb-mbbs",
+        "asbmb-curriculum"
       ],
       "outcome": "Explain biomolecular structure, enzyme catalysis and cofactor roles.",
       "proposedAssessment": "Molecular structure annotation and kinetics problems",
@@ -2438,6 +2561,12 @@
               "Protein folding",
               "Structural levels",
               "Hemoglobin and binding"
+            ],
+            "related": [
+              {
+                "name": "Molecular Atlas",
+                "href": "/molecular-atlas"
+              }
             ]
           },
           {
@@ -2514,7 +2643,8 @@
         "iisc",
         "iisc-foundations",
         "nus-pharm",
-        "kgumsb-mbbs"
+        "kgumsb-mbbs",
+        "asbmb-curriculum"
       ],
       "outcome": "Analyze metabolic flux and energetic coupling.",
       "proposedAssessment": "Quantitative pathway and regulation comparison",
@@ -2622,7 +2752,8 @@
         "iisc",
         "iisc-foundations",
         "nus-pharm",
-        "kgumsb-mbbs"
+        "kgumsb-mbbs",
+        "asbmb-curriculum"
       ],
       "outcome": "Explain nitrogen and nucleotide turnover and regulatory connections.",
       "proposedAssessment": "Integrated pathway calculations and mechanistic case",
@@ -2680,6 +2811,12 @@
               "RNA processing",
               "Translation",
               "Protein turnover"
+            ],
+            "related": [
+              {
+                "name": "Gene expression",
+                "href": "/subjects/genetics#year-1"
+              }
             ]
           },
           {
@@ -2729,7 +2866,8 @@
         "iisc",
         "iisc-foundations",
         "nus-pharm",
-        "kgumsb-mbbs"
+        "kgumsb-mbbs",
+        "asbmb-curriculum"
       ],
       "outcome": "Evaluate biochemical evidence and construct an integrated metabolic explanation.",
       "proposedAssessment": "Research appraisal and synthetic data capstone",
@@ -2832,7 +2970,8 @@
         "jhu",
         "ucsd",
         "iisc",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Explain DNA organization, replication, expression and regulation.",
       "proposedAssessment": "Annotated molecular mechanisms and sequence reasoning",
@@ -2877,6 +3016,12 @@
               "Enzymes",
               "Membranes",
               "Energy metabolism"
+            ],
+            "related": [
+              {
+                "name": "Biochemistry",
+                "href": "/subjects/biochemistry#year-1"
+              }
             ]
           },
           {
@@ -2936,7 +3081,8 @@
         "jhu",
         "ucsd",
         "iisc",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Analyze inheritance and chromosomal variation in fictional pedigrees.",
       "proposedAssessment": "Pedigree and chromosome reasoning portfolio",
@@ -3041,7 +3187,8 @@
         "jhu",
         "ucsd",
         "iisc",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Calculate and interpret population-genetic expectations.",
       "proposedAssessment": "Population-frequency data lab and model limitations",
@@ -3144,7 +3291,8 @@
         "jhu",
         "ucsd",
         "iisc",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Evaluate genomic evidence and explain variant interpretation uncertainty.",
       "proposedAssessment": "Rubric-scored genomics evidence appraisal",
@@ -3248,7 +3396,8 @@
         "iisc-foundations",
         "tsinghua",
         "tsinghua-pharm",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Explain what common molecular measurements reveal and their limitations.",
       "proposedAssessment": "Interpret synthetic molecular data",
@@ -3282,6 +3431,12 @@
               "Gene expression",
               "Proteins",
               "Membranes"
+            ],
+            "related": [
+              {
+                "name": "Molecular genetics",
+                "href": "/subjects/genetics#year-1"
+              }
             ]
           },
           {
@@ -3352,7 +3507,8 @@
         "iisc-foundations",
         "tsinghua",
         "tsinghua-pharm",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Compare conceptual genetic engineering approaches and their limitations.",
       "proposedAssessment": "Conceptual design and ethical appraisal, not an experimental protocol",
@@ -3457,7 +3613,8 @@
         "iisc-foundations",
         "tsinghua",
         "tsinghua-pharm",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Analyze quality attributes and synthetic sensor measurements.",
       "proposedAssessment": "Signal-calibration lab and quality interpretation",
@@ -3515,6 +3672,12 @@
               "Sensitivity",
               "Background noise",
               "Measurement validation"
+            ],
+            "related": [
+              {
+                "name": "Synthetic signal calibration",
+                "href": "/simulations/biotechnology/signal-calibration"
+              }
             ]
           },
           {
@@ -3563,7 +3726,8 @@
         "iisc-foundations",
         "tsinghua",
         "tsinghua-pharm",
-        "nus-pharm"
+        "nus-pharm",
+        "asbmb-curriculum"
       ],
       "outcome": "Evaluate computational evidence and construct a research design at a safe conceptual level.",
       "proposedAssessment": "Literature and data capstone with reproducibility rubric",
@@ -3668,7 +3832,8 @@
         "jhu-systems",
         "pirogov",
         "jipmer",
-        "kgumsb-fnph"
+        "kgumsb-fnph",
+        "asm-curriculum"
       ],
       "outcome": "Compare major microbial structures and cellular functions.",
       "proposedAssessment": "Labelled comparison and structure-function interpretation",
@@ -3713,6 +3878,12 @@
               "Energy metabolism",
               "Genetic information",
               "Cell regulation"
+            ],
+            "related": [
+              {
+                "name": "Biochemistry foundations",
+                "href": "/subjects/biochemistry#year-1"
+              }
             ]
           },
           {
@@ -3775,7 +3946,8 @@
         "jhu-systems",
         "pirogov",
         "jipmer",
-        "kgumsb-fnph"
+        "kgumsb-fnph",
+        "asm-curriculum"
       ],
       "outcome": "Distinguish viral, fungal and parasitic biological features.",
       "proposedAssessment": "Conceptual comparison with evidence limitations",
@@ -3884,7 +4056,8 @@
         "jhu-systems",
         "pirogov",
         "jipmer",
-        "kgumsb-fnph"
+        "kgumsb-fnph",
+        "asm-curriculum"
       ],
       "outcome": "Analyze the interaction between host defenses and microbial presence.",
       "proposedAssessment": "Immune mechanism case and conceptual model",
@@ -3940,6 +4113,12 @@
               "Susceptibility interpretation",
               "Stewardship",
               "Adverse-effect concepts"
+            ],
+            "related": [
+              {
+                "name": "Antimicrobial pharmacology",
+                "href": "/subjects/pharmacology#topic-pharmacology-antimicrobial"
+              }
             ]
           },
           {
@@ -3990,7 +4169,8 @@
         "jhu-systems",
         "pirogov",
         "jipmer",
-        "kgumsb-fnph"
+        "kgumsb-fnph",
+        "asm-curriculum"
       ],
       "outcome": "Evaluate diagnostic data and uncertainty without diagnosing a patient.",
       "proposedAssessment": "Synthetic diagnostic-probability analysis and capstone",
@@ -4158,6 +4338,16 @@
               "Biochemistry",
               "Molecular targets",
               "Homeostasis"
+            ],
+            "related": [
+              {
+                "name": "Cellular and metabolic science",
+                "href": "/subjects/biochemistry"
+              },
+              {
+                "name": "Physiology",
+                "href": "/physiology"
+              }
             ]
           },
           {
@@ -4620,6 +4810,20 @@
               "Microbiology",
               "Pharmacology principles",
               "Nutrition"
+            ],
+            "related": [
+              {
+                "name": "Anatomy",
+                "href": "/subjects/anatomy"
+              },
+              {
+                "name": "Biochemistry",
+                "href": "/subjects/biochemistry"
+              },
+              {
+                "name": "Pharmacology",
+                "href": "/subjects/pharmacology#year-1"
+              }
             ]
           },
           {
@@ -4735,6 +4939,12 @@
               "Renal and respiratory mechanisms",
               "Antimicrobial concepts",
               "Adverse effects"
+            ],
+            "related": [
+              {
+                "name": "System pharmacology",
+                "href": "/subjects/pharmacology#year-2"
+              }
             ]
           },
           {
