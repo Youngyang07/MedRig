@@ -25,7 +25,7 @@ const serif = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "MedRig — 3D Models & Simulations for the Life Sciences",
+    default: "MedRig 1.0 — 3D Models & Simulations for the Life Sciences",
     template: "%s · MedRig",
   },
   description:
@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteNav>{children}</SiteNav>
         <footer className="border-t border-slate-200 px-4 py-6 dark:border-slate-800">
           <div className="mx-auto max-w-7xl space-y-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="font-semibold">MedRig · Version 1.0</p>
             <p>
               <strong className="font-semibold text-slate-600 dark:text-slate-300">
                 For study only.

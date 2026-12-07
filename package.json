@@ -1,6 +1,6 @@
 {
   "name": "medrig",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "predev": "node scripts/stage-anatomy.mjs",
@@ -30,5 +30,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "Interactive 3D human anatomy and physiology atlas for high school, nursing and MBBS students."
+  "description": "MedRig interactive medical and life sciences learning platform"
 }
