@@ -27,3 +27,7 @@ Next.js, React, TypeScript, Tailwind CSS and Three.js / React Three Fiber. See [
 Anatomy assets derived from BodyParts3D, Database Center for Life Science, CC BY 4.0. Other conceptual models are simplified educational schematics. See the in-app attribution and asset guidelines.
 
 **For study only.** Not a clinical reference or a diagnostic or treatment tool. Content requires expert review. Progress is saved on the current browser; it does not follow students across devices.
+
+## Copyright
+
+© 2026 MedRig. All rights reserved for original MedRig materials. This notice does not extend to third-party assets, scientific data, open-source dependencies or other material governed by separate rights or licenses. Existing attribution and license terms remain unchanged. See [COPYRIGHT.md](COPYRIGHT.md).
