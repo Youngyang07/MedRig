@@ -1,0 +1,7 @@
+# MedRig self-contained learning and editorial policy
+
+Student-facing educational navigation must be internal. All original explanations, diagrams, notes, quizzes and simulated cases are authored for MedRig; do not copy restricted textbook or university course content. Source citations are non-clickable bibliographic records (DOI, PMID, book edition/chapter, PDB accession). Preserve legally required asset attribution and license links. Do not use institutional branding or claim endorsement.
+
+For each lesson, record exact claim-to-source mapping, publication date, access date, revision date, review status, evidence strength and uncertainty. Use authoritative textbooks for stable foundations, original research for specific discoveries, and current systematic reviews and guidelines for evolving clinical material. Check retractions/corrections and guideline supersession. PubMed indexing is not proof of reliability. Do not claim independent academic approval or latest evidence coverage until verified. Priority review: safety-sensitive clinical/pharmacology/nursing topics; periodic recheck of changing recommendations; documented updates and version history. No automatic update or faculty approval is asserted.
+
+7 Dec 2026: checked PDB 1BNA and 4HHB metadata, resolutions and wwPDB CC0 data policy. Native renderer uses locally staged coordinates. Original teaching notes; no claim of molecular dynamics. Existing sources remain in repository for future exact claim-level review. Licensing URLs and credits are not study navigation.

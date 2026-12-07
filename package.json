@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/stage-anatomy.mjs && node scripts/stage-course-photos.mjs",
+    "predev": "node scripts/stage-anatomy.mjs && node scripts/stage-course-photos.mjs && node scripts/stage-molecules.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/stage-anatomy.mjs && node scripts/stage-course-photos.mjs",
+    "prebuild": "node scripts/stage-anatomy.mjs && node scripts/stage-course-photos.mjs && node scripts/stage-molecules.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint src eslint.config.mjs next.config.ts",
