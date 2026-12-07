@@ -692,7 +692,12 @@
       "year": 1,
       "title": "Medical science foundations",
       "existingTopicIds": [
-        "medical-foundations"
+        "medical-foundations",
+        "mbbs-y1-m1",
+        "mbbs-y1-m2",
+        "mbbs-y1-m4",
+        "mbbs-y1-m5",
+        "mbbs-y1-m6"
       ],
       "relatedResources": [
         {
@@ -753,7 +758,9 @@
         "modules": [
           {
             "title": "Human structure and development",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y1-m1"
+            ],
             "subtopics": [
               "Anatomical terminology",
               "Embryonic development and congenital anomalies",
@@ -775,7 +782,9 @@
           },
           {
             "title": "Cell and molecular medicine",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y1-m2"
+            ],
             "subtopics": [
               "Cell membranes and organelles",
               "DNA replication and repair",
@@ -815,7 +824,9 @@
           },
           {
             "title": "Medical biochemistry and nutrition",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y1-m4"
+            ],
             "subtopics": [
               "Biomolecule structure",
               "Enzyme kinetics",
@@ -836,7 +847,9 @@
           },
           {
             "title": "Behavioral science and professionalism",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y1-m5"
+            ],
             "subtopics": [
               "Human development",
               "Social determinants of health",
@@ -847,7 +860,9 @@
           },
           {
             "title": "Scientific methods and early clinical foundations",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y1-m6"
+            ],
             "subtopics": [
               "Medical terminology",
               "Observation versus inference",
@@ -861,7 +876,7 @@
         "practical": "3D atlas identification, histology comparison, pathway maps and physiological models.",
         "assessment": "Foundational science examination, annotated structure-function portfolio and supervised introductory skills (separate from MedRig)."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
     },
     {
       "subject": "mbbs",
@@ -869,7 +884,11 @@
       "title": "Disease mechanisms and pharmacology",
       "existingTopicIds": [
         "clinical-pathology",
-        "pharmacology-basics"
+        "pharmacology-basics",
+        "mbbs-y2-m2",
+        "mbbs-y2-m3",
+        "mbbs-y2-m5",
+        "mbbs-y2-m6"
       ],
       "relatedResources": [
         {
@@ -939,7 +958,9 @@
           },
           {
             "title": "Systemic pathology",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y2-m2"
+            ],
             "subtopics": [
               "Cardiovascular and respiratory disease mechanisms",
               "Renal and gastrointestinal pathology",
@@ -950,7 +971,9 @@
           },
           {
             "title": "Medical microbiology and immunology",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y2-m3"
+            ],
             "subtopics": [
               "Microbial structure and diversity",
               "Host defense",
@@ -990,7 +1013,9 @@
           },
           {
             "title": "System-based pharmacology",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y2-m5"
+            ],
             "subtopics": [
               "Autonomic and cardiovascular drug mechanisms",
               "Respiratory and renal mechanisms",
@@ -1011,7 +1036,9 @@
           },
           {
             "title": "Laboratory medicine and legal ethics",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y2-m6"
+            ],
             "subtopics": [
               "Hematology and clinical chemistry",
               "Diagnostic test performance",
@@ -1035,14 +1062,19 @@
         "practical": "Microscopy schematics, cell injury cases, diagnostic probability and normalized pharmacology labs.",
         "assessment": "Mechanism-based written examination, integrated case and laboratory interpretation portfolio."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
     },
     {
       "subject": "mbbs",
       "year": 3,
       "title": "Clinical methods and examination",
       "existingTopicIds": [
-        "clinical-foundations"
+        "clinical-foundations",
+        "mbbs-y3-m2",
+        "mbbs-y3-m3",
+        "mbbs-y3-m4",
+        "mbbs-y3-m5",
+        "mbbs-y3-m6"
       ],
       "relatedResources": [
         {
@@ -1112,7 +1144,9 @@
           },
           {
             "title": "Internal medicine foundations",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y3-m2"
+            ],
             "subtopics": [
               "Cardiovascular and respiratory presentations",
               "Gastrointestinal and hepatic presentations",
@@ -1123,7 +1157,9 @@
           },
           {
             "title": "General surgery foundations",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y3-m3"
+            ],
             "subtopics": [
               "Surgical anatomy",
               "Inflammation and healing",
@@ -1134,7 +1170,9 @@
           },
           {
             "title": "Pediatrics and development",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y3-m4"
+            ],
             "subtopics": [
               "Growth and development",
               "Pediatric assessment concepts",
@@ -1145,7 +1183,9 @@
           },
           {
             "title": "Obstetrics and gynecology foundations",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y3-m5"
+            ],
             "subtopics": [
               "Reproductive physiology",
               "Pregnancy adaptation",
@@ -1156,7 +1196,9 @@
           },
           {
             "title": "Clinical investigations and ethics",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y3-m6"
+            ],
             "subtopics": [
               "ECG and imaging principles",
               "Laboratory patterns",
@@ -1170,14 +1212,19 @@
         "practical": "Fictional clinical cases, physiology readouts, anatomy models and structured handover exercises.",
         "assessment": "Case-based exam and simulated station preparation; clinical examination must be assessed by qualified supervisors."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
     },
     {
       "subject": "mbbs",
       "year": 4,
       "title": "Clinical medicine and integrated mechanisms",
       "existingTopicIds": [
-        "clinical-medicine"
+        "clinical-medicine",
+        "mbbs-y4-m2",
+        "mbbs-y4-m3",
+        "mbbs-y4-m4",
+        "mbbs-y4-m5",
+        "mbbs-y4-m6"
       ],
       "relatedResources": [
         {
@@ -1247,7 +1294,9 @@
           },
           {
             "title": "Surgery and orthopedics",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y4-m2"
+            ],
             "subtopics": [
               "Abdominal and thoracic conditions",
               "Trauma and fracture principles",
@@ -1258,7 +1307,9 @@
           },
           {
             "title": "Women's and children's health",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y4-m3"
+            ],
             "subtopics": [
               "Maternal complications and neonatal adaptation",
               "Pediatric respiratory and gastrointestinal disease",
@@ -1269,7 +1320,9 @@
           },
           {
             "title": "Neurosciences and mental health",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y4-m4"
+            ],
             "subtopics": [
               "Neurological localization",
               "Stroke and seizure mechanisms",
@@ -1280,7 +1333,9 @@
           },
           {
             "title": "Special senses and specialty practice",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y4-m5"
+            ],
             "subtopics": [
               "Ophthalmology",
               "Otolaryngology",
@@ -1291,7 +1346,9 @@
           },
           {
             "title": "Acute care and anesthesiology principles",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y4-m6"
+            ],
             "subtopics": [
               "Recognition of deterioration",
               "Airway, breathing and circulation physiology",
@@ -1305,14 +1362,19 @@
         "practical": "Multisystem fictional cases, 3D anatomy, histology and integrated physiological simulations.",
         "assessment": "Specialty case portfolio, image interpretation and supervised clinical performance assessments outside the platform."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
     },
     {
       "subject": "mbbs",
       "year": 5,
       "title": "Population health and evidence-based medicine",
       "existingTopicIds": [
-        "population-health"
+        "population-health",
+        "mbbs-y5-m2",
+        "mbbs-y5-m3",
+        "mbbs-y5-m4",
+        "mbbs-y5-m5",
+        "mbbs-y5-m6"
       ],
       "relatedResources": [
         {
@@ -1382,7 +1444,9 @@
           },
           {
             "title": "Biostatistics and evidence appraisal",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y5-m2"
+            ],
             "subtopics": [
               "Risk measures",
               "Confidence intervals",
@@ -1393,7 +1457,9 @@
           },
           {
             "title": "Community and family medicine",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y5-m3"
+            ],
             "subtopics": [
               "Primary care",
               "Chronic disease prevention",
@@ -1404,7 +1470,9 @@
           },
           {
             "title": "Health systems and equity",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y5-m4"
+            ],
             "subtopics": [
               "Bhutan healthcare organization and verified local policy",
               "Health economics",
@@ -1415,7 +1483,9 @@
           },
           {
             "title": "Professional practice and public ethics",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y5-m5"
+            ],
             "subtopics": [
               "Confidentiality",
               "Consent and capacity",
@@ -1426,7 +1496,9 @@
           },
           {
             "title": "Research and scholarly project",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y5-m6"
+            ],
             "subtopics": [
               "Research question and protocol critique",
               "Ethics and consent",
@@ -1440,14 +1512,19 @@
         "practical": "Diagnostic probability, relative/absolute risk labs, fictional community datasets and evidence appraisal.",
         "assessment": "Critical appraisal, quantitative exam and mentor-reviewed research or quality-improvement proposal."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
     },
     {
       "subject": "mbbs",
       "year": 6,
       "title": "Clinical integration and professional practice",
       "existingTopicIds": [
-        "clinical-transition"
+        "clinical-transition",
+        "mbbs-y6-m2",
+        "mbbs-y6-m3",
+        "mbbs-y6-m4",
+        "mbbs-y6-m5",
+        "mbbs-y6-m6"
       ],
       "relatedResources": [
         {
@@ -1521,7 +1598,9 @@
           },
           {
             "title": "Clinical medicine integration",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y6-m2"
+            ],
             "subtopics": [
               "Multimorbidity",
               "Complex symptom reasoning",
@@ -1532,7 +1611,9 @@
           },
           {
             "title": "Acute care integration",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y6-m3"
+            ],
             "subtopics": [
               "Deterioration scenarios",
               "Shock and respiratory failure mechanisms",
@@ -1543,7 +1624,9 @@
           },
           {
             "title": "Professional responsibilities",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y6-m4"
+            ],
             "subtopics": [
               "Ethical dilemmas",
               "Patient rights",
@@ -1554,7 +1637,9 @@
           },
           {
             "title": "Interprofessional practice",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y6-m5"
+            ],
             "subtopics": [
               "Nursing and pharmacy collaboration",
               "Rehabilitation",
@@ -1565,7 +1650,9 @@
           },
           {
             "title": "Capstone and readiness portfolio",
-            "topicIds": [],
+            "topicIds": [
+              "mbbs-y6-m6"
+            ],
             "subtopics": [
               "Integrated case presentation",
               "Evidence appraisal",
@@ -1579,7 +1666,7 @@
         "practical": "Branching teaching cases, handover exercises, evidence portfolio and interprofessional simulation concepts.",
         "assessment": "Mentor-reviewed capstone and supervised workplace assessments; MedRig cannot deliver or certify an internship."
       },
-      "designStatus": "Proposed MedRig syllabus; existing content partial; module-level source mapping and independent review pending"
+      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
     },
     {
       "subject": "nursing",

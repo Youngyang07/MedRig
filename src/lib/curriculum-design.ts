@@ -8,7 +8,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
       "modules": [
         {
           "title": "Human structure and development",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y1-m1"
+          ],
           "subtopics": [
             "Anatomical terminology",
             "Embryonic development and congenital anomalies",
@@ -30,7 +32,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Cell and molecular medicine",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y1-m2"
+          ],
           "subtopics": [
             "Cell membranes and organelles",
             "DNA replication and repair",
@@ -70,7 +74,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Medical biochemistry and nutrition",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y1-m4"
+          ],
           "subtopics": [
             "Biomolecule structure",
             "Enzyme kinetics",
@@ -91,7 +97,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Behavioral science and professionalism",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y1-m5"
+          ],
           "subtopics": [
             "Human development",
             "Social determinants of health",
@@ -102,7 +110,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Scientific methods and early clinical foundations",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y1-m6"
+          ],
           "subtopics": [
             "Medical terminology",
             "Observation versus inference",
@@ -134,7 +144,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Systemic pathology",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y2-m2"
+          ],
           "subtopics": [
             "Cardiovascular and respiratory disease mechanisms",
             "Renal and gastrointestinal pathology",
@@ -145,7 +157,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Medical microbiology and immunology",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y2-m3"
+          ],
           "subtopics": [
             "Microbial structure and diversity",
             "Host defense",
@@ -185,7 +199,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "System-based pharmacology",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y2-m5"
+          ],
           "subtopics": [
             "Autonomic and cardiovascular drug mechanisms",
             "Respiratory and renal mechanisms",
@@ -206,7 +222,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Laboratory medicine and legal ethics",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y2-m6"
+          ],
           "subtopics": [
             "Hematology and clinical chemistry",
             "Diagnostic test performance",
@@ -248,7 +266,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Internal medicine foundations",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y3-m2"
+          ],
           "subtopics": [
             "Cardiovascular and respiratory presentations",
             "Gastrointestinal and hepatic presentations",
@@ -259,7 +279,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "General surgery foundations",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y3-m3"
+          ],
           "subtopics": [
             "Surgical anatomy",
             "Inflammation and healing",
@@ -270,7 +292,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Pediatrics and development",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y3-m4"
+          ],
           "subtopics": [
             "Growth and development",
             "Pediatric assessment concepts",
@@ -281,7 +305,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Obstetrics and gynecology foundations",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y3-m5"
+          ],
           "subtopics": [
             "Reproductive physiology",
             "Pregnancy adaptation",
@@ -292,7 +318,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Clinical investigations and ethics",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y3-m6"
+          ],
           "subtopics": [
             "ECG and imaging principles",
             "Laboratory patterns",
@@ -324,7 +352,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Surgery and orthopedics",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y4-m2"
+          ],
           "subtopics": [
             "Abdominal and thoracic conditions",
             "Trauma and fracture principles",
@@ -335,7 +365,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Women's and children's health",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y4-m3"
+          ],
           "subtopics": [
             "Maternal complications and neonatal adaptation",
             "Pediatric respiratory and gastrointestinal disease",
@@ -346,7 +378,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Neurosciences and mental health",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y4-m4"
+          ],
           "subtopics": [
             "Neurological localization",
             "Stroke and seizure mechanisms",
@@ -357,7 +391,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Special senses and specialty practice",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y4-m5"
+          ],
           "subtopics": [
             "Ophthalmology",
             "Otolaryngology",
@@ -368,7 +404,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Acute care and anesthesiology principles",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y4-m6"
+          ],
           "subtopics": [
             "Recognition of deterioration",
             "Airway, breathing and circulation physiology",
@@ -400,7 +438,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Biostatistics and evidence appraisal",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y5-m2"
+          ],
           "subtopics": [
             "Risk measures",
             "Confidence intervals",
@@ -411,7 +451,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Community and family medicine",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y5-m3"
+          ],
           "subtopics": [
             "Primary care",
             "Chronic disease prevention",
@@ -422,7 +464,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Health systems and equity",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y5-m4"
+          ],
           "subtopics": [
             "Bhutan healthcare organization and verified local policy",
             "Health economics",
@@ -433,7 +477,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Professional practice and public ethics",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y5-m5"
+          ],
           "subtopics": [
             "Confidentiality",
             "Consent and capacity",
@@ -444,7 +490,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Research and scholarly project",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y5-m6"
+          ],
           "subtopics": [
             "Research question and protocol critique",
             "Ethics and consent",
@@ -476,7 +524,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Clinical medicine integration",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y6-m2"
+          ],
           "subtopics": [
             "Multimorbidity",
             "Complex symptom reasoning",
@@ -487,7 +537,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Acute care integration",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y6-m3"
+          ],
           "subtopics": [
             "Deterioration scenarios",
             "Shock and respiratory failure mechanisms",
@@ -498,7 +550,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Professional responsibilities",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y6-m4"
+          ],
           "subtopics": [
             "Ethical dilemmas",
             "Patient rights",
@@ -509,7 +563,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Interprofessional practice",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y6-m5"
+          ],
           "subtopics": [
             "Nursing and pharmacy collaboration",
             "Rehabilitation",
@@ -520,7 +576,9 @@ export const CURRICULUM_DESIGN:Record<SubjectId,CurriculumYear[]>={
         },
         {
           "title": "Capstone and readiness portfolio",
-          "topicIds": [],
+          "topicIds": [
+            "mbbs-y6-m6"
+          ],
           "subtopics": [
             "Integrated case presentation",
             "Evidence appraisal",

@@ -6,7 +6,12 @@ export const COURSE_YEARS:Record<SubjectId,StudyYear[]>={
       "year": 1,
       "title": "Medical science foundations",
       "topics": [
-        "medical-foundations"
+        "medical-foundations",
+        "mbbs-y1-m1",
+        "mbbs-y1-m2",
+        "mbbs-y1-m4",
+        "mbbs-y1-m5",
+        "mbbs-y1-m6"
       ],
       "related": [
         {
@@ -28,7 +33,11 @@ export const COURSE_YEARS:Record<SubjectId,StudyYear[]>={
       "title": "Disease mechanisms and pharmacology",
       "topics": [
         "clinical-pathology",
-        "pharmacology-basics"
+        "pharmacology-basics",
+        "mbbs-y2-m2",
+        "mbbs-y2-m3",
+        "mbbs-y2-m5",
+        "mbbs-y2-m6"
       ],
       "related": [
         {
@@ -45,7 +54,12 @@ export const COURSE_YEARS:Record<SubjectId,StudyYear[]>={
       "year": 3,
       "title": "Clinical methods and examination",
       "topics": [
-        "clinical-foundations"
+        "clinical-foundations",
+        "mbbs-y3-m2",
+        "mbbs-y3-m3",
+        "mbbs-y3-m4",
+        "mbbs-y3-m5",
+        "mbbs-y3-m6"
       ],
       "related": [
         {
@@ -62,7 +76,12 @@ export const COURSE_YEARS:Record<SubjectId,StudyYear[]>={
       "year": 4,
       "title": "Clinical medicine and integrated mechanisms",
       "topics": [
-        "clinical-medicine"
+        "clinical-medicine",
+        "mbbs-y4-m2",
+        "mbbs-y4-m3",
+        "mbbs-y4-m4",
+        "mbbs-y4-m5",
+        "mbbs-y4-m6"
       ],
       "related": [
         {
@@ -79,7 +98,12 @@ export const COURSE_YEARS:Record<SubjectId,StudyYear[]>={
       "year": 5,
       "title": "Population health and evidence-based medicine",
       "topics": [
-        "population-health"
+        "population-health",
+        "mbbs-y5-m2",
+        "mbbs-y5-m3",
+        "mbbs-y5-m4",
+        "mbbs-y5-m5",
+        "mbbs-y5-m6"
       ],
       "related": [
         {
@@ -96,7 +120,12 @@ export const COURSE_YEARS:Record<SubjectId,StudyYear[]>={
       "year": 6,
       "title": "Clinical integration and professional practice",
       "topics": [
-        "clinical-transition"
+        "clinical-transition",
+        "mbbs-y6-m2",
+        "mbbs-y6-m3",
+        "mbbs-y6-m4",
+        "mbbs-y6-m5",
+        "mbbs-y6-m6"
       ],
       "related": [
         {
