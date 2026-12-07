@@ -125,12 +125,12 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
           <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">
             <h2 id="dashboard-disciplines-heading" className="dashboard-section-title">Explore disciplines</h2>
             <ul className="discipline-grid">
-              {[...SUBJECTS].sort((a,b) => ["mbbs","nursing","biochemistry","genetics","biotechnology","microbiology","anatomy"].indexOf(a.id) - ["mbbs","nursing","biochemistry","genetics","biotechnology","microbiology","anatomy"].indexOf(b.id)).map(subject => (
+              {[...SUBJECTS].sort((a,b) => ["mbbs","nursing","biochemistry","genetics","biotechnology","microbiology","pharmacology","pharmacy","anatomy"].indexOf(a.id) - ["mbbs","nursing","biochemistry","genetics","biotechnology","microbiology","pharmacology","pharmacy","anatomy"].indexOf(b.id)).map(subject => (
                 <li key={subject.id}>
                   <Link href={`/subjects/${subject.id}`} className="discipline-card">
                     <div className={`discipline-cover discipline-${subject.id}`} aria-hidden="true"><Icon name={subject.id === "anatomy" || subject.id === "mbbs" ? "pulse" : subject.id === "nursing" ? "cap" : "cube"} size={54}/></div>
                     <h3>{subject.id === "anatomy" ? "Anatomy" : subject.name}</h3>
-                    <p>{{mbbs:"Medicine & clinical sciences",nursing:"Clinical skills & patient care",biochemistry:"Molecules & metabolism",genetics:"DNA & inheritance",biotechnology:"Virtual laboratories",microbiology:"Microbes & virtual microscopy",anatomy:"Interactive human body"}[subject.id]}</p>
+                    <p>{{mbbs:"Medicine & clinical sciences",nursing:"Clinical skills & patient care",biochemistry:"Molecules & metabolism",genetics:"DNA & inheritance",biotechnology:"Virtual laboratories",microbiology:"Microbes & virtual microscopy",anatomy:"Interactive human body",pharmacology:"Drug action & therapeutic mechanisms",pharmacy:"Medicines, formulation & patient safety"}[subject.id]}</p>
                     <span className="discipline-action">Explore <Icon name="arrow" size={16}/></span>
                   </Link>
                 </li>

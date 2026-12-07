@@ -1,5 +1,6 @@
 import type { Entry, Subject, SubjectId, Topic, TopicId } from "@/lib/content-types";
 
+import { pharmacology, pharmacy } from "@/lib/content/drug-sciences";
 import { microbiology } from "@/lib/content/microbiology";
 import { anatomy } from "@/lib/content/anatomy";
 import { biochemistry } from "@/lib/content/biochemistry";
@@ -21,6 +22,8 @@ export const SUBJECTS: readonly Subject[] = [
   genetics,
   biotechnology,
   microbiology,
+  pharmacology,
+  pharmacy,
 ] as const;
 
 /** Disciplines only — the areas that hold canonical topic content. */
@@ -93,4 +96,4 @@ export function searchEntries(query: string): Entry[] {
   );
 }
 
-export { anatomy, biochemistry, biotechnology, genetics, mbbs, nursing, microbiology };
+export { anatomy, biochemistry, biotechnology, genetics, mbbs, nursing, microbiology, pharmacology, pharmacy };

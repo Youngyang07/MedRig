@@ -1,3 +1,4 @@
+import {DRUG_QUESTIONS} from "@/lib/content/drug-sciences";
 import type { LearningLevel, QuizQuestion, SubjectId, TopicId } from "@/lib/content-types";
 
 /**
@@ -10,6 +11,7 @@ import type { LearningLevel, QuizQuestion, SubjectId, TopicId } from "@/lib/cont
  * "wrong" teaches nothing.
  */
 export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
+  ...DRUG_QUESTIONS,
   // ---------------------------------------------------------------- school
   {
     id: "q-heart-chambers",

@@ -57,7 +57,9 @@ export type SubjectId =
   | "biotechnology"
   | "microbiology"
   | "mbbs"
-  | "nursing";
+  | "nursing"
+  | "pharmacology"
+  | "pharmacy";
 
 export const SUBJECT_IDS: readonly SubjectId[] = [
   "anatomy",
@@ -67,6 +69,8 @@ export const SUBJECT_IDS: readonly SubjectId[] = [
   "microbiology",
   "mbbs",
   "nursing",
+  "pharmacology",
+  "pharmacy",
 ] as const;
 
 /**
@@ -112,7 +116,39 @@ export type NursingTopicId = "fundamentals-of-care" | "medication-administration
 
 export type MicrobiologyTopicId = "bacteriology" | "virology" | "mycology" | "parasitology" | "microbial-immunology" | "diagnostic-microbiology";
 
+export type DrugScienceTopicId =
+  "pharmacology-general" |
+  "pharmacology-kinetics" |
+  "pharmacology-dynamics" |
+  "pharmacology-autonomic" |
+  "pharmacology-cardiac" |
+  "pharmacology-neural" |
+  "pharmacology-endocrine" |
+  "pharmacology-respiratory" |
+  "pharmacology-renal" |
+  "pharmacology-antimicrobial" |
+  "pharmacology-gi" |
+  "pharmacology-immune" |
+  "pharmacology-toxicology" |
+  "pharmacology-clinical" |
+  "pharmacy-pharmaceutics" |
+  "pharmacy-chemistry" |
+  "pharmacy-medicinal" |
+  "pharmacy-physical" |
+  "pharmacy-natural" |
+  "pharmacy-biopharmaceutics" |
+  "pharmacy-analysis" |
+  "pharmacy-microbiology" |
+  "pharmacy-industry" |
+  "pharmacy-hospital" |
+  "pharmacy-clinical" |
+  "pharmacy-community" |
+  "pharmacy-biotech" |
+  "pharmacy-ethics" |
+  "pharmacy-safety";
+
 export type TopicId =
+  | DrugScienceTopicId
   | MicrobiologyTopicId
   | AnatomyTopicId
   | BiochemistryTopicId
