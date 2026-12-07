@@ -24,3 +24,8 @@
 - Documentation and reconciliation concepts (mbbs-depth-10)
 
 Unit tests supplied; generation independently checked representative arithmetic and unique chapter IDs. Full test suite and live browser review required. Remaining individual topics and deeper chapter coverage are not marked complete.
+
+## Staged case simulations
+Three original fictional three-stage clinical reasoning exercises, linked from eight existing/new chapters. Each has selected answers, specific feedback, progress and reset. No diagnosis or treatment of an actual person. Source context: OpenStax gas exchange, CDC Field Epidemiology Manual, WHO medication safety guidance.
+
+Exact named-topic coverage after this expansion: year 1: 31/31; year 2: 7/30; year 3: 8/30; year 4: 8/30; year 5: 7/30; year 6: 7/30.

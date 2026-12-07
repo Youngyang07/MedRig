@@ -876,7 +876,7 @@
         "practical": "3D atlas identification, histology comparison, pathway maps and physiological models.",
         "assessment": "Foundational science examination, annotated structure-function portfolio and supervised introductory skills (separate from MedRig)."
       },
-      "designStatus": "All 31 listed scope items now have original individual introductory lessons; content depth, regional coverage and claim-level review remain partial.",
+      "designStatus": "31 of 31 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y1-sub-01",
@@ -1250,7 +1250,7 @@
         "practical": "Microscopy schematics, cell injury cases, diagnostic probability and normalized pharmacology labs.",
         "assessment": "Mechanism-based written examination, integrated case and laboratory interpretation portfolio."
       },
-      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "designStatus": "7 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y2-m1-sub5",
@@ -1286,6 +1286,12 @@
           "id": "mbbs-y2-m6-sub1",
           "title": "Hematology and clinical chemistry",
           "topic": "mbbs-y2-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-depth-3",
+          "title": "Cardiovascular and respiratory disease mechanisms",
+          "topic": "mbbs-y2-m2",
           "reviewStatus": "draft"
         }
       ]
@@ -1438,7 +1444,7 @@
         "practical": "Fictional clinical cases, physiology readouts, anatomy models and structured handover exercises.",
         "assessment": "Case-based exam and simulated station preparation; clinical examination must be assessed by qualified supervisors."
       },
-      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "designStatus": "8 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y3-m1-sub3",
@@ -1473,6 +1479,18 @@
         {
           "id": "mbbs-y3-m6-sub1",
           "title": "ECG and imaging principles",
+          "topic": "mbbs-y3-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-depth-5",
+          "title": "Renal and endocrine presentations",
+          "topic": "mbbs-y3-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-depth-6",
+          "title": "Test selection and uncertainty",
           "topic": "mbbs-y3-m6",
           "reviewStatus": "draft"
         }
@@ -1626,7 +1644,7 @@
         "practical": "Multisystem fictional cases, 3D anatomy, histology and integrated physiological simulations.",
         "assessment": "Specialty case portfolio, image interpretation and supervised clinical performance assessments outside the platform."
       },
-      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "designStatus": "8 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y4-m1-sub1",
@@ -1661,6 +1679,18 @@
         {
           "id": "mbbs-y4-m6-sub4",
           "title": "Anesthesia principles",
+          "topic": "mbbs-y4-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-depth-7",
+          "title": "Nephrology and endocrinology",
+          "topic": "clinical-medicine",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-depth-8",
+          "title": "Airway, breathing and circulation physiology",
           "topic": "mbbs-y4-m6",
           "reviewStatus": "draft"
         }
@@ -1814,7 +1844,7 @@
         "practical": "Diagnostic probability, relative/absolute risk labs, fictional community datasets and evidence appraisal.",
         "assessment": "Critical appraisal, quantitative exam and mentor-reviewed research or quality-improvement proposal."
       },
-      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "designStatus": "7 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y5-m1-sub3",
@@ -1850,6 +1880,12 @@
           "id": "mbbs-y5-m6-sub3",
           "title": "Data management",
           "topic": "mbbs-y5-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-depth-9",
+          "title": "Study designs",
+          "topic": "population-health",
           "reviewStatus": "draft"
         }
       ]
@@ -2006,7 +2042,7 @@
         "practical": "Branching teaching cases, handover exercises, evidence portfolio and interprofessional simulation concepts.",
         "assessment": "Mentor-reviewed capstone and supervised workplace assessments; MedRig cannot deliver or certify an internship."
       },
-      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "designStatus": "7 of 30 exact named syllabus topics have individual draft lessons. Further detail and independent validation remain pending.",
       "authoredIndividualLessons": [
         {
           "id": "mbbs-y6-m1-sub1",
@@ -2042,6 +2078,12 @@
           "id": "mbbs-y6-m6-sub2",
           "title": "Evidence appraisal",
           "topic": "mbbs-y6-m6",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-depth-10",
+          "title": "Documentation and reconciliation concepts",
+          "topic": "clinical-transition",
           "reviewStatus": "draft"
         }
       ]
