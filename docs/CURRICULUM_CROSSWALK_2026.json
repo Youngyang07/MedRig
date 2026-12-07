@@ -1250,7 +1250,45 @@
         "practical": "Microscopy schematics, cell injury cases, diagnostic probability and normalized pharmacology labs.",
         "assessment": "Mechanism-based written examination, integrated case and laboratory interpretation portfolio."
       },
-      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
+      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "authoredIndividualLessons": [
+        {
+          "id": "mbbs-y2-m1-sub5",
+          "title": "Neoplasia and molecular pathology",
+          "topic": "clinical-pathology",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y2-m2-sub2",
+          "title": "Renal and gastrointestinal pathology",
+          "topic": "mbbs-y2-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y2-m3-sub2",
+          "title": "Host defense",
+          "topic": "mbbs-y2-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y2-m4-sub1",
+          "title": "Receptors and signaling",
+          "topic": "pharmacology-basics",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y2-m5-sub1",
+          "title": "Autonomic and cardiovascular drug mechanisms",
+          "topic": "mbbs-y2-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y2-m6-sub1",
+          "title": "Hematology and clinical chemistry",
+          "topic": "mbbs-y2-m6",
+          "reviewStatus": "draft"
+        }
+      ]
     },
     {
       "subject": "mbbs",
@@ -1400,7 +1438,45 @@
         "practical": "Fictional clinical cases, physiology readouts, anatomy models and structured handover exercises.",
         "assessment": "Case-based exam and simulated station preparation; clinical examination must be assessed by qualified supervisors."
       },
-      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
+      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "authoredIndividualLessons": [
+        {
+          "id": "mbbs-y3-m1-sub3",
+          "title": "Clinical documentation",
+          "topic": "clinical-foundations",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y3-m2-sub1",
+          "title": "Cardiovascular and respiratory presentations",
+          "topic": "mbbs-y3-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y3-m3-sub5",
+          "title": "Fluid and pain physiology",
+          "topic": "mbbs-y3-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y3-m4-sub1",
+          "title": "Growth and development",
+          "topic": "mbbs-y3-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y3-m5-sub2",
+          "title": "Pregnancy adaptation",
+          "topic": "mbbs-y3-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y3-m6-sub1",
+          "title": "ECG and imaging principles",
+          "topic": "mbbs-y3-m6",
+          "reviewStatus": "draft"
+        }
+      ]
     },
     {
       "subject": "mbbs",
@@ -1550,7 +1626,45 @@
         "practical": "Multisystem fictional cases, 3D anatomy, histology and integrated physiological simulations.",
         "assessment": "Specialty case portfolio, image interpretation and supervised clinical performance assessments outside the platform."
       },
-      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
+      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "authoredIndividualLessons": [
+        {
+          "id": "mbbs-y4-m1-sub1",
+          "title": "Cardiology and pulmonology",
+          "topic": "clinical-medicine",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y4-m2-sub2",
+          "title": "Trauma and fracture principles",
+          "topic": "mbbs-y4-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y4-m3-sub1",
+          "title": "Maternal complications and neonatal adaptation",
+          "topic": "mbbs-y4-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y4-m4-sub2",
+          "title": "Stroke and seizure mechanisms",
+          "topic": "mbbs-y4-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y4-m5-sub1",
+          "title": "Ophthalmology",
+          "topic": "mbbs-y4-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y4-m6-sub4",
+          "title": "Anesthesia principles",
+          "topic": "mbbs-y4-m6",
+          "reviewStatus": "draft"
+        }
+      ]
     },
     {
       "subject": "mbbs",
@@ -1700,7 +1814,45 @@
         "practical": "Diagnostic probability, relative/absolute risk labs, fictional community datasets and evidence appraisal.",
         "assessment": "Critical appraisal, quantitative exam and mentor-reviewed research or quality-improvement proposal."
       },
-      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
+      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "authoredIndividualLessons": [
+        {
+          "id": "mbbs-y5-m1-sub3",
+          "title": "Screening and prevention",
+          "topic": "population-health",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y5-m2-sub2",
+          "title": "Confidence intervals",
+          "topic": "mbbs-y5-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y5-m3-sub2",
+          "title": "Chronic disease prevention",
+          "topic": "mbbs-y5-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y5-m4-sub2",
+          "title": "Health economics",
+          "topic": "mbbs-y5-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y5-m5-sub2",
+          "title": "Consent and capacity",
+          "topic": "mbbs-y5-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y5-m6-sub3",
+          "title": "Data management",
+          "topic": "mbbs-y5-m6",
+          "reviewStatus": "draft"
+        }
+      ]
     },
     {
       "subject": "mbbs",
@@ -1854,7 +2006,45 @@
         "practical": "Branching teaching cases, handover exercises, evidence portfolio and interprofessional simulation concepts.",
         "assessment": "Mentor-reviewed capstone and supervised workplace assessments; MedRig cannot deliver or certify an internship."
       },
-      "designStatus": "Six new original module-opening lessons per year. Partial coverage; detailed subtopic lessons and independent review pending."
+      "designStatus": "Six new individual syllabus-topic lessons per year; 24 of 30 listed topics per year still lack exact individual lesson mapping. Module-opening chapters retained. Independent review pending.",
+      "authoredIndividualLessons": [
+        {
+          "id": "mbbs-y6-m1-sub1",
+          "title": "Structured handover",
+          "topic": "clinical-transition",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y6-m2-sub1",
+          "title": "Multimorbidity",
+          "topic": "mbbs-y6-m2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y6-m3-sub2",
+          "title": "Shock and respiratory failure mechanisms",
+          "topic": "mbbs-y6-m3",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y6-m4-sub1",
+          "title": "Ethical dilemmas",
+          "topic": "mbbs-y6-m4",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y6-m5-sub3",
+          "title": "Discharge planning concepts",
+          "topic": "mbbs-y6-m5",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "mbbs-y6-m6-sub2",
+          "title": "Evidence appraisal",
+          "topic": "mbbs-y6-m6",
+          "reviewStatus": "draft"
+        }
+      ]
     },
     {
       "subject": "nursing",

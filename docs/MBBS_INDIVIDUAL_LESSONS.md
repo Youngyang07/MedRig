@@ -54,3 +54,59 @@ Year 1 now has 31 individually authored introductory chapters mapped exactly to 
 - Basic measurement and uncertainty — mbbs-y1-sub-29
 - Literature searching and study design — mbbs-y1-sub-30
 - Infection prevention and patient safety — mbbs-y1-sub-31
+
+## Years 2–6
+
+Added 30 additional original individual topic lessons, six in each year. This is partial individual topic coverage (6 of 30 for each later year) in addition to existing module overviews. Do not claim completeness or clinical validation. No new bespoke 3D models, animations or operational clinical protocols. Exact module and subtopic mappings checked in data generation. Background references consulted as public pages, not a full claim-by-claim audit:
+- NCBI Bookshelf, Understanding Cancer, NBK20362, NIH Curriculum Supplement Series (historical foundational material). https://www.ncbi.nlm.nih.gov/books/NBK20362/?report=classic
+- MSD Manual Professional Edition, Acute Kidney Injury, mechanism overview; accessed 2026-12-07. https://www.msdmanuals.com/professional/nephrology/acute-kidney-injury/acute-kidney-injury-aki
+- Microbiology (2016), chapter 18, adaptive immunity. https://openstax.org/books/microbiology/pages/18-1-overview-of-specific-adaptive-immunity
+- Pharmacology for Nurses (2024), section 2.2, exposure and response, foundational background. https://openstax.org/books/pharmacology/pages/2-2-pharmacokinetics-and-pharmacodynamics
+- MSD Manual Professional Edition, Evaluation of Anemia and Iron Deficiency Anemia, accessed 2026-12-07. https://www.msdmanuals.com/professional/hematology/anemias-caused-by-deficient-erythropoiesis/iron-deficiency-anemia
+- MSD Manual Professional Edition, Asthma, pathophysiology; accessed 2026-12-07. https://www.msdmanuals.com/professional/pulmonary-disorders/asthma-and-related-disorders/asthma
+- MSD Manual Professional Edition, Overview of Heart Failure, pathophysiology; accessed 2026-12-07. https://www.msdmanuals.com/professional/cardiovascular-disorders/heart-failure/overview-of-heart-failure
+- MSD Manual Professional Edition, Overview of Diabetes Mellitus, mechanisms; accessed 2026-12-07. https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-hypoglycemia/overview-of-diabetes-mellitus
+- MSD Manual Professional Edition, Ischemic Stroke, pathophysiology; accessed 2026-12-07. https://www.msdmanuals.com/professional/neurologic-disorders/stroke/ischemic-stroke
+- MSD Manual Professional Edition, Shock, pathophysiology; accessed 2026-12-07. https://www.msdmanuals.com/professional/critical-care-medicine/shock-and-fluid-resuscitation/shock
+- Anatomy and Physiology 2e (2022), human organ physiology; chapters 17–26, background reading. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-introduction
+- Anatomy and Physiology 2e (2022), tissue architecture and skeletal anatomy, chapters 4, 6. https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure
+- Anatomy and Physiology 2e (2022), nervous tissue and sensory physiology, chapters 12, 14. https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential
+- Anatomy and Physiology 2e (2022), reproductive and developmental physiology, chapters 27–28; textbook index consulted. https://openstax.org/books/anatomy-and-physiology-2e/pages/index
+- WHO Child Growth Standards, public standards and educational descriptions, accessed 2026-12-07. https://www.who.int/tools/child-growth-standards/
+- WHO Patient Safety Curriculum Guide: Multi-professional Edition (2011), educational framework. https://www.who.int/publications/i/item/9789241501958
+- CDC Field Epidemiology Manual, Collecting Data (2024) and chapters index. https://www.cdc.gov/field-epi-manual/php/chapters/collecting-data.html
+- WHO Primary health care fact sheet, accessed 2026-12-07. https://www.who.int/news-room/fact-sheets/detail/primary-health-care
+- WHO Social determinants of health fact sheet, 2025; accessed 2026-12-07. https://www.who.int/news-room/fact-sheets/detail/social-determinants-of-health
+- World Medical Association, Declaration of Helsinki (October 2024), human-participant research ethics. https://www.wma.net/policies-post/wma-declaration-of-helsinki/
+- WHO Medication safety in transitions of care (2019), WHO/UHC/SDS/2019.9. https://www.who.int/publications/i/item/WHO-UHC-SDS-2019.9
+
+- mbbs-y2-m1-sub5: Neoplasia and molecular pathology
+- mbbs-y2-m2-sub2: Renal and gastrointestinal pathology
+- mbbs-y2-m3-sub2: Host defense
+- mbbs-y2-m4-sub1: Receptors and signaling
+- mbbs-y2-m5-sub1: Autonomic and cardiovascular drug mechanisms
+- mbbs-y2-m6-sub1: Hematology and clinical chemistry
+- mbbs-y3-m1-sub3: Clinical documentation
+- mbbs-y3-m2-sub1: Cardiovascular and respiratory presentations
+- mbbs-y3-m3-sub5: Fluid and pain physiology
+- mbbs-y3-m4-sub1: Growth and development
+- mbbs-y3-m5-sub2: Pregnancy adaptation
+- mbbs-y3-m6-sub1: ECG and imaging principles
+- mbbs-y4-m1-sub1: Cardiology and pulmonology
+- mbbs-y4-m2-sub2: Trauma and fracture principles
+- mbbs-y4-m3-sub1: Maternal complications and neonatal adaptation
+- mbbs-y4-m4-sub2: Stroke and seizure mechanisms
+- mbbs-y4-m5-sub1: Ophthalmology
+- mbbs-y4-m6-sub4: Anesthesia principles
+- mbbs-y5-m1-sub3: Screening and prevention
+- mbbs-y5-m2-sub2: Confidence intervals
+- mbbs-y5-m3-sub2: Chronic disease prevention
+- mbbs-y5-m4-sub2: Health economics
+- mbbs-y5-m5-sub2: Consent and capacity
+- mbbs-y5-m6-sub3: Data management
+- mbbs-y6-m1-sub1: Structured handover
+- mbbs-y6-m2-sub1: Multimorbidity
+- mbbs-y6-m3-sub2: Shock and respiratory failure mechanisms
+- mbbs-y6-m4-sub1: Ethical dilemmas
+- mbbs-y6-m5-sub3: Discharge planning concepts
+- mbbs-y6-m6-sub2: Evidence appraisal
