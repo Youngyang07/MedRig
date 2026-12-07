@@ -13,6 +13,7 @@ import { CourseLesson } from "@/components/ui/CourseLesson";
 import { getSubject, getTopic } from "@/lib/content";
 import { type Subject } from "@/lib/content-types";
 import {COURSE_YEARS,yearLabel,yearForFragment,topicsForYear} from "@/lib/course-years";
+import {curriculumForYear} from "@/lib/curriculum-design";
 
 function subscribeToFragment(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -44,6 +45,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
   const year=yearForFragment(subject,fragment);
   const current=years.find(y=>y.year===year)!;
   const yearTopics=topicsForYear(subject,year);
+  const curriculum=curriculumForYear(subject.id,year);
   function selectYear(n:number){setQuery("");setSelection(null);const hash="#year-"+n;window.history.pushState(null,"",hash);window.dispatchEvent(new HashChangeEvent("hashchange"));}
   const linkedTopic = yearTopics.find((topic) => fragment === `#topic-${topic.id}`);
   const linkedEntry = linkedTopic?.entries[0] ?? yearTopics
@@ -66,20 +68,33 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
   const position=entries.findIndex(e=>e.id===selectedId);
   const search=query.trim().toLowerCase();
   function choose(id:string){const hash="#entry-"+encodeURIComponent(id);setSelection({fragment:hash,id});window.history.replaceState(null,"",hash);window.dispatchEvent(new HashChangeEvent("hashchange"));if(window.matchMedia("(max-width:1023px)").matches){window.requestAnimationFrame(()=>reading.current?.scrollIntoView({block:"start",behavior:"auto"}));}}
-  const visible=yearTopics.map(t=>({...t,entries:t.entries.filter(e=>!search||[t.name,e.name,e.summary].some(s=>s.toLowerCase().includes(search)))})).filter(t=>t.entries.length>0);
+  const visible=yearTopics.map(t=>({...t,entries:t.entries.filter(e=>!search||[t.name,e.name,e.summary,...(curriculum?.modules.filter(m=>m.topicIds.includes(t.id)).flatMap(m=>[m.title,...m.subtopics])??[])].some(s=>s.toLowerCase().includes(search)))})).filter(t=>t.entries.length>0);
   return (
     <div className="space-y-5">
       <section aria-label="Study year" className="space-y-3 rounded-2xl border p-4">
         <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">Select your study year</h2><span className="text-xs">{years.length}-year MedRig learning pathway</span></div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">{years.map(y=><button key={y.year} type="button" aria-pressed={year===y.year} onClick={()=>selectYear(y.year)} className={"rounded-xl border px-3 py-3 text-left "+(year===y.year?"border-teal-700 bg-teal-700 text-white":"hover:border-teal-600")}><span className="block font-semibold capitalize">{yearLabel(y.year)}</span><span className="block mt-1 text-xs">{topicsForYear(subject,y.year).reduce((n,t)=>n+t.entries.length,0)} lessons</span></button>)}</div>
-        <div className="rounded-lg bg-slate-100 p-3 dark:bg-slate-800"><p className="text-xs font-semibold uppercase tracking-wider">Year {year}</p><h3 className="mt-1 font-bold">{current.title}</h3><p className="mt-1 text-xs">MedRig study sequence · content coverage is growing; this does not represent an accredited degree timetable.</p></div>
+        <div className="rounded-lg bg-slate-100 p-3 dark:bg-slate-800"><p className="text-xs font-semibold uppercase tracking-wider">Year {year}</p><h3 className="mt-1 font-bold">{current.title}</h3><p className="mt-1 text-xs">Select a module to see required topics and currently available lessons. Coverage is partial; this is a study pathway, not an accredited degree timetable.</p></div>
+        {curriculum&&<details className="rounded-lg border p-3"><summary className="cursor-pointer font-semibold text-sm">Year {year} learning goals and assessment</summary><dl className="mt-3 space-y-3 text-sm"><div><dt className="font-semibold">Learning outcome</dt><dd>{curriculum.outcome}</dd></div><div><dt className="font-semibold">Practical learning design</dt><dd>{curriculum.practical}</dd></div><div><dt className="font-semibold">Proposed assessment</dt><dd>{curriculum.assessment}</dd></div></dl><p className="mt-2 text-xs">Practical and assessment targets may require further development and independent review.</p></details>}
         {current.related.length>0&&<div><p className="text-sm font-semibold">Related learning for this year</p><div className="mt-2 flex flex-wrap gap-2">{current.related.map(r=><Link key={r.href} href={r.href} className="rounded-lg border px-3 py-2 text-sm underline">{r.name}</Link>)}</div></div>}
       </section>
       <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
       {/* ------------------------------------------------------- contents */}
-      <aside aria-label="Course topics" className="space-y-4"><h2 className="text-lg font-bold">Year {year} topics</h2><div className="rounded-xl border p-3"><label className="text-sm font-semibold">Find a lesson<input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search this year" className="mt-2 w-full rounded-lg border bg-transparent p-2 text-sm"/></label><p className="mt-2 text-xs">{visible.reduce((n,t)=>n+t.entries.length,0)} of {entries.length} lessons</p></div>
-        {visible.length===0&&<p className="rounded-lg border p-3 text-sm">{entries.length?"No matching lessons. Try another search.":"Lessons for this year are in development."}</p>}
-        {visible.map((topic) => (
+      <aside aria-label="Course topics" className="space-y-4"><h2 className="text-lg font-bold">Year {year} topics</h2><div className="rounded-xl border p-3"><label className="text-sm font-semibold">Find topics or lessons<input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search topics and lessons" className="mt-2 w-full rounded-lg border bg-transparent p-2 text-sm"/></label><p className="mt-2 text-xs">{visible.reduce((n,t)=>n+t.entries.length,0)} of {entries.length} lessons</p></div>
+        {visible.length===0&&!curriculum?.modules.some(m=>[m.title,...m.subtopics].some(s=>s.toLowerCase().includes(search)))&&<p className="rounded-lg border p-3 text-sm">No matching topics or lessons.</p>}
+        {curriculum?.modules.map((m,index)=>{
+          const topics=visible.filter(t=>m.topicIds.includes(t.id));
+          const allTopics=yearTopics.filter(t=>m.topicIds.includes(t.id));
+          const count=allTopics.reduce((n,t)=>n+t.entries.length,0);
+          const match=!search||[m.title,...m.subtopics].some(s=>s.toLowerCase().includes(search))||topics.length>0;
+          if(!match)return null;
+          return <details key={year+":"+m.title} open={topics.some(t=>t.entries.some(e=>e.id===selectedId))||!!search} className="rounded-xl border p-3">
+            <summary className="cursor-pointer text-sm font-semibold">{index+1}. {m.title}<span className="ml-2 block text-xs font-normal text-slate-500 dark:text-slate-400">{count?count+" existing lessons · partial coverage":"Content in development"}</span></summary>
+            <div className="mt-3 space-y-2">
+              <p className="text-xs font-semibold">Required topics</p>
+              <ul className="space-y-1 pl-4 list-disc text-xs text-slate-600 dark:text-slate-400">{m.subtopics.map(s=><li key={s}>{s}</li>)}</ul>
+              {count>0&&<p className="mt-2 text-xs font-semibold">Available lessons</p>}
+              {topics.map((topic) => (
           <div key={topic.id} id={`topic-${topic.id}`} className="scroll-mt-20 rounded-xl border p-3">
             <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
               <span
@@ -109,6 +124,11 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
             </ul>
           </div>
         ))}
+
+            </div>
+          </details>
+        })}
+        {visible.filter(t=>!curriculum?.modules.some(m=>m.topicIds.includes(t.id))).map(t=><div key={t.id} className="rounded-lg border p-3"><h3 className="font-semibold">{t.name}</h3>{t.entries.map(e=><button key={e.id} className="block text-sm underline py-1" onClick={()=>choose(e.id)}>{e.name}</button>)}</div>)}
       </aside>
 
       {/* --------------------------------------------------------- reading */}
