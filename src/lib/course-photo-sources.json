@@ -1,0 +1,37 @@
+[
+  {
+    "subject": "nursing",
+    "url": "https://images.pexels.com/photos/6129677/pexels-photo-6129677.jpeg?auto=compress&w=1600",
+    "source": "https://www.pexels.com/photo/nurse-checking-the-dextrose-of-a-patient-6129677/",
+    "credit": "RDNE Stock project",
+    "license": "Pexels License"
+  },
+  {
+    "subject": "biotechnology",
+    "url": "https://images.pexels.com/photos/954583/pexels-photo-954583.jpeg?auto=compress&w=1600",
+    "source": "https://www.pexels.com/photo/person-putting-a-drop-on-test-tube-954583/",
+    "credit": "Martin Lopez",
+    "license": "Pexels License"
+  },
+  {
+    "subject": "microbiology",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/White_blood_cell_with_MRSA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:White_blood_cell_with_MRSA.jpg",
+    "credit": "NIH / NIAID",
+    "license": "Public domain (US federal government work); colorized SEM"
+  },
+  {
+    "subject": "pharmacology",
+    "url": "https://images.pexels.com/photos/6075006/pexels-photo-6075006.jpeg?auto=compress&w=1600",
+    "source": "https://www.pexels.com/photo/glass-tubes-with-different-capsules-and-pills-in-hand-6075006/",
+    "credit": "Alena Shekhovtcova",
+    "license": "Pexels License"
+  },
+  {
+    "subject": "pharmacy",
+    "url": "https://images.pexels.com/photos/8657287/pexels-photo-8657287.jpeg?auto=compress&w=1600",
+    "source": "https://www.pexels.com/photo/pharmacists-in-a-pharmacy-8657287/",
+    "credit": "cottonbro studio",
+    "license": "Pexels License"
+  }
+]

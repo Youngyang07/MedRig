@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import {COURSE_COVERS} from "@/lib/course-covers";
+import {CourseCover} from "@/components/ui/CourseCover";
 
 import { SUBJECTS } from "@/lib/content";
 
@@ -32,7 +31,7 @@ export default function SubjectsPage() {
                 href={`/subjects/${subject.id}`}
                 className="flex h-full flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
               >
-                <Image src={COURSE_COVERS[subject.id]} alt="" width={720} height={330} unoptimized className="h-32 w-full rounded-lg object-cover sm:h-36"/>
+                <CourseCover subject={subject.id} className="h-32 w-full rounded-lg sm:h-36"/>
                 <div className="flex items-center gap-2">
                   <span
                     aria-hidden
