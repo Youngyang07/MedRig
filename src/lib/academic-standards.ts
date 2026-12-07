@@ -601,6 +601,66 @@ export const BENCHMARKS=[
     "version": "CDP2023 curriculum download listed; later edition not confirmed",
     "checkedOn": "2026-12-07",
     "reviewScope": "Official public HTML page or catalogue listing reviewed; no individual linked PDF audit, no formal validation"
+  },
+  {
+    "id": "kgumsb-programmes",
+    "name": "Khesar Gyalpo University of Medical Sciences of Bhutan (KGUMSB)",
+    "country": "Bhutan",
+    "programme": "Programmes Offered",
+    "role": "National curriculum scope benchmark",
+    "scope": "Official programme list: MBBS five years; BSc Nursing and Midwifery four years; Diploma in Pharmacy three years; in-service Bachelor in Medical Laboratory Science and Bachelor in Public Health two years each. MedRig durations are study pathways, not equivalent qualifications.",
+    "url": "https://www.kgumsb.edu.bt/?page_id=20225",
+    "version": "Current public programme listing; revision date not stated",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+  },
+  {
+    "id": "kgumsb-mbbs",
+    "name": "KGUMSB Faculty of Undergraduate Medicine",
+    "country": "Bhutan",
+    "programme": "Integrated MBBS curriculum and faculty milestones",
+    "role": "National medical education benchmark",
+    "scope": "Integrated curriculum approved February 2024; orientation description includes ethics, communication, Bhutanese values and local health system. Full module-by-module syllabus and any separate internship requirements not verified.",
+    "url": "https://www.fougm.edu.bt/?page_id=60",
+    "version": "February 2024 curriculum approval; public milestone page",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+  },
+  {
+    "id": "kgumsb-fnph",
+    "name": "KGUMSB Faculty of Nursing and Public Health",
+    "country": "Bhutan",
+    "programme": "Nursing, public health and allied health education",
+    "role": "National nursing and allied health scope benchmark",
+    "scope": "Constituent faculty describes diploma, bachelor and specialty certificate programmes; use for local context and programme-level scope, not evidence of detailed course equivalence.",
+    "url": "https://www.kgumsb.edu.bt/?page_id=20684",
+    "version": "Current public faculty description; revision date not stated",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+  },
+  {
+    "id": "kgumsb-module-qa",
+    "name": "KGUMSB Academic Affairs",
+    "country": "Bhutan",
+    "programme": "Notification on curriculum module requirements",
+    "role": "National academic quality benchmark",
+    "scope": "Prescribed curriculum module requirements must be fulfilled before examinations at constituent faculties and affiliated institutes. Inform MedRig's future prerequisite and assessment design without claiming institutional compliance.",
+    "url": "https://www.kgumsb.edu.bt/?p=242496",
+    "version": "30 June 2026 notification",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+  },
+  {
+    "id": "kgumsb-admissions",
+    "name": "KGUMSB Admissions",
+    "country": "Bhutan",
+    "programme": "Admission criteria for July 2026 and July 2027",
+    "role": "National programme availability context",
+    "scope": "Current intake context; admission criteria do not establish detailed curriculum coverage or authorization of MedRig.",
+    "url": "https://www.kgumsb.edu.bt/?page_id=21156",
+    "version": "July 2026 and July 2027 intake",
+    "checkedOn": "2026-12-07",
+    "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
   }
 ];
 export interface CourseOutcome {id:string;level:string;objective:string;evidence:string;href:string|null;status:string}

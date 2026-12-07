@@ -604,6 +604,66 @@
       "version": "CDP2023 curriculum download listed; later edition not confirmed",
       "checkedOn": "2026-12-07",
       "reviewScope": "Official public HTML page or catalogue listing reviewed; no individual linked PDF audit, no formal validation"
+    },
+    {
+      "id": "kgumsb-programmes",
+      "name": "Khesar Gyalpo University of Medical Sciences of Bhutan (KGUMSB)",
+      "country": "Bhutan",
+      "programme": "Programmes Offered",
+      "role": "National curriculum scope benchmark",
+      "scope": "Official programme list: MBBS five years; BSc Nursing and Midwifery four years; Diploma in Pharmacy three years; in-service Bachelor in Medical Laboratory Science and Bachelor in Public Health two years each. MedRig durations are study pathways, not equivalent qualifications.",
+      "url": "https://www.kgumsb.edu.bt/?page_id=20225",
+      "version": "Current public programme listing; revision date not stated",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+    },
+    {
+      "id": "kgumsb-mbbs",
+      "name": "KGUMSB Faculty of Undergraduate Medicine",
+      "country": "Bhutan",
+      "programme": "Integrated MBBS curriculum and faculty milestones",
+      "role": "National medical education benchmark",
+      "scope": "Integrated curriculum approved February 2024; orientation description includes ethics, communication, Bhutanese values and local health system. Full module-by-module syllabus and any separate internship requirements not verified.",
+      "url": "https://www.fougm.edu.bt/?page_id=60",
+      "version": "February 2024 curriculum approval; public milestone page",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+    },
+    {
+      "id": "kgumsb-fnph",
+      "name": "KGUMSB Faculty of Nursing and Public Health",
+      "country": "Bhutan",
+      "programme": "Nursing, public health and allied health education",
+      "role": "National nursing and allied health scope benchmark",
+      "scope": "Constituent faculty describes diploma, bachelor and specialty certificate programmes; use for local context and programme-level scope, not evidence of detailed course equivalence.",
+      "url": "https://www.kgumsb.edu.bt/?page_id=20684",
+      "version": "Current public faculty description; revision date not stated",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+    },
+    {
+      "id": "kgumsb-module-qa",
+      "name": "KGUMSB Academic Affairs",
+      "country": "Bhutan",
+      "programme": "Notification on curriculum module requirements",
+      "role": "National academic quality benchmark",
+      "scope": "Prescribed curriculum module requirements must be fulfilled before examinations at constituent faculties and affiliated institutes. Inform MedRig's future prerequisite and assessment design without claiming institutional compliance.",
+      "url": "https://www.kgumsb.edu.bt/?p=242496",
+      "version": "30 June 2026 notification",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
+    },
+    {
+      "id": "kgumsb-admissions",
+      "name": "KGUMSB Admissions",
+      "country": "Bhutan",
+      "programme": "Admission criteria for July 2026 and July 2027",
+      "role": "National programme availability context",
+      "scope": "Current intake context; admission criteria do not establish detailed curriculum coverage or authorization of MedRig.",
+      "url": "https://www.kgumsb.edu.bt/?page_id=21156",
+      "version": "July 2026 and July 2027 intake",
+      "checkedOn": "2026-12-07",
+      "reviewScope": "Official public HTML source verified; detailed curriculum documents not audited; no formal evaluation"
     }
   ],
   "crosswalk": [
@@ -654,7 +714,10 @@
         "zhejiang",
         "sjtu",
         "science-tokyo",
-        "yonsei"
+        "yonsei",
+        "kgumsb-programmes",
+        "kgumsb-mbbs",
+        "kgumsb-module-qa"
       ],
       "outcome": "Explain anatomical, cellular and biochemical foundations in a mechanistic case.",
       "proposedAssessment": "Annotated structure-function and homeostasis explanation",
@@ -662,7 +725,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Scientific and quantitative foundations; early communication and person-centered care",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Connect science foundations with local health-system context and professional ethics.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "mbbs",
@@ -708,7 +773,10 @@
         "zhejiang",
         "sjtu",
         "science-tokyo",
-        "yonsei"
+        "yonsei",
+        "kgumsb-programmes",
+        "kgumsb-mbbs",
+        "kgumsb-module-qa"
       ],
       "outcome": "Analyze general pathology, host defense and drug mechanisms.",
       "proposedAssessment": "Mechanism-based pathology and pharmacology case",
@@ -716,7 +784,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Integrated organ-system pathology, pharmacology and genetic variability",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Relate disease mechanisms to local healthcare context without claiming local guideline validation.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "mbbs",
@@ -761,7 +831,10 @@
         "zhejiang",
         "sjtu",
         "science-tokyo",
-        "yonsei"
+        "yonsei",
+        "kgumsb-programmes",
+        "kgumsb-mbbs",
+        "kgumsb-module-qa"
       ],
       "outcome": "Demonstrate structured clinical reasoning in a fictional encounter.",
       "proposedAssessment": "Case-based history and examination reasoning; supervised OSCE required separately",
@@ -769,7 +842,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Clinical reasoning, skills, interprofessional communication and safe fictional cases",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Develop communication and clinical reasoning; supervised skills assessed separately.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "mbbs",
@@ -814,7 +889,10 @@
         "zhejiang",
         "sjtu",
         "science-tokyo",
-        "yonsei"
+        "yonsei",
+        "kgumsb-programmes",
+        "kgumsb-mbbs",
+        "kgumsb-module-qa"
       ],
       "outcome": "Integrate biomedical mechanisms with presentations across specialties.",
       "proposedAssessment": "Comparative fictional clinical case portfolio",
@@ -822,7 +900,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Complete clinical specialties; actual supervised practice is separate",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Integrate clinical specialties and patient-centered care; verify local clinical requirements.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "mbbs",
@@ -867,7 +947,10 @@
         "zhejiang",
         "sjtu",
         "science-tokyo",
-        "yonsei"
+        "yonsei",
+        "kgumsb-programmes",
+        "kgumsb-mbbs",
+        "kgumsb-module-qa"
       ],
       "outcome": "Evaluate study design, disease burden and preventive strategies.",
       "proposedAssessment": "Critical appraisal with effect-size and uncertainty calculations",
@@ -875,7 +958,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Population risk, prevention, evidence appraisal and quality improvement",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Add Bhutan health-system context, prevention and population health using verified national sources.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "mbbs",
@@ -924,7 +1009,10 @@
         "zhejiang",
         "sjtu",
         "science-tokyo",
-        "yonsei"
+        "yonsei",
+        "kgumsb-programmes",
+        "kgumsb-mbbs",
+        "kgumsb-module-qa"
       ],
       "outcome": "Construct a safe fictional handover and identify limits of competence.",
       "proposedAssessment": "Faculty-scored portfolio and supervised workplace observation required",
@@ -932,7 +1020,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Clinical transition, professionalism and longitudinal supervised competency evidence",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Professional transition and safe handover; no equivalence to local internship or professional registration.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "nursing",
@@ -950,7 +1040,10 @@
         "jipmer",
         "cmc",
         "nus-med",
-        "nus-ipe"
+        "nus-ipe",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Explain person-centered assessment and infection prevention.",
       "proposedAssessment": "Structured observation and escalation scenario",
@@ -958,7 +1051,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Person-centered assessment and basic safety",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Patient-centered nursing and local care context.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "nursing",
@@ -977,7 +1072,10 @@
         "jipmer",
         "cmc",
         "nus-med",
-        "nus-ipe"
+        "nus-ipe",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Analyze fictional adult health cases and medication discrepancies.",
       "proposedAssessment": "Case-based care reasoning and medication safety assessment",
@@ -985,7 +1083,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Adult health, medications and interprofessional care",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Adult health, medication safety and supervised competency requirements.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "nursing",
@@ -1003,7 +1103,10 @@
         "jipmer",
         "cmc",
         "nus-med",
-        "nus-ipe"
+        "nus-ipe",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Compare maternal, newborn and child health needs.",
       "proposedAssessment": "Developmental and maternal-newborn fictional case",
@@ -1011,7 +1114,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Maternal/newborn, child and mental health coverage",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Maternal and newborn health and midwifery concepts; no midwifery credential claim.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "nursing",
@@ -1029,7 +1134,10 @@
         "jipmer",
         "cmc",
         "nus-med",
-        "nus-ipe"
+        "nus-ipe",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Evaluate community needs and construct an evidence-informed improvement proposal.",
       "proposedAssessment": "Rubric-scored community health and quality-improvement project",
@@ -1037,7 +1145,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Community health, quality improvement and leadership",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Community health, local healthcare context, professional communication and supervised practice.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "anatomy",
@@ -1059,7 +1169,8 @@
         "pirogov",
         "peking",
         "jipmer",
-        "zhejiang"
+        "zhejiang",
+        "kgumsb-mbbs"
       ],
       "outcome": "Identify structures and explain tissue organization and movement.",
       "proposedAssessment": "Labelled atlas and tissue comparison",
@@ -1090,7 +1201,8 @@
         "pirogov",
         "peking",
         "jipmer",
-        "zhejiang"
+        "zhejiang",
+        "kgumsb-mbbs"
       ],
       "outcome": "Explain circulation, ventilation, digestion and renal transport.",
       "proposedAssessment": "Comparative physiological mechanism analysis",
@@ -1122,7 +1234,8 @@
         "pirogov",
         "peking",
         "jipmer",
-        "zhejiang"
+        "zhejiang",
+        "kgumsb-mbbs"
       ],
       "outcome": "Analyze neural, endocrine, immune and reproductive regulation.",
       "proposedAssessment": "Integrated system map and structure-function questions",
@@ -1159,7 +1272,8 @@
         "pirogov",
         "peking",
         "jipmer",
-        "zhejiang"
+        "zhejiang",
+        "kgumsb-mbbs"
       ],
       "outcome": "Construct and justify an integrated physiological model.",
       "proposedAssessment": "Rubric-scored integrative diagram or research appraisal",
@@ -1188,7 +1302,8 @@
         "ucsd",
         "iisc",
         "iisc-foundations",
-        "nus-pharm"
+        "nus-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Explain biomolecular structure, enzyme catalysis and cofactor roles.",
       "proposedAssessment": "Molecular structure annotation and kinetics problems",
@@ -1216,7 +1331,8 @@
         "ucsd",
         "iisc",
         "iisc-foundations",
-        "nus-pharm"
+        "nus-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Analyze metabolic flux and energetic coupling.",
       "proposedAssessment": "Quantitative pathway and regulation comparison",
@@ -1244,7 +1360,8 @@
         "ucsd",
         "iisc",
         "iisc-foundations",
-        "nus-pharm"
+        "nus-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Explain nitrogen and nucleotide turnover and regulatory connections.",
       "proposedAssessment": "Integrated pathway calculations and mechanistic case",
@@ -1271,7 +1388,8 @@
         "ucsd",
         "iisc",
         "iisc-foundations",
-        "nus-pharm"
+        "nus-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Evaluate biochemical evidence and construct an integrated metabolic explanation.",
       "proposedAssessment": "Research appraisal and synthetic data capstone",
@@ -1512,7 +1630,8 @@
         "iisc",
         "jhu-systems",
         "pirogov",
-        "jipmer"
+        "jipmer",
+        "kgumsb-fnph"
       ],
       "outcome": "Compare major microbial structures and cellular functions.",
       "proposedAssessment": "Labelled comparison and structure-function interpretation",
@@ -1541,7 +1660,8 @@
         "iisc",
         "jhu-systems",
         "pirogov",
-        "jipmer"
+        "jipmer",
+        "kgumsb-fnph"
       ],
       "outcome": "Distinguish viral, fungal and parasitic biological features.",
       "proposedAssessment": "Conceptual comparison with evidence limitations",
@@ -1568,7 +1688,8 @@
         "iisc",
         "jhu-systems",
         "pirogov",
-        "jipmer"
+        "jipmer",
+        "kgumsb-fnph"
       ],
       "outcome": "Analyze the interaction between host defenses and microbial presence.",
       "proposedAssessment": "Immune mechanism case and conceptual model",
@@ -1596,7 +1717,8 @@
         "iisc",
         "jhu-systems",
         "pirogov",
-        "jipmer"
+        "jipmer",
+        "kgumsb-fnph"
       ],
       "outcome": "Evaluate diagnostic data and uncertainty without diagnosing a patient.",
       "proposedAssessment": "Synthetic diagnostic-probability analysis and capstone",
@@ -1624,7 +1746,8 @@
         "jhu-systems",
         "pirogov",
         "nus-pharm",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Calculate normalized pharmacokinetic and pharmacodynamic quantities.",
       "proposedAssessment": "Normalized receptor and elimination model interpretation",
@@ -1653,7 +1776,8 @@
         "jhu-systems",
         "pirogov",
         "nus-pharm",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Analyze system-specific drug mechanisms and evidence limitations.",
       "proposedAssessment": "Conceptual mechanism comparison",
@@ -1683,7 +1807,8 @@
         "jhu-systems",
         "pirogov",
         "nus-pharm",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Compare organ-system drug effects and antimicrobial principles.",
       "proposedAssessment": "Fictional mechanism-based cases",
@@ -1710,7 +1835,8 @@
         "jhu-systems",
         "pirogov",
         "nus-pharm",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-mbbs"
       ],
       "outcome": "Evaluate pharmacology evidence and distinguish toxicity from efficacy.",
       "proposedAssessment": "Evidence appraisal and nonclinical synthetic data capstone",
@@ -1737,7 +1863,10 @@
         "mit-be",
         "nus-pharm",
         "nus-ipe",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Explain dosage form and material properties.",
       "proposedAssessment": "Conceptual formulation-quality comparison",
@@ -1745,7 +1874,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Pharmaceutical and biomedical foundations",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Compare foundational pharmacy scope with locally offered diploma; not equivalent to a four-year qualification.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "pharmacy",
@@ -1764,7 +1895,10 @@
         "mit-be",
         "nus-pharm",
         "nus-ipe",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Analyze synthetic quality and biopharmaceutic measurements.",
       "proposedAssessment": "Accuracy/precision and release-model data labs",
@@ -1772,7 +1906,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Systems science and analytical methods",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Develop analytical and pharmaceutical science depth; local detailed syllabus unverified.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "pharmacy",
@@ -1790,7 +1926,10 @@
         "mit-be",
         "nus-pharm",
         "nus-ipe",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Compare pharmaceutical quality systems and professional responsibilities.",
       "proposedAssessment": "Fictional quality and hospital workflow analysis",
@@ -1798,7 +1937,9 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Quality systems, research and interprofessional learning",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Contextualize pharmacy service and quality concepts.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     },
     {
       "subject": "pharmacy",
@@ -1817,7 +1958,10 @@
         "mit-be",
         "nus-pharm",
         "nus-ipe",
-        "tsinghua-pharm"
+        "tsinghua-pharm",
+        "kgumsb-programmes",
+        "kgumsb-fnph",
+        "kgumsb-module-qa"
       ],
       "outcome": "Evaluate medication information and construct a safety-focused fictional review.",
       "proposedAssessment": "Rubric-scored medication reconciliation and quality capstone",
@@ -1825,9 +1969,24 @@
       "coverageStatus": "partial; topic-level comparison only",
       "assessmentStatus": "development and independent review required",
       "internationalExpansionPriority": "Medication safety, professional practice and supervised experiential learning",
-      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment"
+      "expandedBenchmarkStatus": "Programme-level contextual mapping; not individual competency alignment",
+      "bhutanContextPriority": "Medication safety, professional responsibilities and local regulation; verify authoritative local requirements.",
+      "bhutanAlignmentStatus": "Programme-level context only; module and professional requirements not audited"
     }
   ],
   "additionalInstitutionGroups": 19,
-  "expandedOn": "2026-12-07"
+  "expandedOn": "2026-12-07",
+  "bhutanBenchmark": {
+    "institution": "KGUMSB",
+    "verifiedOn": "2026-12-07",
+    "officialProgrammeDurations": {
+      "mbbs": 5,
+      "nursingAndMidwifery": 4,
+      "diplomaPharmacy": 3,
+      "inServiceMedicalLaboratoryScience": 2,
+      "inServicePublicHealth": 2
+    },
+    "medrigPathwaysUnchanged": true,
+    "fullSyllabusVerified": false
+  }
 }
