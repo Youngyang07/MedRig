@@ -7,7 +7,7 @@ import { DashboardIcon as Icon } from "./DashboardIcon";
 
 const destinations = [
   ["Dashboard", "/dashboard", "home"], ["3D Anatomy", "/models", "cube"],
-  ["Simulations", "/physiology", "screen"], ["Library", "/subjects", "book"],
+  ["Simulation Studio", "/simulations", "screen"], ["Learning Journeys", "/journeys", "book"], ["Library", "/subjects", "book"],
   ["Assessments", "/quiz", "cap"], ["My Learning", "/study", "book"],
   ["Progress", "/dashboard#dashboard-progress-section", "chart"],
 ] as const;

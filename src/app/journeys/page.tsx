@@ -1,0 +1,2 @@
+import {JourneyCards} from "@/components/ui/JourneyCards";
+export default function JourneysPage(){return <main className="mx-auto max-w-6xl space-y-6 p-5"><header><p className="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300">MedRig learning journeys</p><h1 className="mt-2 text-3xl font-bold">Connect science to practice.</h1><p className="mt-2 max-w-2xl text-sm">Explore, understand, simulate, apply and master. Mark each activity complete yourself; progress is saved on this browser, not an account.</p></header><JourneyCards/></main>;}

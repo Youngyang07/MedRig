@@ -1,5 +1,7 @@
 "use client";
 
+import { JourneyCards } from "@/components/ui/JourneyCards";
+import { SIMULATION_REGISTRY, simulationHref } from "@/lib/simulation-registry";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
@@ -11,9 +13,6 @@ import { DashboardIcon as Icon } from "./dashboard/DashboardIcon";
 import { lessonUrl, organUrl, type ReferenceCatalogue } from "@/lib/reference-types";
 import { useLevel } from "@/components/ui/useLevel";
 import { ALL_TOPICS, SUBJECTS, getSubject, getTopic, searchEntries } from "@/lib/content";
-import { MICRO_LABS } from "@/lib/microbiology-labs";
-import { BIOCHEMISTRY_LABS } from "@/lib/biochemistry-labs";
-import { GENETICS_LABS } from "@/lib/genetics-labs";
 import { PHYSIOLOGY_MODULES } from "@/lib/content/physiology";
 import { getNow, getServerNow, subscribeClock } from "@/lib/study/clock";
 import { getServerSnapshot, getSnapshot, subscribe } from "@/lib/study/store";
@@ -48,12 +47,7 @@ function findResults(query: string, catalogue: ReferenceCatalogue) {
       label: topic.name, detail: getSubject(topic.subject)?.name ?? "Topic",
       href: `/subjects/${topic.subject}#topic-${topic.id}`,
     })),
-    ...MICRO_LABS.filter(lab=>matches(lab.name,lab.description,"microbiology simulation")).map(lab=>({label:lab.name,detail:"Microbiology 3D simulation",href:`/subjects/microbiology#entry-${lab.id}`})),
-    ...BIOCHEMISTRY_LABS.filter(lab=>matches(lab.name,lab.description,"biochemistry simulation")).map(lab=>({label:lab.name,detail:"Biochemistry simulation",href:`/subjects/biochemistry#entry-${lab.id}`})),
-    ...GENETICS_LABS.filter(lab=>matches(lab.name,lab.description,"genetics simulation")).map(lab=>({label:lab.name,detail:"Genetics simulation",href:`/subjects/genetics#topic-${lab.topic}`})),
-    ...PHYSIOLOGY_MODULES.filter((module) => matches(module.name, module.tagline, "simulation")).map((module) => ({
-      label: module.name, detail: "Simulation", href: `/physiology/${module.id}`,
-    })),
+    ...SIMULATION_REGISTRY.filter(l=>matches(l.name,l.description,l.subject,"simulation")).map(l=>({label:l.name,detail:l.subject+" · "+l.format,href:simulationHref(l)})),
     ...(matches(explorer.label, explorer.detail, "model atlas") ? [explorer] : []),
     ...catalogue.organs.filter(organ => matches(organ.name, organ.id, organ.system)).map(organ => ({
       label: organ.name, detail: "3D model · " + organ.sex, href: organUrl(organ),
@@ -121,12 +115,11 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
         </section>
       ) : (
         <>
-          <h1 className="student-greeting">Welcome to MedRig</h1>
-          <p className="student-tagline">Explore. Visualize. Simulate. Learn.</p>
+          <section className="medrig-welcome" aria-labelledby="medrig-welcome-title"><div><p className="medrig-eyebrow">YOUR MEDICAL LEARNING WORKSPACE</p><h1 id="medrig-welcome-title">Discover science.<br/>Understand life.</h1><p>Explore the human body, investigate molecular mechanisms and connect science to clinical practice.</p><div className="medrig-actions"><Link href="/simulations">Open Simulation Studio →</Link><Link href="/journeys">Start a learning journey</Link></div></div><div className="medrig-orbit" aria-hidden="true"><span/><span/><span/><Icon name="pulse" size={76}/></div></section><div className="medrig-cycle" aria-label="MedRig learning method">{["Explore","Understand","Simulate","Apply","Master"].map((stage,i)=><span key={stage}><b>{String(i+1).padStart(2,"0")}</b>{stage}</span>)}</div>
           <dl className="student-stats" aria-label="Study activity">
             <div><span className="stat-icon"><Icon name="cap" size={35}/></span><div><dt>Courses</dt><dd>{SUBJECTS.length}</dd></div></div>
             <div><span className="stat-icon"><Icon name="cube" size={34}/></span><div><dt>3D Models</dt><dd>{catalogue.organs.length}</dd></div></div>
-            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{PHYSIOLOGY_MODULES.length + GENETICS_LABS.length + BIOCHEMISTRY_LABS.length + MICRO_LABS.length}</dd></div></div>
+            <div><span className="stat-icon"><Icon name="screen" size={34}/></span><div><dt>Simulations</dt><dd>{SIMULATION_REGISTRY.length}</dd></div></div>
             <div><span className="stat-icon"><Icon name="chart" size={35}/></span><div><dt>Progress</dt><dd>{percent}% <progress value={percent} max={100} aria-label="Course cards reviewed"/></dd></div></div>
           </dl>
           <section id="dashboard-disciplines" aria-labelledby="dashboard-disciplines-heading">
@@ -153,6 +146,7 @@ export function Dashboard({ catalogue }: { catalogue: ReferenceCatalogue }) {
               <a href={catalogue.organs.length ? "/anatomy/index.html?body=male&organ=heart" : "/explore"} className="student-explore">Explore now <Icon name="arrow" size={19}/></a>
             </div>
           </section>
+          <section aria-labelledby="medrig-journeys"><h2 id="medrig-journeys" className="dashboard-section-title">Connected learning journeys</h2><JourneyCards compact/><Link href="/journeys" className="mt-3 inline-block font-semibold text-teal-700 dark:text-teal-300">Explore all journeys →</Link></section>
           <CourseCards data={data} level={level} now={now} />
           <section id="dashboard-progress-section" aria-labelledby="dashboard-progress">
             <h2 id="dashboard-progress" className="font-display mb-3 text-3xl">Your progress</h2>

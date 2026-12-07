@@ -19,7 +19,7 @@ export default function PhysiologyPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <div className="mb-5">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+        <Link href="/simulations" className="mb-3 inline-block font-semibold text-teal-700 dark:text-teal-300">Open searchable Simulation Studio →</Link><h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
           Simulations
         </h1>
         <p className="mt-0.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
