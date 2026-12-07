@@ -200,7 +200,87 @@ export const CLINICAL_CASES:ClinicalCase[]=[
         "explanation": "Laboratory patterns are not diagnoses or stage determinations."
       }
     ]
+  },
+  {
+    "id": "clinical-jaundice",
+    "title": "Case · Jaundice and competing mechanisms",
+    "intro": "A fictional presentation illustrates how a symptom and different laboratory measurements relate to bilirubin handling.",
+    "stages": [
+      {
+        "finding": "Yellow sclerae are reported. No laboratory results or prior history are provided.",
+        "question": "Which conclusion is supported?",
+        "options": [
+          "Bile duct obstruction is established.",
+          "Bilirubin-related mechanisms warrant consideration; cause remains uncertain.",
+          "Liver synthetic failure is established."
+        ],
+        "answer": 1,
+        "explanation": "The observation alone cannot distinguish increased bilirubin production, hepatic processing or bile-flow abnormalities."
+      },
+      {
+        "finding": "A synthetic laboratory panel contains elevated bilirubin but does not supply fractions or other markers.",
+        "question": "What would clarify the mechanism?",
+        "options": [
+          "Treat all bilirubin-related disorders as identical.",
+          "Assume every liver function is normal.",
+          "Compare bilirubin fractions, associated measurements and clinical context."
+        ],
+        "answer": 2,
+        "explanation": "Different measurements address different physiological processes. No single result establishes the mechanism."
+      },
+      {
+        "finding": "A second fictional panel shows abnormal aminotransferase activity.",
+        "question": "Does this directly measure every hepatic function?",
+        "options": [
+          "No, injury and functional measures are distinct.",
+          "Yes, it measures all hepatic functions.",
+          "It proves a specific treatment is appropriate."
+        ],
+        "answer": 0,
+        "explanation": "An injury marker cannot alone determine synthetic, excretory or metabolic capacity."
+      }
+    ]
+  },
+  {
+    "id": "clinical-healing",
+    "title": "Case · Tissue repair and functional recovery",
+    "intro": "Compare simulated stages of repair, without evaluating an actual wound.",
+    "stages": [
+      {
+        "finding": "A conceptual tissue diagram shows a clot at an injury site.",
+        "question": "Which process is illustrated?",
+        "options": [
+          "Hemostasis",
+          "Complete remodeling",
+          "Nerve conduction"
+        ],
+        "answer": 0,
+        "explanation": "Platelet and coagulation activity contribute to hemostasis after injury."
+      },
+      {
+        "finding": "A later diagram shows epithelial coverage with disorganized underlying matrix.",
+        "question": "What conclusion follows?",
+        "options": [
+          "All mechanical function is restored.",
+          "Surface repair can precede complete matrix remodeling.",
+          "Infection is confirmed."
+        ],
+        "answer": 1,
+        "explanation": "Surface continuity and deeper tissue strength are distinct."
+      },
+      {
+        "finding": "A fictional follow-up includes no functional measurements or clinical assessment.",
+        "question": "What remains unknown?",
+        "options": [
+          "Nothing, the diagram proves recovery.",
+          "The cause of all future symptoms is established.",
+          "The extent of functional recovery and possible complications."
+        ],
+        "answer": 2,
+        "explanation": "A schematic cannot establish individual healing quality or clinical outcome."
+      }
+    ]
   }
 ];
-export const CASE_FOR_LESSON:Record<string,string>={"mbbs-y1-sub-13":"oxygen-content-case","mbbs-depth-2":"oxygen-content-case","mbbs-y6-m3-sub2":"oxygen-content-case","mbbs-depth-8":"oxygen-content-case","mbbs-y5-m1-sub3":"screening-evidence-case","mbbs-depth-6":"screening-evidence-case","mbbs-y6-m1-sub1":"handover-case","mbbs-depth-10":"handover-case","mbbs-core-y2-m1-s3":"edema-case","mbbs-core-y2-m2-s3":"liver-lab-case"};
+export const CASE_FOR_LESSON:Record<string,string>={"mbbs-y1-sub-13":"oxygen-content-case","mbbs-depth-2":"oxygen-content-case","mbbs-y6-m3-sub2":"oxygen-content-case","mbbs-depth-8":"oxygen-content-case","mbbs-y5-m1-sub3":"screening-evidence-case","mbbs-depth-6":"screening-evidence-case","mbbs-y6-m1-sub1":"handover-case","mbbs-depth-10":"handover-case","mbbs-core-y2-m1-s3":"edema-case","mbbs-core-y2-m2-s3":"liver-lab-case","mbbs-clin-y3-m2-s2":"clinical-jaundice","mbbs-clin-y4-m1-s3":"clinical-jaundice","mbbs-clin-y3-m3-s2":"clinical-healing","mbbs-clin-y4-m2-s4":"clinical-healing"};
 export function clinicalCaseForLesson(id:string){return CLINICAL_CASES.find(c=>c.id===CASE_FOR_LESSON[id])}
