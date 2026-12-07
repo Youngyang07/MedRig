@@ -717,7 +717,7 @@ export function addChapters(subject:Subject):Subject{
  const chapters=CHAPTERS.filter(c=>c.subject===subject.id);
  const existing=subject.topics.map(t=>({...t,entries:[...t.entries,...chapters.filter(c=>c.topic===t.id).map(toEntry)]}));
  const newIds=[...new Set(chapters.filter(c=>!existing.some(t=>t.id===c.topic)).map(c=>c.topic))];
- const additions:Topic[]=newIds.map(id=>({id,subject:subject.id,name:NEW_TOPICS[id]??id,color:subject.color,tagline:"University study chapter",overview:{school:chapters.find(c=>c.topic===id)!.objective,mbbs:chapters.find(c=>c.topic===id)!.foundations},entries:chapters.filter(c=>c.topic===id).map(toEntry)}));
+ const additions:Topic[]=newIds.map(id=>({id,subject:subject.id,name:NEW_TOPICS[id]??id,color:subject.color,tagline:"Scientific concepts, mechanisms and applications",overview:{school:chapters.find(c=>c.topic===id)!.objective,mbbs:chapters.find(c=>c.topic===id)!.foundations},entries:chapters.filter(c=>c.topic===id).map(toEntry)}));
  return {...subject,topics:[...existing,...additions]};
 }
 function toEntry(c:DetailedChapter):Entry{return {id:c.id,subject:c.subject,topic:c.topic,name:c.name,summary:c.objective,description:{school:c.foundations,mbbs:c.foundations+" "+c.mechanism},clinical:{school:c.application,mbbs:c.application}}}

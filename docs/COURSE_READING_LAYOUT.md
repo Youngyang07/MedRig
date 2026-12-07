@@ -1,0 +1,3 @@
+# Course reading layout
+
+Student-facing course pages show actual topics and their lessons directly, not a separate curriculum roadmap. The deepest available authored description is rendered once, with function, clinical relevance, diagrams, animations, notes and practice; expanded chapters retain their foundations, mechanisms and questions. Course outcomes remain available below the contents. The internal curriculum target and academic benchmark records are retained. This change reorganizes the existing material; it does not certify completeness, add a new syllabus, or claim independent academic review.
