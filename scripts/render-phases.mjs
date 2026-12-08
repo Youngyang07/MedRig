@@ -58,6 +58,30 @@ function writeFrame(filename, pixels, width, height) {
   ]));
 }
 
+// Supersample the source triangles. Resolve coverage in premultiplied alpha
+// so fine vessels keep their colour around the transparent silhouette.
+function renderPlate(parts, width, height, yaw, pitch) {
+  const w = width * 2, h = height * 2;
+  const camera = geometry.frame(parts, w, h, yaw, pitch, 1, 0, 0, .88);
+  const { rgba, touched } = geometry.raster(parts, w, h, camera);
+  if (!touched) throw Error("Anatomical plate contains no visible triangles");
+  const pixels = Buffer.alloc(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const dst = (y * width + x) * 4;
+      const a = (2 * y * w + 2 * x) * 4, b = a + 4, c = a + w * 4, d = c + 4;
+      const alpha = rgba[a+3] + rgba[b+3] + rgba[c+3] + rgba[d+3];
+      if (!alpha) continue;
+      pixels[dst+3] = Math.round(alpha / 4);
+      // Transparent samples are black in the rasterizer, opaque samples have alpha 255.
+      for (let k = 0; k < 3; k++) {
+        pixels[dst+k] = Math.round((rgba[a+k]+rgba[b+k]+rgba[c+k]+rgba[d+k])*255/alpha);
+      }
+    }
+  }
+  return pixels;
+}
+
 export function renderOrganCards(root, records) {
   for (const entry of records) {
     const { id, sex, name, pose } = entry;
@@ -68,13 +92,11 @@ export function renderOrganCards(root, records) {
     }
     const parts = organModel.surfaces(model);
     if (parts.length !== entry.surfaces) throw Error("Incomplete organ model: " + source);
-    const width = 768, height = 472;
-    const camera = geometry.frame(parts, width, height, ...pose, 1, 0, 0, .88);
-    const image = geometry.raster(parts, width, height, camera);
-    if (!image.touched) throw Error("Empty organ rendering: " + source);
+    const width = 1024, height = 630;
+    const pixels = renderPlate(parts, width, height, ...pose);
     const folder = join(root, "public/reference/organs", sex);
     mkdirSync(folder, { recursive: true });
-    writeFrame(join(folder, id + ".png"), image.rgba, width, height);
+    writeFrame(join(folder, id + ".png"), pixels, width, height);
   }
 }
 
@@ -111,11 +133,9 @@ export function renderPhases(root, bodies) {
         for (const part of parts) scene.set(part.id, part);
       }
       const parts = [...scene.values()];
-      const width = 1440, height = 990;
-      const camera = geometry.frame(parts, width, height, -.22, .09, 1, 0, 0, .88);
-      const image = geometry.raster(parts, width, height, camera);
-      if (!image.touched) throw Error("Empty simulation rendering: " + step.id);
-      writeFrame(join(out, step.id + ".png"), image.rgba, width, height);
+      const width = 1600, height = 1100;
+      const pixels = renderPlate(parts, width, height, -.22, .09);
+      writeFrame(join(out, step.id + ".png"), pixels, width, height);
       count++;
     }
   }

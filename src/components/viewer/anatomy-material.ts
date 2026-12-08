@@ -22,12 +22,25 @@ export function copyAnatomyMaterials(root: Object3D, fallbackColor: string) {
   return [...materials.values()];
 }
 
+const sourceAppearance = new WeakMap<MeshStandardMaterial, {
+  transparent: boolean; opacity: number; depthWrite: boolean; emissive: number; intensity: number;
+}>();
+
 export function highlightMaterials(materials: MeshStandardMaterial[], color: string, selected: boolean, muted: boolean) {
   for (const material of materials) {
-    material.transparent = muted && !selected;
-    material.opacity = material.transparent ? 0.12 : 1;
-    material.depthWrite = !material.transparent;
-    material.emissive.set(color);
-    material.emissiveIntensity = selected ? 0.22 : 0;
+    let original = sourceAppearance.get(material);
+    if (!original) {
+      original = { transparent: material.transparent, opacity: material.opacity, depthWrite: material.depthWrite,
+        emissive: material.emissive.getHex(), intensity: material.emissiveIntensity };
+      sourceAppearance.set(material, original);
+    }
+    const ghost = muted && !selected;
+    const transparent = ghost || original.transparent;
+    if (material.transparent !== transparent) material.needsUpdate = true;
+    material.transparent = transparent;
+    material.opacity = ghost ? original.opacity * .12 : original.opacity;
+    material.depthWrite = ghost ? false : original.depthWrite;
+    material.emissive.set(selected ? color : original.emissive);
+    material.emissiveIntensity = selected ? .22 : original.intensity;
   }
 }

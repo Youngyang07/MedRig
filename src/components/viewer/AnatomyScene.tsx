@@ -42,7 +42,9 @@ export function AnatomyScene({
 
   return (
     <>
-      <BodyShell visible={showShell} />
+      {showShell && !systems.some(system => system.entries.some(entry => entry.id === "skin")) && (
+        <Suspense fallback={null}><BodyShell model={model} /></Suspense>
+      )}
 
       {/* Three sources of geometry, best first: a dedicated organ model
           from the Anatomy catalogue, then the whole-body model's own

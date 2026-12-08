@@ -14,8 +14,8 @@ export function OrganPreview({ ids, model }: { ids: string[]; model: BodyModelId
             {organs.map((organ) => (
               <Image
                 key={organ}
-                src={`/anatomy/previews/${model}/${organ}.webp`}
-                width={236} height={236} alt="" unoptimized
+                src={`/reference/organs/${model}/${organ}.png`}
+                width={1024} height={630} alt="" unoptimized
                 className="inline-block h-auto w-32 max-w-full object-contain sm:w-40"
               />
             ))}

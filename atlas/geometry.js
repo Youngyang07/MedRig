@@ -173,13 +173,20 @@ const MRGeometry = (() => {
       }
     }
     if(outline){
-      // A shallow depth cue makes overlapping bones and branches easier to distinguish.
-      const threshold=2.8/scale, jump=Math.max(1,Math.round(Math.min(w,h)/520));
-      for(let y=jump;y<h-jump;y++)for(let x=jump;x<w-jump;x++){
-        const at=y*w+x, depth=zbuf[at];if(depth===-Infinity)continue;
-        const left=zbuf[at-jump]-depth, above=zbuf[at-jump*w]-depth;
-        const shade=Math.max(0, Math.min(1, Math.max(left,above)/threshold))*.15;
-        if(shade){const i=at*4;rgba[i]*=1-shade;rgba[i+1]*=1-shade;rgba[i+2]*=1-shade}
+      // A crease has nearer surfaces on opposing sides. Pairing samples
+      // cancels the gradient of a flat, tilted surface and bounds shadow reach.
+      const radius=Math.max(1,Math.round(Math.min(w,h)*.008)), reach=radius/scale;
+      const diagonal=Math.max(1,Math.round(radius*.7));
+      const offsets=[radius,w*radius,diagonal*(w+1),diagonal*(w-1)];
+      for(let y=radius;y<h-radius;y++)for(let x=radius;x<w-radius;x++){
+        const at=y*w+x,depth=zbuf[at];if(depth===-Infinity)continue;
+        let occlusion=0;
+        for(let k=0;k<4;k++){
+          const off=offsets[k],a=zbuf[at-off]-depth,b=zbuf[at+off]-depth;
+          if(Math.abs(a)>3*reach||Math.abs(b)>3*reach)continue;
+          occlusion+=Math.max(0,Math.min(1,(a+b)/reach-.07));
+        }
+        if(occlusion>0){const i=at*4,light=1-.083*occlusion;rgba[i]*=light;rgba[i+1]*=light;rgba[i+2]*=light}
       }
     }
     return {rgba,ids,touched};

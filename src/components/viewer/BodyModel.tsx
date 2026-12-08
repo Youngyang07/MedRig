@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { type Object3D } from "three";
 import { copyAnatomyMaterials, highlightMaterials } from "./anatomy-material";
@@ -89,6 +90,7 @@ function EntryMesh({
 }: EntryMeshProps) {
   // Cloning is the expensive part, so do it once per entry rather than
   // on every selection change.
+  const invalidate = useThree(s => s.invalidate);
   const objects = useMemo(
     () =>
       nodesFor(entry, model)
@@ -100,7 +102,8 @@ function EntryMesh({
 
   useEffect(() => {
     for (const item of objects) highlightMaterials(item.materials, color, selected, muted);
-  }, [objects, color, selected, muted]);
+    invalidate();
+  }, [objects, color, selected, muted, invalidate]);
   useEffect(() => () => {
     for (const item of objects) item.materials.forEach(material => material.dispose());
   }, [objects]);

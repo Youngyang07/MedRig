@@ -1,0 +1,37 @@
+.lesson-diagram {
+  border: 1px solid var(--rule);
+  border-radius: .8rem;
+  padding: clamp(.9rem, 2vw, 1.5rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.lesson-diagram figcaption { font: 600 1.23rem/1.3 var(--font-display); }
+.lesson-diagram-stages { margin: 1rem 0; padding: 0; list-style: none; }
+.lesson-diagram-stages li { position: relative; min-width: 0; }
+.lesson-diagram-stages button, .lesson-comparison-label {
+  width: 100%; display: flex; align-items: baseline; gap: .65rem; text-align: left;
+  border: 1px solid var(--rule); border-radius: .5rem; padding: .65rem .8rem;
+  background: var(--paper); color: var(--ink); font-size: .93rem; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lesson-diagram-stages button { position: relative; cursor: pointer; }
+.lesson-diagram-stages button[aria-current] {
+  background: color-mix(in srgb, var(--accent) 11%, var(--paper)); border-color: var(--accent); font-weight: 650;
+}
+.lesson-step-number { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
+.lesson-diagram:not([data-kind="comparison"]) .lesson-diagram-stages li + li { padding-top: .95rem; }
+.lesson-diagram:not([data-kind="comparison"]) .lesson-diagram-stages li + li::before {
+  content: ""; position: absolute; left: 1.05rem; top: 0; width: 1px; height: .8rem; background: var(--accent);
+}
+.lesson-diagram:not([data-kind="comparison"]) .lesson-diagram-stages li + li::after {
+  content: ""; position: absolute; left: .88rem; top: .55rem; width: .38rem; height: .38rem;
+  border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); transform: rotate(45deg);
+}
+.lesson-diagram[data-kind="comparison"] ul { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.lesson-comparison-label { height: 100%; border-left: 3px solid var(--accent); }
+.lesson-diagram p { max-width: 70ch; font-size: .95rem; line-height: 1.6; }
+.lesson-cycle-return { margin: -.35rem 0 .85rem 1rem; font-weight: 600; }
+.lesson-diagram-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .8rem; font-size: .86rem; }
+.lesson-diagram-controls button { border: 1px solid var(--rule); border-radius: .4rem; padding: .45rem .75rem; cursor: pointer; }
+.lesson-diagram-controls button:first-child { background: #176457; color: white; }
+.lesson-diagram button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson-diagram small { display: block; color: var(--muted); font-size: .75rem; margin-top: .65rem; }

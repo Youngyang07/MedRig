@@ -1,12 +1,31 @@
 "use client";
 
-import { Component, type ReactNode, useEffect, useSyncExternalStore } from "react";
-import { Canvas, useThree, type CanvasProps } from "@react-three/fiber";
+import { Component, type ReactNode, useEffect, useMemo, useSyncExternalStore } from "react";
+import { Canvas, useFrame, useThree, type CanvasProps } from "@react-three/fiber";
 import { AdaptiveDpr } from "@react-three/drei";
-import { PMREMGenerator } from "three";
+import { Mesh, NeutralToneMapping, Object3D, PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-function StudioLighting() {
+function StudioLighting({ anatomy }: { anatomy: boolean }) {
+  const extent = anatomy ? 1.1 : 4;
+  const target = useMemo(() => {
+    const object = new Object3D();
+    object.position.y = anatomy ? .9 : 0;
+    return object;
+  }, [anatomy]);
+  // Imported glTF scenes and animated primitives can arrive after the first frame.
+  // Transparent context and highlighted ghosts must never shadow the subject.
+  useFrame(({ scene }) => {
+    scene.traverseVisible(node => {
+      if (!(node instanceof Mesh)) return;
+      const material = node.material;
+      const opaque = Array.isArray(material)
+        ? material.every(m => !m.transparent && m.depthWrite)
+        : !material.transparent && material.depthWrite;
+      node.castShadow = opaque;
+      node.receiveShadow = opaque;
+    });
+  }, -1);
   const getState = useThree(state => state.get);
   useEffect(() => {
     const { gl, scene, invalidate } = getState();
@@ -28,8 +47,12 @@ function StudioLighting() {
   }, [getState]);
   return (
     <>
-      <hemisphereLight args={["#f3f7ff", "#997e71", 0.55]} />
-      <directionalLight position={[-3, 5, 5]} color="#fff0df" intensity={2.1} />
+      <primitive object={target} />
+      <hemisphereLight args={["#f3f7ff", "#997e71", 0.46]} />
+      <directionalLight position={[-3, 5, 5]} target={target} color="#fff0df" intensity={2.25}
+        castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-extent} shadow-camera-right={extent}
+        shadow-camera-top={extent} shadow-camera-bottom={-extent} shadow-camera-near={.1}
+        shadow-camera-far={16} shadow-bias={-.00015} shadow-normalBias={extent * .0008} />
       <directionalLight position={[3, 2, -4]} color="#c9e6ff" intensity={1.4} />
       <AdaptiveDpr />
     </>
@@ -54,14 +77,14 @@ function supportsWebGL2() {
 const subscribe = () => () => {};
 const serverSupport = () => false;
 
-export function StudioCanvas({ children, fallback, ...props }: CanvasProps) {
+export function StudioCanvas({ children, fallback, anatomy = false, ...props }: CanvasProps & { anatomy?: boolean }) {
   const supported = useSyncExternalStore(subscribe, supportsWebGL2, serverSupport);
   if (!supported) return fallback ?? <p>The 3D view is unavailable.</p>;
   return (
     <RenderBoundary fallback={fallback ?? <p>The 3D view is unavailable.</p>}>
-      <Canvas dpr={[1.5, 3]} gl={{ antialias: true, alpha: true }} performance={{ min: 0.65 }}
+      <Canvas dpr={[1.5, 3]} shadows="percentage" gl={{ antialias: true, alpha: true, precision: "highp", powerPreference: "high-performance", toneMapping: NeutralToneMapping }} performance={{ min: 0.65 }}
         fallback={fallback} {...props}>
-        <StudioLighting />
+        <StudioLighting anatomy={anatomy} />
         {children}
       </Canvas>
     </RenderBoundary>

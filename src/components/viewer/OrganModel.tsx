@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { copyAnatomyMaterials, highlightMaterials } from "./anatomy-material";
 
@@ -27,11 +28,15 @@ function OrganPiece({ url, color, selected, muted }: {
   url: string; color: string; selected: boolean; muted: boolean;
 }) {
   const { scene } = useGLTF(url);
+  const invalidate = useThree(s => s.invalidate);
   const { object, materials } = useMemo(() => {
     const object = scene.clone(true);
     return { object, materials: copyAnatomyMaterials(object, color) };
   }, [scene, color]);
-  useEffect(() => highlightMaterials(materials, color, selected, muted), [materials, color, selected, muted]);
+  useEffect(() => {
+    highlightMaterials(materials, color, selected, muted);
+    invalidate();
+  }, [materials, color, selected, muted, invalidate]);
   useEffect(() => () => materials.forEach(material => material.dispose()), [materials]);
   return <primitive object={object} />;
 }

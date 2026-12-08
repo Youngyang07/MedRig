@@ -3,7 +3,7 @@
 import { useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { OrbitControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { CatmullRomCurve3, Vector3, type Group } from "three";
+import { CatmullRomCurve3, Object3D, Vector2, Vector3, type Group, type InstancedMesh } from "three";
 import { StudioCanvas } from "@/components/viewer/StudioCanvas";
 
 type Point = [number, number, number];
@@ -49,7 +49,7 @@ function Surface({ at = origin, size = unit, color, opacity = 1 }: {
 
 function Tube({ points, radius = .10, color }: { points: Point[]; radius?: number; color: string }) {
   const curve = useMemo(() => new CatmullRomCurve3(points.map(p => new Vector3(...p))), [points]);
-  return <mesh><tubeGeometry args={[curve, Math.max(8, points.length * 3), radius, 12, false]} />
+  return <mesh><tubeGeometry args={[curve, Math.max(8, points.length * 4), radius, 20, false]} />
     <meshStandardMaterial color={color} roughness={.43} /></mesh>;
 }
 
@@ -92,11 +92,46 @@ function Globin({ phase }: { phase: number }) {
     </group>)}</>;
 }
 
+// Two instanced leaflets keep the membrane cutaway legible while orbiting.
 function Membrane({ y = 0 }: { y?: number }) {
-  return <group position={[0,y,0]}>{[-.13,.13].map(y =>
-    <mesh key={y} position={[0,y,0]}><boxGeometry args={[5.3,.10,1.05]} />
-      <meshStandardMaterial color="#55848b" roughness={.55} /></mesh>)}</group>;
+  const heads = useRef<InstancedMesh>(null), tails = useRef<InstancedMesh>(null);
+  const columns = 28, rows = 5, count = columns * rows * 2;
+  useLayoutEffect(() => {
+    const transform = new Object3D();
+    let index = 0;
+    for (const side of [-1, 1]) for (let row = 0; row < rows; row++) for (let col = 0; col < columns; col++) {
+      const x = (col - (columns - 1) / 2) * .188, z = (row - 2) * .188;
+      transform.position.set(x, side * .185, z);
+      transform.rotation.z = 0;
+      transform.updateMatrix();
+      heads.current!.setMatrixAt(index, transform.matrix);
+      for (let tail = 0; tail < 2; tail++) {
+        transform.position.set(x + (tail ? .034 : -.034), side * .08, z);
+        transform.rotation.z = side * (tail ? .12 : -.12);
+        transform.updateMatrix();
+        tails.current!.setMatrixAt(index * 2 + tail, transform.matrix);
+      }
+      index++;
+    }
+    for (const instance of [heads.current!, tails.current!]) {
+      instance.instanceMatrix.needsUpdate = true;
+      instance.computeBoundingSphere();
+    }
+  }, [count]);
+  return <group position={[0,y,0]}>
+    <instancedMesh ref={heads} args={[undefined, undefined, count]}>
+      <sphereGeometry args={[.093, 16, 12]} /><meshStandardMaterial color="#78a9b2" roughness={.42} />
+    </instancedMesh>
+    <instancedMesh ref={tails} args={[undefined, undefined, count * 2]}>
+      <cylinderGeometry args={[.024, .024, .15, 8]} /><meshStandardMaterial color="#c8ac74" roughness={.64} />
+    </instancedMesh>
+  </group>;
 }
+
+const discProfile = Array.from({ length: 49 }, (_, i) => {
+  const angle = i * Math.PI / 48, r = Math.sin(angle);
+  return new Vector2(r, -Math.cos(angle) * (.09 + .43 * r * r - .16 * r ** 4));
+});
 
 function Binding({ scene, phase }: FrameProps) {
   if (scene === "enzyme") return <>
@@ -164,8 +199,7 @@ function Cells({ scene, phase }: FrameProps) {
     <Surface at={[0,.82,-.35]} size={[2.4,.82,.8]} color="#81c6cc" opacity={.23}/>
     <Tube points={[[-2.4,-.71,0],[0,-.78,-.1],[2.4,-.70,0]]} radius={.50} color="#be6573"/>
     {[-1.55,-.6,.55,1.65].map(x=><group position={[x,-.74,.39]} rotation={[.85,0,.22]} key={x}>
-      <mesh><torusGeometry args={[.28,.115,16,48]}/><meshStandardMaterial color="#a63748"/></mesh>
-      <Surface size={[.24,.24,.045]} color="#b34851"/>
+      <mesh scale={.39}><latheGeometry args={[discProfile,64]}/><meshPhysicalMaterial color="#b63f4d" roughness={.48} clearcoat={.16}/></mesh>
     </group>)}
     {phase>0&&<Pose key={phase} from={[phase===1?-.3:.6,phase===1?.8:-.7,.61]} at={[phase===1?-.3:.6,phase===1?-.7:.8,.61]}>
       <Surface size={[.14,.14,.14]} color={phase===1?amber:blue}/></Pose>}

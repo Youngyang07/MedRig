@@ -12,7 +12,7 @@ import { AnatomyScene, type AnatomySceneProps } from "@/components/viewer/Anatom
  */
 export function AnatomyViewer(props: AnatomySceneProps) {
   return (
-    <StudioCanvas
+    <StudioCanvas anatomy frameloop="demand"
       // Anterior view, slightly off-axis. Facing the subject keeps the
       // anatomical convention students are taught — the subject's right
       // appears on the viewer's left — while the small offset stops the
