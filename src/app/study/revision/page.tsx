@@ -63,7 +63,7 @@ export default function RevisionLibrary() {
     </div>
     {active ? <div key={active.level+":"+active.course+":"+active.id} className="space-y-4">
       <p className="text-sm">{SUBJECTS.find(s=>s.id===active.course)?.name} · Year {active.year} · {active.context}</p>
-      {active.entry ? <LessonRevision entry={active.entry}/> : <RevisionSheet title={active.name}
+      {active.entry ? <LessonRevision entry={active.entry}/> : <RevisionSheet title={active.name} level={active.level}
         noteId={active.level+":"+active.course+":"+active.id} branches={active.branches()}/>}
       <Link className="inline-block font-semibold underline" href={active.source}>
         {active.entry ? "Read the full lesson" : active.source.startsWith("/physiology/") ? "Open simulation" : active.source.includes("#entry-") ? "Read the topic lesson" : "Open course material"} →
