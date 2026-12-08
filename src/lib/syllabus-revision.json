@@ -1,0 +1,2346 @@
+[
+  {
+    "topics": [
+      "Outbreak epidemiology concepts"
+    ],
+    "note": "A cluster is interpreted against the expected frequency in a defined population and period. Changes in reporting can also change the apparent size of a cluster."
+  },
+  {
+    "topics": [
+      "Bias, confounding and causal inference"
+    ],
+    "note": "Bias is a systematic error. Confounding occurs when the comparison mixes the effect of interest with differences in another factor."
+  },
+  {
+    "topics": [
+      "Systematic reviews",
+      "Guideline quality and applicability"
+    ],
+    "note": "A systematic review uses explicit search and selection criteria. Applying its findings, or a guideline based on them, also requires checking population, outcomes and certainty."
+  },
+  {
+    "topics": [
+      "Primary care",
+      "Prevention and follow-up concepts",
+      "Continuity of care"
+    ],
+    "note": "Primary care connects first-contact assessment, prevention and follow-up. Continuity makes changes over time visible to the next person reviewing the record."
+  },
+  {
+    "topics": [
+      "Maternal-child health"
+    ],
+    "note": "Maternal and infant outcomes are linked across pregnancy, birth and early childhood. Examining access at each transition can reveal a gap hidden by total attendance."
+  },
+  {
+    "topics": [
+      "Aging and disability",
+      "Rehabilitation"
+    ],
+    "note": "Disability reflects the interaction between functional ability and the environment. Rehabilitation outcomes can include participation in a personally meaningful activity."
+  },
+  {
+    "topics": [
+      "Rural and remote health",
+      "Community referral pathways"
+    ],
+    "note": "A referral pathway connects a need with a receiving service and feedback to the referring team. Distance, transport and communication influence whether the referral is completed."
+  },
+  {
+    "topics": [
+      "Bhutan healthcare organization and verified local policy",
+      "Legal responsibilities"
+    ],
+    "note": "Distinguish a service description or ethical principle from a legal requirement. For a Bhutan-specific claim, record the issuing authority, jurisdiction, publication date and version of the primary document."
+  },
+  {
+    "topics": [
+      "Health promotion",
+      "Social and cultural determinants"
+    ],
+    "note": "Health promotion can change environmental and social conditions as well as knowledge. An intervention that assumes everyone has equal resources may widen an existing gap."
+  },
+  {
+    "topics": [
+      "Environmental and occupational health"
+    ],
+    "note": "An exposure history includes the setting, timing and duration of contact. Comparing exposed and less-exposed groups requires accounting for other differences between them."
+  },
+  {
+    "topics": [
+      "Confidentiality",
+      "Patient rights"
+    ],
+    "note": "Patient rights include participation in decisions and protection of personal information. Sharing information calls for a defined purpose, an appropriate recipient and attention to local rules."
+  },
+  {
+    "topics": [
+      "Resource stewardship"
+    ],
+    "note": "Stewardship considers expected benefit, burden, opportunity cost and fairness when resources are limited."
+  },
+  {
+    "topics": [
+      "Quality improvement and patient safety",
+      "Debriefing"
+    ],
+    "note": "A debrief reconstructs what happened before proposing changes. Distinguish individual actions from features of the system that made an error more likely."
+  },
+  {
+    "topics": [
+      "Research question and protocol critique"
+    ],
+    "note": "A protocol should connect the research question to the population, comparison, outcome and analysis. An endpoint that fails to measure the question weakens the conclusion."
+  },
+  {
+    "topics": [
+      "Ethics and consent"
+    ],
+    "note": "Consent involves understandable information, a voluntary choice and the opportunity to ask questions. A signed form alone does not establish understanding."
+  },
+  {
+    "topics": [
+      "Statistical interpretation"
+    ],
+    "note": "An effect estimate describes magnitude. Its uncertainty and the assumptions behind the comparison affect how confidently it can be interpreted."
+  },
+  {
+    "topics": [
+      "Scientific writing",
+      "Scientific communication"
+    ],
+    "note": "Organize scientific communication around the question, evidence and conclusion. Report the denominator, units and uncertainty alongside the main result."
+  },
+  {
+    "topics": [
+      "Team communication",
+      "Safe escalation",
+      "Nursing and pharmacy collaboration"
+    ],
+    "note": "A handover should convey the current concern, supporting observations and the response requested. Confirming who will act closes the communication loop."
+  },
+  {
+    "topics": [
+      "Recognizing limits of competence",
+      "Supervised practice and logbook requirements"
+    ],
+    "note": "A portfolio distinguishes cases observed, tasks performed under supervision and competencies assessed by an authorized supervisor. Attendance alone is not evidence of competence."
+  },
+  {
+    "topics": [
+      "Complex symptom reasoning",
+      "Diagnostic uncertainty"
+    ],
+    "note": "The same finding can fit several mechanisms. Compare competing explanations by asking which observations each would predict and which evidence is still missing."
+  },
+  {
+    "topics": [
+      "Deterioration scenarios"
+    ],
+    "note": "Compare a change in observations against the person's baseline and time course. In a teaching scenario, state what the supervising team needs to know."
+  },
+  {
+    "topics": [
+      "Cultural humility"
+    ],
+    "note": "Cultural humility begins with asking how a person understands their circumstances and recognizing the limits of one's own assumptions."
+  },
+  {
+    "topics": [
+      "Reflective practice",
+      "Reflection and self-assessment"
+    ],
+    "note": "Reflection links a specific event to a change in future practice. An external observation can test whether self-assessment matched performance."
+  },
+  {
+    "topics": [
+      "Patient education"
+    ],
+    "note": "Patient education includes checking what the person understood. In teach-back, the person explains the idea in their own words."
+  },
+  {
+    "topics": [
+      "Integrated case presentation"
+    ],
+    "note": "A case presentation connects a timeline of relevant findings to an assessment, uncertainty and the next question for the team."
+  },
+  {
+    "topics": [
+      "Nursing roles and professional values",
+      "Scope of practice",
+      "Professional accountability"
+    ],
+    "note": "Professional accountability connects an action to the nurse's role, competence, supervision and responsibility for documentation and follow-up."
+  },
+  {
+    "topics": [
+      "Person-centered assessment",
+      "Family-centered care"
+    ],
+    "note": "A person or family may value an outcome that is absent from a routine checklist. Elicit goals and preferences before organizing observations into a care plan."
+  },
+  {
+    "topics": [
+      "Vital signs and observation",
+      "Deterioration and escalation"
+    ],
+    "note": "Compare repeated observations with the baseline, noting time, measurement conditions and associated changes. An unexplained trend belongs in the handover."
+  },
+  {
+    "topics": [
+      "Hygiene, comfort and mobility",
+      "Disability-inclusive care"
+    ],
+    "note": "Comfort and mobility depend on function, the environment and the person's preferences. Identify barriers to participation as well as physical limitations."
+  },
+  {
+    "topics": [
+      "Documentation and communication",
+      "Health records",
+      "Health information systems",
+      "Informatics"
+    ],
+    "note": "Health information becomes usable when its source, time, units and meaning are explicit. An undocumented value and a documented negative finding mean different things."
+  },
+  {
+    "topics": [
+      "Cells and tissues"
+    ],
+    "note": "Cells with specialized functions form tissues. Tissue arrangement helps explain why an epithelial barrier behaves differently from contractile muscle."
+  },
+  {
+    "topics": [
+      "Cardiovascular and respiratory systems",
+      "Cardiovascular and respiratory illness mechanisms"
+    ],
+    "note": "Pulmonary gas exchange transfers gases between air and blood. Cardiac output delivers blood to tissues. A limitation at either stage may affect oxygen delivery."
+  },
+  {
+    "topics": [
+      "Renal and digestive systems",
+      "Gastrointestinal and hepatic conditions"
+    ],
+    "note": "The gut absorbs nutrients and fluid, the liver processes many absorbed substances, and the kidneys adjust excretion. These roles describe different stages of material balance."
+  },
+  {
+    "topics": [
+      "Neurological and endocrine systems",
+      "Renal and endocrine disorders"
+    ],
+    "note": "Neural signals and circulating hormones regulate organs over different timescales. Renal water handling illustrates their interaction with endocrine feedback."
+  },
+  {
+    "topics": [
+      "Reproductive anatomy"
+    ],
+    "note": "Reproductive organs have distinct roles in gamete production, transport and hormonal regulation. Use orientation and neighboring structures to identify them on the model."
+  },
+  {
+    "topics": [
+      "Nutrients and energy balance",
+      "Nutritional needs",
+      "Nutrition and immunization concepts"
+    ],
+    "note": "Nutritional requirements vary with growth, activity and physiological state. Nutrition and immunization address different aspects of preventive child health."
+  },
+  {
+    "topics": [
+      "Fluid and electrolyte physiology",
+      "Perfusion and fluid balance"
+    ],
+    "note": "Body water moves between compartments. Tissue perfusion depends on blood flow, so total body fluid and effective circulation can change differently."
+  },
+  {
+    "topics": [
+      "Enzymes and metabolism",
+      "Drug mechanisms and disposition"
+    ],
+    "note": "Enzymes catalyze reactions. Drug disposition describes how exposure changes over time, while a drug mechanism describes how it affects a target."
+  },
+  {
+    "topics": [
+      "Biochemical measurement limitations",
+      "Data quality"
+    ],
+    "note": "A reported number inherits uncertainty from the specimen, method and recording system. Check units, timing and missing values before comparing results."
+  },
+  {
+    "topics": [
+      "Microbial diversity",
+      "Transmission concepts",
+      "Standard precautions",
+      "Safe healthcare environments",
+      "Communicable disease prevention"
+    ],
+    "note": "Microbes differ in reservoirs and routes of transmission. Standard precautions and environmental safeguards interrupt opportunities for exposure in routine care."
+  },
+  {
+    "topics": [
+      "Host immunity",
+      "Infection and immunity"
+    ],
+    "note": "Host defense includes physical barriers, innate responses and adaptive immunity. Finding a microbe is one observation and must be interpreted in its host context."
+  },
+  {
+    "topics": [
+      "Communication",
+      "Therapeutic communication",
+      "Therapeutic relationships"
+    ],
+    "note": "Therapeutic communication uses open questions, attentive listening and a check that the person's meaning was understood. Record direct statements separately from interpretation."
+  },
+  {
+    "topics": [
+      "Stress and coping",
+      "Pain and stress responses"
+    ],
+    "note": "Pain and stress have subjective, physiological and social dimensions. A person's account can supply information that a numerical measurement misses."
+  },
+  {
+    "topics": [
+      "Cultural safety",
+      "Health disparities",
+      "Social determinants",
+      "Health equity"
+    ],
+    "note": "Language access, income, geography and power can influence health opportunities. A culturally safe assessment asks about these barriers without assuming they apply to everyone."
+  },
+  {
+    "topics": [
+      "Ethics and confidentiality",
+      "Consent",
+      "Consent and confidentiality",
+      "Data privacy"
+    ],
+    "note": "Consent concerns permission for a defined action. Confidentiality concerns the handling of information. A decision about one does not automatically authorize the other."
+  },
+  {
+    "topics": [
+      "Evidence literacy",
+      "Evidence-based care",
+      "Evidence synthesis"
+    ],
+    "note": "Appraise the study population, comparator, outcomes and uncertainty before bringing research evidence together with professional judgment and patient preferences."
+  },
+  {
+    "topics": [
+      "Bhutan nursing context",
+      "Bhutan health-system context",
+      "Verified local regulation"
+    ],
+    "note": "For a Bhutan-specific service or nursing requirement, distinguish the role described from the rule authorizing it. Check the current document from the responsible local authority."
+  },
+  {
+    "topics": [
+      "Neurological and musculoskeletal conditions",
+      "Chronic illness and aging",
+      "Older adult care",
+      "Chronic disease support"
+    ],
+    "note": "Chronic neurological or musculoskeletal changes can affect function over time. Compare the person's own baseline, ability to participate and goals across assessments."
+  },
+  {
+    "topics": [
+      "Cell injury and inflammation",
+      "Tissue repair",
+      "Wound care concepts"
+    ],
+    "note": "Tissue repair involves overlapping inflammatory, tissue-forming and remodeling processes. Describe the appearance and time course separately from an inferred mechanism."
+  },
+  {
+    "topics": [
+      "Medication reconciliation"
+    ],
+    "note": "Medication reconciliation compares sources of a medication history and records discrepancies for clarification during care transitions."
+  },
+  {
+    "topics": [
+      "Error prevention",
+      "Patient safety",
+      "Incident learning"
+    ],
+    "note": "Incident learning examines how workflow, communication and system design contributed to an event. An improvement needs an observable way to check its effect."
+  },
+  {
+    "topics": [
+      "Adverse reactions"
+    ],
+    "note": "An adverse reaction assessment considers timing, other exposures and alternative explanations. An event occurring after a medicine is a starting observation."
+  },
+  {
+    "topics": [
+      "Patient education and documentation",
+      "Health education"
+    ],
+    "note": "Education is more informative when a learner explains the concept back. Documentation should specify what was discussed and what remains unclear."
+  },
+  {
+    "topics": [
+      "Perioperative principles",
+      "Care transitions"
+    ],
+    "note": "Perioperative and other transitions transfer responsibility as well as information. Baseline observations, recent changes and unresolved tasks need a named recipient."
+  },
+  {
+    "topics": [
+      "Mental health assessment concepts",
+      "Common psychiatric conditions",
+      "Mental health conditions"
+    ],
+    "note": "A mental health assessment describes symptoms, duration, function, context and the person's account. Similar symptoms can arise in more than one condition."
+  },
+  {
+    "topics": [
+      "Stigma and recovery",
+      "Trauma-informed principles",
+      "Recovery support"
+    ],
+    "note": "A recovery-oriented, trauma-informed approach emphasizes choice, collaboration, safety and the person's own goals. Stigmatizing labels can obscure these needs."
+  },
+  {
+    "topics": [
+      "Nursing process",
+      "Care priorities"
+    ],
+    "note": "The nursing process links assessment to priorities, a plan, implementation and evaluation. Reassessment checks whether the observed outcome matches the intended one."
+  },
+  {
+    "topics": [
+      "Interprofessional communication",
+      "Interprofessional teams",
+      "Teamwork and delegation principles"
+    ],
+    "note": "Distinguish assigning a task from transferring accountability. Clear team communication identifies the action, recipient, supervision and expected feedback."
+  },
+  {
+    "topics": [
+      "Antenatal concepts",
+      "Maternal adaptations"
+    ],
+    "note": "Pregnancy changes cardiovascular, respiratory and metabolic demands. Antenatal observations are interpreted in relation to gestation and the individual's baseline."
+  },
+  {
+    "topics": [
+      "Labor and postpartum care concepts"
+    ],
+    "note": "Labor, birth and the postpartum period involve different changes in uterine activity and maternal physiology. A timeline helps separate the stages in a case."
+  },
+  {
+    "topics": [
+      "Newborn transition and feeding"
+    ],
+    "note": "At birth, pulmonary ventilation and circulatory pathways change. Feeding observations add information about the infant's adaptation over time."
+  },
+  {
+    "topics": [
+      "Developmental milestones",
+      "Pediatric assessment",
+      "Common childhood disease mechanisms"
+    ],
+    "note": "Children's physiology and expected abilities vary with age. Developmental history and caregiver observations help place symptoms and measurements in context."
+  },
+  {
+    "topics": [
+      "Crisis escalation concepts"
+    ],
+    "note": "In a fictional crisis handover, distinguish what the person said, what was observed and the immediate concern that needs the supervising team's attention."
+  },
+  {
+    "topics": [
+      "Maternal-child services",
+      "Community assessment",
+      "Population assessment"
+    ],
+    "note": "Community assessment links population size, need and service coverage. A total number of maternal or child visits alone does not describe equitable access."
+  },
+  {
+    "topics": [
+      "Study design",
+      "Research ethics"
+    ],
+    "note": "Study design determines which comparisons are possible. Ethical review, consent and protection of identifiable information remain separate considerations."
+  },
+  {
+    "topics": [
+      "Oncology and palliative care concepts",
+      "Palliative and end-of-life principles"
+    ],
+    "note": "Palliative care addresses symptoms, function and goals alongside attention to the underlying condition. The person's priorities guide how outcomes are described."
+  },
+  {
+    "topics": [
+      "Rural and remote care"
+    ],
+    "note": "Distance, transport and connectivity can alter access to follow-up. A plan should identify how the next service will receive and return information."
+  },
+  {
+    "topics": [
+      "Quality indicators",
+      "Change management",
+      "Community or quality project"
+    ],
+    "note": "A change project connects a specific aim to a process measure, an outcome and a check for unintended effects. Track the comparison over time."
+  },
+  {
+    "topics": [
+      "Research dissemination",
+      "Case portfolio",
+      "Reflective learning",
+      "Supervised competency evidence"
+    ],
+    "note": "A case portfolio or research presentation should distinguish observed evidence, interpretation and reflection. Include feedback or limitations so the claim can be checked."
+  },
+  {
+    "topics": [
+      "Anatomical planes and terminology",
+      "Imaging planes",
+      "Imaging orientation",
+      "Imaging interpretation principles"
+    ],
+    "note": "A plane describes the orientation of a section. Identify the patient's right and left and the direction of view before localizing a structure on an image."
+  },
+  {
+    "topics": [
+      "Body cavities",
+      "Thoracic spaces"
+    ],
+    "note": "The thorax includes the pleural cavities and the mediastinum. The diaphragm separates the thorax from the abdominal cavity."
+  },
+  {
+    "topics": [
+      "Cell organization"
+    ],
+    "note": "Cells use membranes to separate compartments. The arrangement of organelles and the distribution of cells support different tissue functions."
+  },
+  {
+    "topics": [
+      "Embryonic development",
+      "Fertilization and development",
+      "Embryological patterning"
+    ],
+    "note": "Following fertilization, cell division, differentiation and tissue patterning produce organized structures. The timing and location of a developmental change affect its consequences."
+  },
+  {
+    "topics": [
+      "Histology and tissue repair",
+      "Wound healing",
+      "Injury and repair"
+    ],
+    "note": "Injury disrupts tissue architecture. Inflammation, formation of repair tissue and remodeling overlap, and the restored structure can differ from the original."
+  },
+  {
+    "topics": [
+      "Bone tissue",
+      "Bone remodeling"
+    ],
+    "note": "Bone is living tissue. Osteoclasts resorb matrix and osteoblasts form new matrix, allowing remodeling in response to loading and other signals."
+  },
+  {
+    "topics": [
+      "Axial and appendicular skeleton",
+      "Back and vertebral column"
+    ],
+    "note": "The axial skeleton includes the skull, vertebral column and thoracic cage. Girdles and limbs make up the appendicular skeleton."
+  },
+  {
+    "topics": [
+      "Joints and ligaments",
+      "Muscle attachments",
+      "Movement and biomechanics",
+      "Applied biomechanics"
+    ],
+    "note": "Ligaments constrain joint motion. Muscle forces act through attachments, and their torque depends on the perpendicular distance from the joint axis."
+  },
+  {
+    "topics": [
+      "Regional landmarks",
+      "Upper limb",
+      "Lower limb",
+      "Surface anatomy"
+    ],
+    "note": "Palpable bones provide landmarks for the limbs. Follow nearby muscles, tendons and vessels through successive levels instead of relying on one surface view."
+  },
+  {
+    "topics": [
+      "Skeletal muscle organization",
+      "Regional muscle groups"
+    ],
+    "note": "Skeletal muscle fibers form fascicles. A muscle group's action depends on its attachments, the joints it crosses and the direction of its pull."
+  },
+  {
+    "topics": [
+      "Neuromuscular junction"
+    ],
+    "note": "A motor nerve terminal releases acetylcholine at the neuromuscular junction. The resulting end-plate response can initiate an action potential in the muscle fiber."
+  },
+  {
+    "topics": [
+      "Skin layers",
+      "Appendages",
+      "Barrier function",
+      "Barrier and immune function"
+    ],
+    "note": "The epidermis forms a protective barrier. The dermis contains supporting tissue, vessels and many skin appendages, including glands and hair follicles."
+  },
+  {
+    "topics": [
+      "Thermoregulation",
+      "Exercise and adaptation"
+    ],
+    "note": "Skin blood flow and sweating influence heat loss. Exercise increases heat production and also changes circulatory and ventilatory demands."
+  },
+  {
+    "topics": [
+      "Neurovascular relationships",
+      "Vascular territories",
+      "Neurovascular territories"
+    ],
+    "note": "Nerves and vessels often share anatomical passages, but their territories follow different branching patterns. Trace each separately from its point of entry."
+  },
+  {
+    "topics": [
+      "Anatomical variation",
+      "Congenital variation",
+      "Anatomical variants"
+    ],
+    "note": "A variant differs from a common anatomical pattern and may have no functional consequence. Congenital identifies when a feature is present, rather than its severity."
+  },
+  {
+    "topics": [
+      "Microscopy interpretation",
+      "Tissue architecture",
+      "Morphological limitations"
+    ],
+    "note": "A section samples a three-dimensional structure in one plane. An oblique cut can make a tubular structure look oval and alter its apparent wall thickness."
+  },
+  {
+    "topics": [
+      "Quantitative measurements",
+      "Signal measurement",
+      "Experimental uncertainty"
+    ],
+    "note": "Always attach a unit, scale and measurement definition to a number. Repeatability estimates one component of uncertainty and cannot exclude systematic bias."
+  },
+  {
+    "topics": [
+      "Safe practical principles"
+    ],
+    "note": "Safe practical work requires knowing what a model or specimen represents, its permitted use and the level of supervision appropriate to the activity."
+  },
+  {
+    "topics": [
+      "Heart chambers and valves",
+      "Cardiac cycle"
+    ],
+    "note": "Pressure differences across valves determine opening and closure. In isovolumetric phases, ventricular pressure changes while all the valves are closed."
+  },
+  {
+    "topics": [
+      "Coronary and systemic vessels",
+      "Cardiac and vascular tissues"
+    ],
+    "note": "The myocardium receives its own coronary blood supply. Chamber walls and vessel walls differ according to their role in pumping, distributing or exchanging blood."
+  },
+  {
+    "topics": [
+      "Electrical conduction"
+    ],
+    "note": "The cardiac impulse normally passes from the sinoatrial node through atrial tissue and the atrioventricular conduction system to the ventricles."
+  },
+  {
+    "topics": [
+      "Hemodynamics",
+      "Fluid and pressure regulation"
+    ],
+    "note": "Blood flow depends on pressure difference and resistance. Pressure, flow and circulating volume are related quantities with different units."
+  },
+  {
+    "topics": [
+      "Airways and lungs",
+      "Pleura",
+      "Respiratory muscles"
+    ],
+    "note": "The pleura links lung movement to the chest wall through the pleural interface. Inspiratory muscle action changes thoracic volume and helps draw air inward."
+  },
+  {
+    "topics": [
+      "Ventilation and perfusion",
+      "Gas exchange",
+      "Perfusion and gas exchange"
+    ],
+    "note": "Ventilation supplies alveolar air and perfusion supplies capillary blood. Gas transfer depends on their matching and on partial-pressure gradients across the barrier."
+  },
+  {
+    "topics": [
+      "Gastrointestinal tract",
+      "Digestion and absorption",
+      "Gastrointestinal epithelium"
+    ],
+    "note": "Digestion breaks down food into absorbable components. The small intestinal epithelium provides a specialized surface for absorption."
+  },
+  {
+    "topics": [
+      "Liver and biliary system",
+      "Abdominal organs"
+    ],
+    "note": "The liver produces bile, which reaches the duodenum through the biliary system. Use the ducts, vessels and neighboring organs as separate orientation landmarks."
+  },
+  {
+    "topics": [
+      "Motility"
+    ],
+    "note": "Gastrointestinal smooth muscle helps mix and propel luminal contents. Mixing and net forward movement serve different functions."
+  },
+  {
+    "topics": [
+      "Kidneys and urinary tract",
+      "Nephron organization",
+      "Filtration and transport"
+    ],
+    "note": "Glomerular filtration transfers water and small solutes into the nephron. Tubular reabsorption and secretion modify this filtrate before excretion."
+  },
+  {
+    "topics": [
+      "Fluid regulation",
+      "Acid-base physiology",
+      "Acid-base integration"
+    ],
+    "note": "The kidneys regulate water, solute and acid excretion. In acid-base balance, renal handling of bicarbonate and acid complements pulmonary handling of carbon dioxide."
+  },
+  {
+    "topics": [
+      "Pelvic anatomy",
+      "Pelvic floor"
+    ],
+    "note": "The pelvic floor supports pelvic viscera and contributes to continence. Its muscular and connective components relate closely to openings for the pelvic outlets."
+  },
+  {
+    "topics": [
+      "Visceral innervation",
+      "Anatomical basis of symptoms",
+      "Referred pain"
+    ],
+    "note": "Visceral and somatic sensory inputs can converge within the nervous system. This helps explain pain perceived at a site different from its source."
+  },
+  {
+    "topics": [
+      "Lung and renal histology",
+      "Structure-function variation"
+    ],
+    "note": "Alveolar surfaces favor rapid gas diffusion. Renal filtration and tubular epithelia have different architectures suited to filtration and selective transport."
+  },
+  {
+    "topics": [
+      "Brain and spinal cord",
+      "Sensory and motor pathways"
+    ],
+    "note": "The brain and spinal cord integrate information. Ascending pathways convey sensory signals, while descending pathways influence motor activity."
+  },
+  {
+    "topics": [
+      "Neuronal signaling"
+    ],
+    "note": "Neuronal signals depend on ion gradients and changes in membrane conductance. Synaptic transmission connects electrical events to signaling between cells."
+  },
+  {
+    "topics": [
+      "Autonomic systems",
+      "Hormone signaling"
+    ],
+    "note": "Autonomic pathways deliver neural signals to target organs. Hormones reach targets through the circulation, and responses depend on receptors and tissue context."
+  },
+  {
+    "topics": [
+      "Peripheral nerve organization"
+    ],
+    "note": "Peripheral nerves contain axons grouped into fascicles with connective tissue sheaths. A nerve can contain both sensory and motor fibers."
+  },
+  {
+    "topics": [
+      "Eye and visual pathways"
+    ],
+    "note": "Light is focused on the retina, where photoreceptors initiate signaling. Retinal ganglion cell axons form the optic nerve."
+  },
+  {
+    "topics": [
+      "Ear and vestibular system"
+    ],
+    "note": "The cochlea transduces sound. Semicircular canals sense angular acceleration, while otolith organs respond to linear acceleration and gravity."
+  },
+  {
+    "topics": [
+      "Olfaction",
+      "Taste"
+    ],
+    "note": "Olfactory receptors respond to odorants and taste receptor cells respond to chemicals in the mouth. These distinct inputs both contribute to flavor."
+  },
+  {
+    "topics": [
+      "Somatosensory receptors"
+    ],
+    "note": "Somatosensory receptors encode different features of a stimulus, including touch, pressure, vibration and temperature."
+  },
+  {
+    "topics": [
+      "Pituitary and hypothalamus",
+      "Feedback loops"
+    ],
+    "note": "The hypothalamus regulates pituitary output. In many endocrine axes a downstream hormone feeds back to modulate upstream signaling."
+  },
+  {
+    "topics": [
+      "Thyroid and adrenal glands"
+    ],
+    "note": "Thyroid hormones influence metabolic activity. The adrenal cortex produces steroid hormones and the adrenal medulla produces catecholamines."
+  },
+  {
+    "topics": [
+      "Pancreatic endocrine cells"
+    ],
+    "note": "Pancreatic islets contain several endocrine cell types, including insulin-secreting beta cells and glucagon-secreting alpha cells."
+  },
+  {
+    "topics": [
+      "Male and female anatomy",
+      "Gametogenesis"
+    ],
+    "note": "The gonads support gamete production and hormone secretion. Reproductive ducts transport or support gametes and have distinct anatomical relationships."
+  },
+  {
+    "topics": [
+      "Reproductive cycles",
+      "Pregnancy physiology"
+    ],
+    "note": "Cyclic ovarian signals influence the endometrium. Pregnancy brings sustained changes in endocrine signaling, uterine structure and maternal circulation."
+  },
+  {
+    "topics": [
+      "Lymphatic vessels and nodes",
+      "Spleen and thymus",
+      "Lymph flow"
+    ],
+    "note": "Lymphatic vessels return interstitial fluid toward the circulation. Lymph nodes sample lymph, the spleen surveys blood and the thymus supports T-cell maturation."
+  },
+  {
+    "topics": [
+      "Immune cells"
+    ],
+    "note": "Immune cells have different roles in recognition, signaling and response. Their location in blood, lymphoid organs or other tissues influences what they encounter."
+  },
+  {
+    "topics": [
+      "Cranial nerves"
+    ],
+    "note": "Cranial nerves carry different combinations of sensory, motor and autonomic fibers. Trace origin, passage and distribution to relate anatomy to function."
+  },
+  {
+    "topics": [
+      "Clinical imaging relationships",
+      "Anatomical annotation"
+    ],
+    "note": "A reliable image annotation names the view, side, landmark and structure. Confirm identity on an adjacent section when possible."
+  },
+  {
+    "topics": [
+      "Multisystem homeostasis"
+    ],
+    "note": "Homeostatic regulation links a sensed variable with a response. Interactions between systems can stabilize one variable while changing another."
+  },
+  {
+    "topics": [
+      "Growth",
+      "Physiological aging",
+      "Functional reserve"
+    ],
+    "note": "Growth and aging affect structural capacity and functional reserve differently. A resting observation can look similar despite a difference in response to demand."
+  },
+  {
+    "topics": [
+      "Control variables",
+      "Models and assumptions",
+      "Quantitative model design"
+    ],
+    "note": "A model states which quantities vary, which are controlled and which relationships are assumed. Test its predictions against an observation outside the fitting process."
+  },
+  {
+    "topics": [
+      "Reproducibility",
+      "Image analysis"
+    ],
+    "note": "Reproducible image analysis records scale, orientation, segmentation criteria and any exclusions so another observer can repeat the measurement."
+  },
+  {
+    "topics": [
+      "Structural adaptation"
+    ],
+    "note": "Structural adaptation changes tissue organization in response to demand or injury. Describe the observed feature before attributing a cause."
+  },
+  {
+    "topics": [
+      "Literature appraisal",
+      "Ethical data use",
+      "Scientific presentation"
+    ],
+    "note": "An evidence-based presentation identifies the source, permitted use and limits of each dataset. Separate an image observation from the conclusion drawn from it."
+  },
+  {
+    "topics": [
+      "Atomic bonding",
+      "Macromolecular interactions"
+    ],
+    "note": "Covalent bonds share electrons. Noncovalent interactions depend on factors such as charge, distance and the surrounding solvent, and can act together to stabilize a complex."
+  },
+  {
+    "topics": [
+      "Water and pH",
+      "Buffers"
+    ],
+    "note": "pH reflects hydrogen ion activity. A buffer resists change through a weak acid and its conjugate base, with effectiveness depending on their amounts and ratio."
+  },
+  {
+    "topics": [
+      "Thermodynamics",
+      "Chemical equilibrium",
+      "ATP coupling"
+    ],
+    "note": "Free-energy change links a reaction to its direction under specified conditions. Coupling to another reaction can make the overall process favorable."
+  },
+  {
+    "topics": [
+      "Amino acid properties",
+      "Peptide bonds",
+      "Protein folding",
+      "Structural levels"
+    ],
+    "note": "Peptide bonds join amino acids into a backbone. Side-chain chemistry influences folding, and three-dimensional interactions support structure at several levels."
+  },
+  {
+    "topics": [
+      "Hemoglobin and binding",
+      "Protein-ligand interactions"
+    ],
+    "note": "Binding depends on the ligand, the binding site and the conditions. Hemoglobin's interacting subunits permit cooperative oxygen binding."
+  },
+  {
+    "topics": [
+      "Catalysis and activation energy",
+      "Enzyme activity"
+    ],
+    "note": "Catalysis lowers the activation barrier and increases reaction rate without shifting the equilibrium of the reaction."
+  },
+  {
+    "topics": [
+      "Michaelis–Menten kinetics",
+      "Inhibition",
+      "Allosteric control",
+      "Allostery and covalent regulation"
+    ],
+    "note": "For simple Michaelis–Menten behavior, the initial rate reaches half of its maximum at the Michaelis constant. Inhibitors and allosteric regulation can change the response curve."
+  },
+  {
+    "topics": [
+      "Enzyme assays",
+      "Absorbance principles",
+      "Calibration",
+      "Spectroscopy"
+    ],
+    "note": "A signal can estimate enzyme activity when its change over time is related to product formation or substrate loss. Calibration and background influence that interpretation."
+  },
+  {
+    "topics": [
+      "Water-soluble vitamins",
+      "Fat-soluble vitamins",
+      "Coenzyme roles",
+      "Deficiency mechanisms",
+      "Nutrient interactions"
+    ],
+    "note": "Vitamins differ in solubility, storage and biological roles. Some are precursors of coenzymes, so inadequate availability can disrupt several reactions that use the same cofactor."
+  },
+  {
+    "topics": [
+      "Carbohydrate structures"
+    ],
+    "note": "Carbohydrates differ in their monomers, linkages and branching. Similar sugar compositions can form polymers with different biological properties."
+  },
+  {
+    "topics": [
+      "Lipid classes",
+      "Membranes",
+      "Lipid bilayers"
+    ],
+    "note": "Amphipathic lipids assemble into bilayers in water. Storage lipids and membrane lipids differ in their polar groups and typical cellular roles."
+  },
+  {
+    "topics": [
+      "Nucleotide chemistry",
+      "Purine and pyrimidine synthesis",
+      "Salvage pathways",
+      "Nucleotide balance",
+      "Replication substrates"
+    ],
+    "note": "A nucleotide contains a base, sugar and phosphate. Synthesis and salvage supply nucleotide pools, and DNA polymerization uses deoxyribonucleoside triphosphates."
+  },
+  {
+    "topics": [
+      "Concentration and units",
+      "Measurement uncertainty",
+      "Reference intervals and uncertainty"
+    ],
+    "note": "Report a measured concentration with its units and method. A reference interval describes a defined reference population and is distinct from the uncertainty of one measurement."
+  },
+  {
+    "topics": [
+      "Scientific integrity",
+      "Reproducible analysis",
+      "Scientific report"
+    ],
+    "note": "Preserve the original observation, record transformations and distinguish measured from inferred values. A report should let a reader trace a figure back to its inputs."
+  },
+  {
+    "topics": [
+      "Gluconeogenesis",
+      "Glycogen metabolism"
+    ],
+    "note": "Gluconeogenesis produces glucose from noncarbohydrate precursors. Glycogen breakdown mobilizes previously stored glucose units. These are different sources of substrate."
+  },
+  {
+    "topics": [
+      "Pentose phosphate pathway"
+    ],
+    "note": "The pentose phosphate pathway supplies NADPH for reductive processes and pentose phosphates for nucleotide metabolism."
+  },
+  {
+    "topics": [
+      "TCA cycle and oxidative phosphorylation",
+      "Redox reactions",
+      "Electron transport",
+      "Chemiosmosis"
+    ],
+    "note": "Oxidation transfers electrons from donors to acceptors. Mitochondrial electron transfer helps build a proton gradient that can drive ATP synthesis."
+  },
+  {
+    "topics": [
+      "Fatty acid oxidation",
+      "Lipid synthesis",
+      "Ketone bodies"
+    ],
+    "note": "Fatty-acid oxidation yields acetyl-CoA and reducing equivalents. Fatty-acid synthesis draws on energy and reducing power. The liver can use acetyl-CoA to form ketone bodies."
+  },
+  {
+    "topics": [
+      "Cholesterol",
+      "Lipoprotein transport"
+    ],
+    "note": "Cholesterol is a membrane component and precursor of several molecules. Lipoproteins carry hydrophobic lipids in plasma within particles with a water-compatible surface."
+  },
+  {
+    "topics": [
+      "Reactive oxygen species",
+      "Oxidative stress"
+    ],
+    "note": "Reactive oxygen species also participate in signaling. Oxidative stress arises when oxidant production and protective responses are out of balance."
+  },
+  {
+    "topics": [
+      "Insulin and glucagon signaling",
+      "Fed and fasting states",
+      "Tissue specialization",
+      "Energy balance"
+    ],
+    "note": "Insulin and glucagon help coordinate fuel storage and mobilization. The result depends on tissue-specific transporters and enzymes as well as nutritional state."
+  },
+  {
+    "topics": [
+      "Transport proteins",
+      "Electrochemical gradients"
+    ],
+    "note": "Channels and transporters permit selected solutes to cross membranes. For an ion, both concentration difference and electrical potential influence the driving force."
+  },
+  {
+    "topics": [
+      "Membrane signaling",
+      "Receptors and second messengers",
+      "Kinase cascades",
+      "Calcium signaling",
+      "Phosphorylation",
+      "Feedback"
+    ],
+    "note": "A receptor can initiate changes in second messengers or protein phosphorylation. Calcium signals and kinase cascades are shaped by amplification and feedback."
+  },
+  {
+    "topics": [
+      "Organelle specialization",
+      "Skeletal muscle",
+      "Adipose tissue",
+      "Kidney and interorgan exchange"
+    ],
+    "note": "Compartments and tissues specialize. Adipose tissue stores and releases fuel, skeletal muscle uses substrates for work, and kidneys exchange solutes with plasma."
+  },
+  {
+    "topics": [
+      "Flux versus concentration",
+      "Tracer concepts"
+    ],
+    "note": "A metabolite pool can remain constant while material flows through it. Tracking a distinguishable label provides information about movement that an isolated concentration cannot."
+  },
+  {
+    "topics": [
+      "Rate models",
+      "Synthetic pathway data",
+      "Experimental assumptions",
+      "Synthetic data analysis",
+      "Model evaluation"
+    ],
+    "note": "Compare a model's predicted rate with independent data. A synthetic dataset can test an assumption or calculation but cannot establish the biological validity of the assumption."
+  },
+  {
+    "topics": [
+      "Transamination",
+      "Ammonia transport",
+      "Urea cycle",
+      "Amino acid carbon skeletons"
+    ],
+    "note": "Transamination transfers amino groups between molecules. Nitrogen can travel in compounds such as glutamine and be eliminated as urea, while carbon skeletons have separate metabolic fates."
+  },
+  {
+    "topics": [
+      "One-carbon metabolism"
+    ],
+    "note": "One-carbon units carried by folate derivatives participate in nucleotide synthesis and methyl-group metabolism. Different oxidation states support different reactions."
+  },
+  {
+    "topics": [
+      "Degradation"
+    ],
+    "note": "Nucleotide breakdown separates the fate of the sugar, phosphate and base. In humans, purine degradation contributes to uric acid formation."
+  },
+  {
+    "topics": [
+      "Chromatin",
+      "Transcription",
+      "RNA processing",
+      "Translation",
+      "Protein turnover"
+    ],
+    "note": "Chromatin organization affects access to DNA. Transcription produces RNA, processing can modify the transcript, translation produces a polypeptide, and turnover changes protein abundance."
+  },
+  {
+    "topics": [
+      "Protein misfolding",
+      "Enzyme defects",
+      "Mitochondrial disorders"
+    ],
+    "note": "A folding or enzyme defect may reduce effective activity even if protein is present. A mitochondrial defect can alter energy supply differently across tissues."
+  },
+  {
+    "topics": [
+      "Cancer metabolism concepts"
+    ],
+    "note": "Rapidly dividing cells need carbon and nitrogen for biomass as well as energy. Metabolic behavior varies across tumors and their environments."
+  },
+  {
+    "topics": [
+      "Biochemical measurement interpretation",
+      "Liver and kidney marker principles",
+      "Glucose and lipid markers"
+    ],
+    "note": "A marker may reflect injury, clearance, substrate availability or regulation. Interpretation depends on the mechanism, timing and uncertainty of the measurement."
+  },
+  {
+    "topics": [
+      "Chromatography concepts",
+      "Electrophoresis interpretation"
+    ],
+    "note": "Chromatography separates components by their differing interactions with phases. Electrophoretic migration depends on mobility in an electric field under the stated conditions."
+  },
+  {
+    "topics": [
+      "Immunoassay principles",
+      "Method performance"
+    ],
+    "note": "Immunoassays use molecular recognition to produce a signal. Cross-reactivity, interference and the calibrated measurement range affect method performance."
+  },
+  {
+    "topics": [
+      "Proteomics",
+      "Metabolomics",
+      "Network models",
+      "Data normalization",
+      "Biological variability"
+    ],
+    "note": "Proteomics measures features of proteins and metabolomics measures small molecules. Normalization, biological variation and sampling influence both layers of a network comparison."
+  },
+  {
+    "topics": [
+      "Experimental structural data",
+      "Structure prediction limitations",
+      "Molecular dynamics concepts",
+      "Biophysical measurements"
+    ],
+    "note": "A coordinate model represents a structure under specified conditions. Predictions and simulated trajectories depend on assumptions and require comparison with independent biophysical observations."
+  },
+  {
+    "topics": [
+      "Experimental design",
+      "Controls and replication",
+      "Statistics",
+      "Mechanistic research question",
+      "Literature synthesis"
+    ],
+    "note": "A mechanistic question should specify a predicted difference and an appropriate comparison. Independent replication and uncertainty estimates shape how a result fits the wider literature."
+  },
+  {
+    "topics": [
+      "DNA organization",
+      "Chromosomes and chromatin",
+      "Chromosome structure",
+      "Genome organization"
+    ],
+    "note": "DNA is packaged with proteins into chromatin. Organization ranges from local DNA–protein interactions to chromosomes with defined regions and segregation machinery."
+  },
+  {
+    "topics": [
+      "Replication and repair",
+      "DNA damage and repair"
+    ],
+    "note": "Replication copies genetic information. Repair addresses damage or mismatches, and an unrepaired change can become fixed during later replication."
+  },
+  {
+    "topics": [
+      "RNA processing and translation",
+      "Gene regulation",
+      "Developmental gene regulation"
+    ],
+    "note": "Changes in access to DNA, transcription, RNA processing, translation or degradation can alter expression during development without changing the underlying DNA sequence."
+  },
+  {
+    "topics": [
+      "Cell cycle",
+      "Mitosis and meiosis",
+      "Chromosome number",
+      "Aneuploidy"
+    ],
+    "note": "DNA replication precedes chromosome segregation. Errors in segregation can produce cells with an extra or missing chromosome."
+  },
+  {
+    "topics": [
+      "Organelles",
+      "Cell signaling",
+      "Enzymes",
+      "Energy metabolism"
+    ],
+    "note": "Organelles localize reactions, enzymes catalyze them, and signals coordinate their activity with the energy demands of the cell."
+  },
+  {
+    "topics": [
+      "Alleles and genotype",
+      "Phenotype",
+      "Mendelian patterns"
+    ],
+    "note": "Alleles are alternative forms at a locus. A genotype describes the alleles present, while a phenotype also depends on expression, environment and the trait definition."
+  },
+  {
+    "topics": [
+      "Segregation",
+      "Independent assortment",
+      "Probability",
+      "Probability models"
+    ],
+    "note": "Segregation distributes a pair of alleles into gametes. Multiplying probabilities across loci assumes the relevant events are independent under the stated model."
+  },
+  {
+    "topics": [
+      "Sequence alignment principles",
+      "DNA and RNA measurement",
+      "Experimental controls",
+      "Interpretation limits",
+      "Sequence comparison"
+    ],
+    "note": "Alignment compares sequences under a scoring model. It does not measure expression. A measurement of DNA or RNA abundance needs its own controls and interpretation."
+  },
+  {
+    "topics": [
+      "Sampling",
+      "Descriptive statistics",
+      "Scientific notation",
+      "Sampling error"
+    ],
+    "note": "Write very large or small quantities as a coefficient times a power of ten. Describe a sample's center and spread separately from uncertainty about the population."
+  },
+  {
+    "topics": [
+      "Pedigrees",
+      "Sex-linked inheritance",
+      "Mitochondrial inheritance",
+      "Family history limitations"
+    ],
+    "note": "A pedigree records observed relationships and phenotypes. Sex-linked and mitochondrial inheritance predict different transmission patterns, but small or incompletely observed families can be ambiguous."
+  },
+  {
+    "topics": [
+      "Penetrance and expressivity"
+    ],
+    "note": "Penetrance is the proportion with a specified genotype who display the defined phenotype. Expressivity describes variation in the phenotype among those who express it."
+  },
+  {
+    "topics": [
+      "Point and structural variants",
+      "Variant consequences",
+      "Variant classification principles",
+      "Functional evidence"
+    ],
+    "note": "Variants range from single-base changes to large rearrangements. A proposed consequence depends on genomic context and the strength of functional and other evidence."
+  },
+  {
+    "topics": [
+      "Recombination",
+      "Genetic maps",
+      "Marker concepts",
+      "Mapping limitations"
+    ],
+    "note": "A marker tracks an observable genomic location. Recombination patterns can inform genetic distance, which need not be proportional to physical distance across a chromosome."
+  },
+  {
+    "topics": [
+      "Linkage disequilibrium"
+    ],
+    "note": "Linkage disequilibrium is a nonrandom association of alleles at different loci in a population. Observed association can reflect population history as well as physical proximity."
+  },
+  {
+    "topics": [
+      "Epistasis",
+      "Polygenic traits",
+      "Heritability",
+      "Gene-environment interaction",
+      "Complex phenotypes",
+      "Variance components",
+      "Heritability interpretation",
+      "Environmental effects"
+    ],
+    "note": "Effects at different loci can interact, and environment can modify trait variation. Heritability describes variation in a particular population and setting."
+  },
+  {
+    "topics": [
+      "Karyotype interpretation"
+    ],
+    "note": "A karyotype reveals chromosome number and comparatively large structural changes. Its resolving power limits the size of changes it can detect."
+  },
+  {
+    "topics": [
+      "Mosaicism",
+      "Imprinting"
+    ],
+    "note": "Mosaicism describes genetically distinct cell populations within one individual. Imprinting describes expression differences associated with the parental origin of an allele."
+  },
+  {
+    "topics": [
+      "Consent and privacy",
+      "Privacy",
+      "Counseling principles",
+      "Informed consent",
+      "Incidental findings"
+    ],
+    "note": "Consent for genetic testing includes expectations about data use and additional findings. Family implications and a person's preferences affect how results are discussed."
+  },
+  {
+    "topics": [
+      "Genetic test interpretation concepts",
+      "Responsible interpretation",
+      "Evidence strength",
+      "Uncertainty",
+      "Non-deterministic risk communication"
+    ],
+    "note": "Distinguish whether a finding was measured reliably, how strongly it supports an interpretation, and how that interpretation changes risk. Communicate uncertainty at each step."
+  },
+  {
+    "topics": [
+      "Bias",
+      "Representation in datasets",
+      "Ancestry and genetic variation",
+      "Equity"
+    ],
+    "note": "Comparisons depend on how a population was sampled and represented. Ancestry, social categories and study recruitment describe different things."
+  },
+  {
+    "topics": [
+      "Allele frequencies",
+      "Hardy–Weinberg expectations",
+      "Population frequency"
+    ],
+    "note": "Allele frequency counts copies among the alleles sampled at a locus. Under Hardy–Weinberg assumptions, two alleles with frequencies p and q give expected genotype proportions p², 2pq and q²."
+  },
+  {
+    "topics": [
+      "Selection",
+      "Genetic drift",
+      "Migration and population structure",
+      "Mutation and variation",
+      "Adaptation"
+    ],
+    "note": "Selection changes frequencies through differences in reproductive success. Drift is sampling variation. Migration and mutation supply additional sources of frequency change."
+  },
+  {
+    "topics": [
+      "Neutral theory"
+    ],
+    "note": "Neutral theory considers changes with little effect on fitness, whose frequencies can change through drift. A widespread allele need not be a beneficial adaptation."
+  },
+  {
+    "topics": [
+      "Speciation",
+      "Phylogenetic inference",
+      "Comparative genomics"
+    ],
+    "note": "A phylogenetic tree is a hypothesis about relatedness inferred from selected evidence. A gene tree can differ from a species history."
+  },
+  {
+    "topics": [
+      "Trait distributions"
+    ],
+    "note": "A trait distribution summarizes observed values across individuals. Its shape, center and spread are distinct from the biological explanation for variation."
+  },
+  {
+    "topics": [
+      "Association concepts",
+      "Multiple testing",
+      "Association limitations",
+      "Genome-wide association"
+    ],
+    "note": "An association identifies a statistical relationship. Multiple comparisons, linkage, confounding and population structure can complicate inference about cause."
+  },
+  {
+    "topics": [
+      "Sequencing concepts",
+      "Annotation",
+      "Genome annotation",
+      "Reference data"
+    ],
+    "note": "Sequence evidence is interpreted relative to reference data. Annotation assigns proposed features or functions, and both reference version and evidence quality matter."
+  },
+  {
+    "topics": [
+      "Reproducible computation",
+      "Visualization",
+      "Workflow reproducibility",
+      "Synthetic or public non-sensitive data"
+    ],
+    "note": "Record data provenance, reference version, transformations and exclusions. A plot of synthetic or public data must identify which kind of data it displays."
+  },
+  {
+    "topics": [
+      "Monogenic disease mechanisms",
+      "Complex disease risk"
+    ],
+    "note": "Monogenic conditions center on variation at one locus, although expression can vary. Complex disease risk can reflect many genetic and environmental influences."
+  },
+  {
+    "topics": [
+      "Somatic variants"
+    ],
+    "note": "A somatic variant is present in a subset of cells acquired after fertilization. A tumor finding does not alone identify an inherited variant."
+  },
+  {
+    "topics": [
+      "Pharmacogenomic concepts"
+    ],
+    "note": "Pharmacogenomics studies how genetic variation relates to medicine response or disposition. Evidence for a particular association and clinical context determine its interpretation."
+  },
+  {
+    "topics": [
+      "Transcriptomics",
+      "Epigenomics",
+      "Single-cell concepts",
+      "Multi-omics integration"
+    ],
+    "note": "Transcriptomics measures RNA and epigenomics examines features such as chromatin state. Single-cell measurements can reveal differences otherwise averaged across cells."
+  },
+  {
+    "topics": [
+      "Question formulation",
+      "Limitations"
+    ],
+    "note": "A clear research question identifies the population, comparison and outcome. State which conclusions the data leave unresolved."
+  },
+  {
+    "topics": [
+      "PCR concepts",
+      "Measurement controls",
+      "Signal and noise",
+      "Contamination awareness"
+    ],
+    "note": "PCR amplifies nucleic acid targets in a model of repeated copying. A signal may include background or contamination, so its interpretation depends on controls and context."
+  },
+  {
+    "topics": [
+      "DNA and RNA",
+      "Proteins",
+      "Gene expression systems",
+      "Gene expression and regulatory networks"
+    ],
+    "note": "DNA stores sequence information, RNA can carry or regulate its use, and proteins carry out many cellular functions. Expression and final functional activity are separate observations."
+  },
+  {
+    "topics": [
+      "Kinetics",
+      "Biomolecular thermodynamics",
+      "Reaction kinetics"
+    ],
+    "note": "Thermodynamics describes direction and equilibrium, while kinetics describes the rate of change. Favorable equilibrium does not imply a fast response."
+  },
+  {
+    "topics": [
+      "Molecular interactions",
+      "Protein structure-function",
+      "Binding affinity",
+      "Molecular recognition",
+      "Ligand binding, affinity and occupancy",
+      "Antibody binding"
+    ],
+    "note": "Molecular recognition depends on interacting surfaces and their environment. Affinity describes binding strength, and occupancy additionally depends on free ligand concentration."
+  },
+  {
+    "topics": [
+      "Transport",
+      "Mass balance concepts",
+      "System boundaries"
+    ],
+    "note": "A system boundary determines which material flows count as inputs and outputs. Movement across the boundary differs from chemical transformation within it."
+  },
+  {
+    "topics": [
+      "Calculus concepts",
+      "Linear models",
+      "Mathematical models"
+    ],
+    "note": "In a linear model the slope is the output change per unit input change. A derivative generalizes local slope to a relationship that can vary across its range."
+  },
+  {
+    "topics": [
+      "Programming foundations",
+      "Sequence evidence",
+      "Data structures",
+      "Data provenance",
+      "Databases and provenance"
+    ],
+    "note": "A data structure determines how information can be stored and retrieved. Record identifiers, provenance and transformations before comparing results from different sources."
+  },
+  {
+    "topics": [
+      "Absorbance",
+      "UV-visible spectrophotometry",
+      "Beer–Lambert law and optical measurement"
+    ],
+    "note": "Absorbance relates incident and transmitted light. The Beer–Lambert model links absorbance with concentration and optical path length within the model's applicable range."
+  },
+  {
+    "topics": [
+      "Fluorescence principles",
+      "Fluorescence and microscopy"
+    ],
+    "note": "Fluorescence separates excitation from detected emission. Optical filters, background and detector response influence the contrast seen in a microscopy image."
+  },
+  {
+    "topics": [
+      "Data visualization",
+      "Calibration, noise and uncertainty",
+      "Signal calibration",
+      "Background noise"
+    ],
+    "note": "Show units, background, calibration range and uncertainty with a signal. A precise plotted value can still be biased by the measurement system."
+  },
+  {
+    "topics": [
+      "Laboratory safety principles",
+      "Risk assessment",
+      "Biosafety and bioethics",
+      "Dual-use awareness",
+      "Risk communication",
+      "Safety assessment"
+    ],
+    "note": "Identify intended use, people affected, plausible unintended effects and uncertainties before assessing a biotechnology proposal. Safety review and clear risk communication are distinct responsibilities."
+  },
+  {
+    "topics": [
+      "Sensors and transducers",
+      "Measurement and signal conditioning",
+      "Electrochemical sensing and chromatography concepts"
+    ],
+    "note": "A transducer converts a physical or chemical property into a measurable signal. Chromatographic separation and electrochemical detection address different parts of a measurement."
+  },
+  {
+    "topics": [
+      "Recombinant DNA concepts",
+      "Genome editing mechanisms",
+      "Design constraints",
+      "Off-target and ethical limitations",
+      "Synthetic biology principles"
+    ],
+    "note": "Genetic engineering proposals link a proposed sequence-level change to an intended biological outcome. Unintended effects, uncertainty and governance limit what can be concluded from the proposed change alone."
+  },
+  {
+    "topics": [
+      "Metabolic networks",
+      "Cellular signaling",
+      "Cell differentiation",
+      "Systems modeling",
+      "Molecular response and feedback",
+      "Simulation assumptions"
+    ],
+    "note": "A network model represents selected influences among cellular variables. Feedback and cell state can alter a response even when the external input looks the same."
+  },
+  {
+    "topics": [
+      "Biomaterials",
+      "Material properties",
+      "Cell-material interaction",
+      "Scaffolds conceptually",
+      "Biocompatibility",
+      "Regenerative medicine limitations"
+    ],
+    "note": "Scaffolds provide physical and chemical surroundings for cells. Compatibility depends on the material, mechanical context and tissue response, so no single property establishes biological function."
+  },
+  {
+    "topics": [
+      "Environmental impact",
+      "Agricultural and environmental applications",
+      "Responsible innovation",
+      "Sustainability"
+    ],
+    "note": "Environmental impact depends on the application, context and life cycle. Compare the proposed benefit with effects on resources, ecosystems and affected communities."
+  },
+  {
+    "topics": [
+      "Quality by design principles",
+      "Process systems overview",
+      "Quality attributes",
+      "Variability",
+      "Monitoring concepts",
+      "Product consistency",
+      "Quality assurance"
+    ],
+    "note": "Quality attributes describe properties relevant to intended use. Monitoring variation over time helps distinguish a consistent process from an isolated acceptable measurement."
+  },
+  {
+    "topics": [
+      "Enzyme mechanisms and inhibition"
+    ],
+    "note": "Enzymes increase reaction rates by lowering the activation barrier. Inhibition can alter apparent kinetic parameters under a specified model."
+  },
+  {
+    "topics": [
+      "Structure prediction and experimental evidence",
+      "Computational discovery and docking limitations"
+    ],
+    "note": "A predicted structure or docking pose proposes a geometry. It does not by itself measure binding affinity, cellular activity or benefit."
+  },
+  {
+    "topics": [
+      "Vaccine platform concepts",
+      "Biologics",
+      "Biopharmaceuticals",
+      "Cell and gene therapy concepts"
+    ],
+    "note": "Biologics comprise diverse products, including antibodies and some vaccines. Cell and gene therapies have distinct biological mechanisms, evidence needs and follow-up questions."
+  },
+  {
+    "topics": [
+      "Diagnostic technologies",
+      "Selectivity",
+      "Sensitivity",
+      "Measurement validation"
+    ],
+    "note": "Distinguish analytical sensitivity to signal changes, selectivity for an analyte and the clinical performance of a diagnostic classification. Each requires a defined comparison."
+  },
+  {
+    "topics": [
+      "Documentation",
+      "Intellectual property concepts",
+      "Responsible translation",
+      "Regulatory pathways conceptually"
+    ],
+    "note": "Documentation links evidence to an intended use and claim. Intellectual property, ethical acceptability and regulatory review address different questions and may vary by jurisdiction."
+  },
+  {
+    "topics": [
+      "Synthetic process data",
+      "Statistical comparison",
+      "Error propagation",
+      "Model validation",
+      "Statistical significance",
+      "Interpretation limitations"
+    ],
+    "note": "Synthetic observations can illustrate a statistical comparison. Propagate measurement uncertainty, inspect model errors and distinguish effect size from statistical significance."
+  },
+  {
+    "topics": [
+      "Therapeutic hypotheses and target validation",
+      "Target-based and phenotypic discovery",
+      "Screening principles and assay interference",
+      "Hit-to-lead characterization",
+      "Structure–activity relationship interpretation",
+      "Selectivity, exposure and safety evidence",
+      "Drug discovery evidence capstone"
+    ],
+    "note": "A screening signal suggests a hypothesis. Assay interference, selectivity, exposure and reproducible observations shape how confidently a hit can be linked to a target and a biological effect."
+  },
+  {
+    "topics": [
+      "Omics integration"
+    ],
+    "note": "Omics layers measure different quantities. Integrating them requires compatible samples, identifiers, normalization and an account of uncertainty at each layer."
+  },
+  {
+    "topics": [
+      "Optimization concepts",
+      "Experimental design at conceptual level",
+      "Research or engineering design question",
+      "Synthetic or safe public data",
+      "Conceptual model"
+    ],
+    "note": "Optimization finds a preferred value under a stated objective and constraints. A conceptual model or synthetic dataset can illustrate that objective without proving real-world performance."
+  },
+  {
+    "topics": [
+      "Literature review",
+      "Ethics",
+      "Needs assessment",
+      "Risk-benefit reasoning",
+      "Research ethics and reproducibility"
+    ],
+    "note": "A needs assessment identifies the problem and stakeholders. A responsible literature synthesis documents relevant evidence, uncertainty, potential harms and limits of transfer to the intended setting."
+  },
+  {
+    "topics": [
+      "Nonclinical evidence and translation",
+      "Biomarkers and model limitations",
+      "Clinical research and trial phases",
+      "Benefit-risk and regulatory review",
+      "Post-market safety"
+    ],
+    "note": "Nonclinical findings, biomarkers and patient outcomes answer different questions. Clinical research and postmarket monitoring extend evidence on benefit and harm in the intended population."
+  },
+  {
+    "topics": [
+      "Bacterial envelopes and cell structure",
+      "Morphology"
+    ],
+    "note": "Cell shape and envelope organization are separate descriptive features. Microscopic appearance can narrow a comparison but rarely establishes identity on its own."
+  },
+  {
+    "topics": [
+      "Growth and division concepts",
+      "Genetic diversity",
+      "Genetic information",
+      "Cell regulation"
+    ],
+    "note": "Binary fission partitions a bacterial cell after genetic material has been copied. Sequence variation and regulation are distinct sources of differences among cells."
+  },
+  {
+    "topics": [
+      "Metabolism",
+      "Nutrient cycles",
+      "Aerobic and anaerobic metabolism",
+      "Fermentation concepts",
+      "Nutrient cycling",
+      "Community metabolism"
+    ],
+    "note": "Respiration and fermentation conserve energy by different mechanisms. In communities, the products of one organism's metabolism can become substrates for another."
+  },
+  {
+    "topics": [
+      "Domains of life",
+      "Archaea",
+      "Taxonomy",
+      "Evolutionary relationships",
+      "Classification limitations"
+    ],
+    "note": "Bacteria, Archaea and Eukarya are domains of cellular life. Taxonomy names and groups organisms, while phylogenetic evidence informs hypotheses about relatedness."
+  },
+  {
+    "topics": [
+      "Microbial ecology",
+      "Microbiomes",
+      "Community interactions",
+      "Environmental variation",
+      "Ecosystem function",
+      "Fungal ecology",
+      "Environmental adaptation",
+      "Ecological impact"
+    ],
+    "note": "A microbial community is shaped by interactions among organisms and with their environment. Composition, abundance and ecological function describe different features."
+  },
+  {
+    "topics": [
+      "Microscope optics",
+      "Image interpretation",
+      "Staining concepts",
+      "Limits of identification"
+    ],
+    "note": "Staining can increase contrast, but identification also depends on resolution, scale and the features visible. An image contains only the sampled field."
+  },
+  {
+    "topics": [
+      "Biosafety principles",
+      "Aseptic concepts",
+      "Safe supervised practical requirements",
+      "Safe research ethics",
+      "Biosafety",
+      "Authorized supervised assessment"
+    ],
+    "note": "Biosafety protects people and the environment. Aseptic practice addresses unwanted contamination. Practical competence requires authorized supervision and observed performance."
+  },
+  {
+    "topics": [
+      "Viral genome types",
+      "Capsids and envelopes",
+      "Host dependence",
+      "Life cycle concepts",
+      "Cellular versus acellular entities"
+    ],
+    "note": "Viruses contain genetic material in a protein capsid, and some also have a lipid envelope. Their dependence on host cells distinguishes their life cycles from cellular division."
+  },
+  {
+    "topics": [
+      "Immune interactions",
+      "Host interactions",
+      "Host interaction",
+      "Host specificity concepts",
+      "Immune evasion concepts",
+      "Host susceptibility",
+      "Host–microbe context"
+    ],
+    "note": "Host susceptibility and immune recognition help explain why encounters with microbes can have different outcomes. A finding in one host context does not establish its meaning in another."
+  },
+  {
+    "topics": [
+      "Yeast and mold morphology",
+      "Antifungal mechanism concepts"
+    ],
+    "note": "Yeasts commonly appear as individual cells, while molds form filaments. Fungal cells contain structures and sterols that can serve as antifungal targets."
+  },
+  {
+    "topics": [
+      "Protozoan diversity",
+      "Helminth biology",
+      "Epidemiological context"
+    ],
+    "note": "Protozoa are single-celled eukaryotes, while helminths are multicellular animals. Both biological organization and population context matter when interpreting epidemiological patterns."
+  },
+  {
+    "topics": [
+      "Variation",
+      "Horizontal transfer concepts",
+      "Evolution",
+      "Diversity"
+    ],
+    "note": "Genetic variation can arise within lineages or be acquired across lineages. Patterns of diversity reflect a population history, not a single universal pathway."
+  },
+  {
+    "topics": [
+      "Innate barriers",
+      "Phagocytosis",
+      "Adaptive immunity",
+      "Antigen recognition",
+      "Immunological memory",
+      "Vaccination principles"
+    ],
+    "note": "Physical barriers and phagocytes contribute to innate defense. Adaptive responses recognize particular antigens and can form memory, a basis for vaccination."
+  },
+  {
+    "topics": [
+      "Colonization and infection distinction",
+      "Inflammation",
+      "Inflammatory injury",
+      "Contamination versus colonization versus disease"
+    ],
+    "note": "A detected microbe may reflect contamination, colonization or infection. Inflammation indicates a host response and can also cause tissue injury or occur without infection."
+  },
+  {
+    "topics": [
+      "Hypersensitivity",
+      "Autoimmunity",
+      "Immunodeficiency"
+    ],
+    "note": "Hypersensitivity involves damaging immune responses. Autoimmunity concerns responses to self antigens, while immunodeficiency involves inadequate components of defense."
+  },
+  {
+    "topics": [
+      "Targets and selectivity",
+      "Resistance concepts",
+      "Susceptibility interpretation",
+      "Stewardship",
+      "Adverse-effect concepts",
+      "Susceptibility reporting principles"
+    ],
+    "note": "Selective antimicrobial action depends on a biological target. Susceptibility findings and possible adverse effects are different pieces of evidence in stewardship decisions."
+  },
+  {
+    "topics": [
+      "Water and sanitation",
+      "Food safety principles",
+      "Environmental monitoring",
+      "Population health",
+      "Infection prevention"
+    ],
+    "note": "Public health safeguards can interrupt exposure through water, food and shared environments. Monitoring data must be interpreted with their sampling locations and time periods."
+  },
+  {
+    "topics": [
+      "Controls",
+      "Microbial data bias",
+      "Causal interpretation",
+      "Sampling limitations",
+      "Molecular test concepts"
+    ],
+    "note": "A test detects a defined target in a sample. Sampling bias, background and controls affect interpretation, and detection alone does not establish causation."
+  },
+  {
+    "topics": [
+      "Surveillance",
+      "Outbreak data interpretation"
+    ],
+    "note": "Surveillance depends on consistent definitions, denominators and reporting. A rise in reports can reflect a real change, improved detection or both."
+  },
+  {
+    "topics": [
+      "Sequence classification",
+      "Phylogenetic evidence"
+    ],
+    "note": "Reference choice and sampling influence sequence classifications and phylogenetic trees. Relatedness is an inference supported to varying degrees by the available evidence."
+  },
+  {
+    "topics": [
+      "Laboratory quality systems",
+      "Responsible reporting",
+      "Safe public or synthetic data"
+    ],
+    "note": "Traceable reporting distinguishes measured, inferred and synthetic data. Include the measurement limitations and the context in which the result was obtained."
+  },
+  {
+    "topics": [
+      "Drug targets",
+      "Receptor classes",
+      "Molecular targets",
+      "Target specificity"
+    ],
+    "note": "Receptors, enzymes, channels and transporters are distinct target classes. The same target can occur in multiple tissues, so molecular selectivity does not guarantee a single organ effect."
+  },
+  {
+    "topics": [
+      "Therapeutic and adverse effects",
+      "Adverse effects",
+      "Toxicity concepts"
+    ],
+    "note": "An effect's significance depends on its magnitude, location, timing and the person's goals. A target-mediated effect can be useful in one tissue and harmful in another."
+  },
+  {
+    "topics": [
+      "Evidence limitations",
+      "Statistical uncertainty",
+      "Evidence limits",
+      "Translational evidence",
+      "Clinical study evidence",
+      "Model limitations"
+    ],
+    "note": "A model, a laboratory observation and a clinical comparison support different kinds of claims. Record the studied population, endpoint and uncertainty before extrapolating."
+  },
+  {
+    "topics": [
+      "Absorption",
+      "Distribution"
+    ],
+    "note": "Absorption describes entry into the systemic circulation from an administration site. Distribution describes exchange between blood and tissues."
+  },
+  {
+    "topics": [
+      "Clearance",
+      "Half-life",
+      "Normalized elimination",
+      "Renal clearance"
+    ],
+    "note": "Clearance relates elimination rate to concentration. Under simple first-order conditions, a constant fraction of the remaining amount is eliminated in each half-life."
+  },
+  {
+    "topics": [
+      "Model assumptions",
+      "Concentration units",
+      "Binding models",
+      "Exposure-response"
+    ],
+    "note": "Concentration is an amount per volume and must carry units. A simple occupancy model assumes equilibrium and specifies the relationship between concentration and fraction bound."
+  },
+  {
+    "topics": [
+      "Affinity and efficacy",
+      "Concentration-response",
+      "Agonism and antagonism"
+    ],
+    "note": "Affinity describes binding, while efficacy describes the response a bound ligand can produce. An antagonist can bind without producing the response of an agonist."
+  },
+  {
+    "topics": [
+      "Allostery",
+      "Signal transduction",
+      "G protein-coupled receptors",
+      "Kinases",
+      "Feedback and adaptation"
+    ],
+    "note": "Allosteric binding can alter a target's response at another site. G protein and kinase pathways can amplify signals, and feedback can modify the response over time."
+  },
+  {
+    "topics": [
+      "Physiology",
+      "Biochemistry",
+      "Homeostasis"
+    ],
+    "note": "Homeostatic feedback links changes in a physiological variable to compensatory responses. A biochemical effect at a target can therefore differ from the final organ response."
+  },
+  {
+    "topics": [
+      "Interactions",
+      "Therapeutic index concepts",
+      "Safety concepts",
+      "Medication safety"
+    ],
+    "note": "An interaction can alter exposure or response. A therapeutic index compares specified beneficial and toxic endpoints under defined conditions and cannot predict every individual's risk."
+  },
+  {
+    "topics": [
+      "Pharmacovigilance",
+      "Ethical communication",
+      "Safety signals",
+      "Postmarketing evidence"
+    ],
+    "note": "Pharmacovigilance collects and evaluates safety information after use in broader populations. A signal is a reason to investigate, and uncertainty should accompany its communication."
+  },
+  {
+    "topics": [
+      "Cholinergic signaling",
+      "Adrenergic signaling",
+      "Receptor subtypes",
+      "Autonomic effects"
+    ],
+    "note": "Autonomic signaling includes cholinergic and adrenergic pathways. A response depends on receptor subtype, distribution and baseline autonomic tone."
+  },
+  {
+    "topics": [
+      "Vascular tone",
+      "Cardiac conduction",
+      "Contractility"
+    ],
+    "note": "Changes in vascular smooth-muscle tone affect resistance. Changes in cardiac electrical conduction and contractile force act through different mechanisms."
+  },
+  {
+    "topics": [
+      "Hemostasis mechanisms"
+    ],
+    "note": "Primary hemostasis involves platelet responses, while coagulation generates fibrin. Effects on these processes can alter both thrombosis and bleeding."
+  },
+  {
+    "topics": [
+      "Neurotransmitters",
+      "Synaptic targets",
+      "Analgesia mechanisms",
+      "Psychiatric drug mechanisms",
+      "CNS adverse effects"
+    ],
+    "note": "Synaptic targets include receptors, transporters and enzymes. Modifying neurotransmission can influence perception, mood, alertness and other functions across multiple circuits."
+  },
+  {
+    "topics": [
+      "Hormonal signaling",
+      "Glucose regulation",
+      "Thyroid mechanisms",
+      "Steroid receptors",
+      "Reproductive hormone concepts",
+      "Nuclear receptors",
+      "Hormonal mechanisms"
+    ],
+    "note": "Hormonal responses depend on target receptors and feedback. Steroid and thyroid hormones can act through intracellular receptors that influence transcription, while insulin signals through a cell-surface receptor."
+  },
+  {
+    "topics": [
+      "Ion channels"
+    ],
+    "note": "Ion channels alter membrane conductance for particular ions. Channel state and the ion's electrochemical gradient influence the resulting current."
+  },
+  {
+    "topics": [
+      "Drug class comparisons",
+      "Context-dependent responses"
+    ],
+    "note": "Comparing agents requires a common outcome and context. Similar target affinity need not produce similar responses across tissues or experimental systems."
+  },
+  {
+    "topics": [
+      "Airway smooth muscle",
+      "Inflammation targets",
+      "Respiratory drug mechanisms",
+      "Pulmonary delivery concepts"
+    ],
+    "note": "Airway smooth-muscle tone and airway inflammation are distinct contributors to airway function. Pulmonary delivery adds questions about where a substance is deposited."
+  },
+  {
+    "topics": [
+      "Nephron transport",
+      "Diuretic mechanisms",
+      "Electrolyte effects"
+    ],
+    "note": "Different nephron segments transport different solutes. Changing transport at one site can alter downstream delivery of sodium, water and other electrolytes."
+  },
+  {
+    "topics": [
+      "Acid secretion",
+      "Nausea signaling",
+      "Absorption interactions"
+    ],
+    "note": "Gastric acidity can influence dissolution and absorption of some substances. Nausea involves neural signaling and has a different mechanism from acid secretion."
+  },
+  {
+    "topics": [
+      "Target classes",
+      "Resistance mechanisms",
+      "Susceptibility concepts"
+    ],
+    "note": "Antimicrobial activity depends on the target and microbial context. Laboratory susceptibility describes a defined test result and is distinct from an outcome in a person."
+  },
+  {
+    "topics": [
+      "Inflammation mediators",
+      "Immune adverse effects"
+    ],
+    "note": "Inflammatory mediators coordinate host responses. Modulating those signals can affect both inflammatory injury and protective immune functions."
+  },
+  {
+    "topics": [
+      "Cell-cycle targets",
+      "Targeted therapies"
+    ],
+    "note": "Some cancer therapies act on cell division and others on more specific molecular features. A feature shared with healthy tissues can contribute to toxicity."
+  },
+  {
+    "topics": [
+      "Organ toxicity",
+      "Bioactivation"
+    ],
+    "note": "Bioactivation converts a substance to a biologically active metabolite. Tissue exposure, local metabolism and organ susceptibility can influence toxicity."
+  },
+  {
+    "topics": [
+      "Population variability",
+      "Therapeutic monitoring concepts",
+      "Genetic variation in metabolism",
+      "Target variation",
+      "Population representation",
+      "Ethical interpretation"
+    ],
+    "note": "Variation in metabolism or the target can alter exposure or response. An interpretation requires evidence about the relevant variant, population and other contributors to variability."
+  },
+  {
+    "topics": [
+      "Target discovery concepts",
+      "Preclinical and clinical phases",
+      "Trial design",
+      "Regulatory review",
+      "Biomarkers"
+    ],
+    "note": "Development progresses from a target hypothesis to nonclinical and clinical comparisons. A biomarker change and a meaningful clinical benefit are distinct evidentiary claims."
+  },
+  {
+    "topics": [
+      "Research question",
+      "Synthetic pharmacology dataset",
+      "Statistical analysis"
+    ],
+    "note": "A synthetic dataset can illustrate a pharmacological hypothesis, a model and its uncertainty. State the question, units and assumptions before interpreting a fitted relationship."
+  },
+  {
+    "topics": [
+      "Dosage forms",
+      "Excipients",
+      "Stability concepts",
+      "Drug release",
+      "Release profiles",
+      "Formulation effects"
+    ],
+    "note": "A dosage form combines the active ingredient with a physical form and often excipients. Release, stability and absorption are related but distinct features of the product."
+  },
+  {
+    "topics": [
+      "Organic functional groups",
+      "Acid-base properties",
+      "Solubility",
+      "Physicochemical properties"
+    ],
+    "note": "Functional groups influence ionization and interactions with water. Solubility depends on the substance, the environment and the measurement conditions."
+  },
+  {
+    "topics": [
+      "Chemical stability",
+      "Stability",
+      "Protein stability"
+    ],
+    "note": "Chemical degradation and loss of a protein's folded structure are different routes to loss of stability. A stability claim needs defined storage conditions and supporting measurements."
+  },
+  {
+    "topics": [
+      "Phase behavior",
+      "Diffusion",
+      "Rheology",
+      "Dissolution concepts",
+      "Dissolution"
+    ],
+    "note": "Diffusion describes movement down a concentration gradient, while dissolution transfers material from a solid into solution. Phase behavior and viscosity affect how a system behaves."
+  },
+  {
+    "topics": [
+      "Natural product diversity",
+      "Bioactive compounds",
+      "Identification concepts",
+      "Quality variability",
+      "Evidence and safety"
+    ],
+    "note": "A natural material can contain many compounds and vary across samples. Identification, evidence of activity, consistency and safety are separate questions."
+  },
+  {
+    "topics": [
+      "Anatomy and physiology",
+      "Microbiology",
+      "Pharmacology principles",
+      "Nutrition"
+    ],
+    "note": "Physiology, nutrition and microbial communities can influence how substances are processed. Separate an effect on exposure from a change in target response."
+  },
+  {
+    "topics": [
+      "Units and concentration",
+      "Measurement",
+      "Accuracy and precision",
+      "Validation concepts"
+    ],
+    "note": "State units before comparing concentrations. Accuracy concerns closeness to a reference, precision concerns agreement between repeats, and validation considers intended use."
+  },
+  {
+    "topics": [
+      "Ethics and patient safety",
+      "Safety",
+      "Professional responsibilities",
+      "Local regulation",
+      "Ethical decision-making"
+    ],
+    "note": "An ethical or safety decision needs a defined problem, affected people and relevant evidence. Check professional duties against the appropriate current local authority."
+  },
+  {
+    "topics": [
+      "Structure-activity relationships",
+      "Stereochemistry",
+      "Metabolism concepts"
+    ],
+    "note": "Stereochemistry can affect how a molecule interacts with proteins, including metabolizing enzymes. A structure–activity comparison needs a consistent measurement context."
+  },
+  {
+    "topics": [
+      "Microbial contamination concepts",
+      "Quality risk",
+      "Sterility assurance principles",
+      "Sampling principles",
+      "Specifications conceptually"
+    ],
+    "note": "A sample is only part of a batch. Quality assurance uses evidence about the process and controls as well as testing against specifications."
+  },
+  {
+    "topics": [
+      "Bioavailability"
+    ],
+    "note": "Bioavailability describes the fraction of an administered amount reaching systemic circulation unchanged. Release from a formulation is only one part of that pathway."
+  },
+  {
+    "topics": [
+      "Autonomic and cardiovascular mechanisms",
+      "Neural and endocrine mechanisms",
+      "Renal and respiratory mechanisms"
+    ],
+    "note": "Cardiovascular, renal, respiratory, neural and endocrine pathways interact through feedback. A change in one organ may trigger a compensatory response elsewhere."
+  },
+  {
+    "topics": [
+      "Antimicrobial concepts"
+    ],
+    "note": "Antimicrobial selectivity depends on differences between microbial and host biology. Evidence about a molecular target is distinct from clinical evidence of benefit."
+  },
+  {
+    "topics": [
+      "Data integrity",
+      "Manufacturing systems overview",
+      "Quality management",
+      "Process consistency"
+    ],
+    "note": "Data integrity and traceability connect a product to its manufacturing and quality records. Consistency is evaluated across multiple observations and batches."
+  },
+  {
+    "topics": [
+      "Immunogenicity",
+      "Analytical characterization concepts"
+    ],
+    "note": "Immunogenicity describes the capacity to elicit an immune response. Analytical characterization of a protein provides different information from observation of a clinical immune response."
+  },
+  {
+    "topics": [
+      "Medicine-use systems",
+      "Procurement and storage principles",
+      "Interprofessional care",
+      "Healthcare information systems",
+      "Safe transitions"
+    ],
+    "note": "Medicine-use systems connect procurement, storage, records and clinical teams. At transitions, discrepancies and responsibility for follow-up should be explicit."
+  },
+  {
+    "topics": [
+      "Drug disposition",
+      "Patient variability"
+    ],
+    "note": "Drug disposition includes absorption, distribution, metabolism and excretion. Variability in these processes can produce different exposures under similar conditions."
+  },
+  {
+    "topics": [
+      "Regulatory responsibilities",
+      "Product information",
+      "Medicine information"
+    ],
+    "note": "Product information is a versioned source tied to a particular product and jurisdiction. The date, formulation and intended use matter when evaluating a medicine information question."
+  },
+  {
+    "topics": [
+      "Research design",
+      "Clinical or quality question",
+      "Reflective portfolio",
+      "Supervised experiential evidence"
+    ],
+    "note": "A defensible project pairs a defined question with evidence, limitations and feedback. A reflective portfolio separates the learner's observations from supervised assessment."
+  },
+  {
+    "topics": [
+      "Medication review principles",
+      "Reconciliation"
+    ],
+    "note": "Reconciliation establishes which medicines a person is taking and identifies discrepancies. A medication review considers the appropriateness of the regimen in its clinical context."
+  },
+  {
+    "topics": [
+      "Adherence and communication",
+      "Patient-centered communication",
+      "Referral principles",
+      "Public health"
+    ],
+    "note": "Ask about goals, understanding and barriers before interpreting medicine use. A referral connects an identified need with an appropriate service and follow-up."
+  },
+  {
+    "topics": [
+      "Adverse reaction reporting",
+      "Causality limitations",
+      "Medication error prevention",
+      "Quality improvement"
+    ],
+    "note": "An adverse-event report describes an observation and can generate a safety signal. Error prevention examines the process, while causality assessment considers competing explanations."
+  }
+]

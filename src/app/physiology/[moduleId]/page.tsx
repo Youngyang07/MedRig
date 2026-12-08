@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { revisionHref } from "@/lib/revision-links";
 import { ModulePlayer } from "@/components/ui/ModulePlayer";
 import { PHYSIOLOGY_MODULES, getModule } from "@/lib/content/physiology";
 
@@ -49,6 +50,7 @@ export default async function ModulePage({
         </p>
       </div>
 
+      <Link className="mb-4 inline-block text-sm font-semibold underline" href={revisionHref("module","anatomy","physiology-" + physModule.id)}>Module mind map &amp; notes →</Link>
       <ModulePlayer module={physModule} />
     </div>
   );

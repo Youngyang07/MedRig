@@ -13,6 +13,7 @@ import { CourseLesson } from "@/components/ui/CourseLesson";
 import { getSubject, getTopic } from "@/lib/content";
 import { type Subject } from "@/lib/content-types";
 import {COURSE_YEARS,yearLabel,yearForFragment,topicsForYear} from "@/lib/course-years";
+import { moduleRevisionId, revisionHref, syllabusRevisionId } from "@/lib/revision-links";
 import {curriculumForYear} from "@/lib/curriculum-design";
 
 function subscribeToFragment(onChange: () => void) {
@@ -83,6 +84,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
       <aside aria-label="Course topics" className="space-y-4"><h2 className="text-lg font-bold">Year {year} topics</h2><div className="rounded-xl border p-3"><label className="text-sm font-semibold">Find topics or lessons<input value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search topics and lessons" className="mt-2 w-full rounded-lg border bg-transparent p-2 text-sm"/></label><p className="mt-2 text-xs">{visible.reduce((n,t)=>n+t.entries.length,0)} of {entries.length} lessons</p></div>
         {visible.length===0&&!curriculum?.modules.some(m=>[m.title,...m.subtopics].some(s=>s.toLowerCase().includes(search)))&&<p className="rounded-lg border p-3 text-sm">No matching topics or lessons.</p>}
         {curriculum?.modules.map((m,index)=>{
+          const moduleId=moduleRevisionId(year,m.title);
           const topics=visible.filter(t=>m.topicIds.includes(t.id));
           const allTopics=yearTopics.filter(t=>m.topicIds.includes(t.id));
           const count=allTopics.reduce((n,t)=>n+t.entries.length,0);
@@ -91,8 +93,9 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
           return <details key={year+":"+m.title} open={topics.some(t=>t.entries.some(e=>e.id===selectedId))||!!search} className="rounded-xl border p-3">
             <summary className="cursor-pointer text-sm font-semibold">{index+1}. {m.title}<span className="ml-2 block text-xs font-normal text-slate-500 dark:text-slate-400">{count?count+" lessons · "+m.subtopics.filter(s=>allTopics.some(t=>t.entries.some(e=>e.name===s))).length+"/"+m.subtopics.length+" individual topics":m.related?.length?"Related lessons available · partial coverage":"Content in development"}</span></summary>
             <div className="mt-3 space-y-2">
+              <Link href={revisionHref("module",subject.id,moduleId)} className="block text-sm font-semibold underline">Module mind map &amp; notes →</Link>
               <p className="text-xs font-semibold">Topic lessons</p>
-              <ul className="space-y-1 text-sm">{m.subtopics.map(s=>{const lesson=allTopics.flatMap(t=>t.entries).find(e=>e.name===s);return <li key={s}>{lesson?<button type="button" onClick={()=>choose(lesson.id)} aria-current={selectedId===lesson.id?"page":undefined} className={"w-full rounded-md px-2 py-1.5 text-left "+(selectedId===lesson.id?"bg-teal-700 text-white":"font-medium text-teal-700 hover:bg-slate-100 dark:text-teal-300 dark:hover:bg-slate-800")}>{s}</button>:<div className="px-2 py-1.5 text-xs text-slate-500 dark:text-slate-400">{s}{subject.id==="mbbs"&&<span className="block text-[10px]">Individual lesson pending</span>}</div>}</li>})}</ul>
+              <ul className="space-y-1 text-sm">{m.subtopics.map(s=>{const lesson=allTopics.flatMap(t=>t.entries).find(e=>e.name===s);return <li key={s}>{lesson?<button type="button" onClick={()=>choose(lesson.id)} aria-current={selectedId===lesson.id?"page":undefined} className={"w-full rounded-md px-2 py-1.5 text-left "+(selectedId===lesson.id?"bg-teal-700 text-white":"font-medium text-teal-700 hover:bg-slate-100 dark:text-teal-300 dark:hover:bg-slate-800")}>{s}</button>:<div className="px-2 py-1.5 text-xs text-slate-500 dark:text-slate-400">{s}{subject.id==="mbbs"&&<span className="block text-[10px]">Individual lesson pending</span>}<Link className="block font-semibold underline" href={revisionHref("topic",subject.id,syllabusRevisionId(moduleId,s))}>Topic map &amp; notes →</Link></div>}</li>})}</ul>
               {m.related?.length? <div className="space-y-1"><p className="text-xs font-semibold">Related MedRig lessons</p>{m.related.map(r=><Link key={r.href} href={r.href} className="block text-xs font-semibold underline">{r.name}</Link>)}</div>:null}
               {count>0&&<p className="mt-2 text-xs font-semibold">All available lessons</p>}
               {topics.map((topic) => (
@@ -105,6 +108,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
               />
               <span>{yearTopics.findIndex(t=>t.id===topic.id)+1}. {topic.name}</span>
             </h3>
+            <Link className="mb-2 block text-xs font-semibold underline" href={revisionHref("topic",subject.id,topic.id)}>Topic mind map &amp; notes →</Link>
             <ul className="space-y-0.5">
               {topic.entries.map((entry) => (
                 <li key={entry.id} id={`entry-${entry.id}`} className="scroll-mt-20">
@@ -129,7 +133,7 @@ export function SubjectBrowser({ subject }: { subject: Subject }) {
             </div>
           </details>
         })}
-        {visible.filter(t=>!curriculum?.modules.some(m=>m.topicIds.includes(t.id))).map(t=><div key={t.id} className="rounded-lg border p-3"><h3 className="font-semibold">{t.name}</h3>{t.entries.map(e=><button key={e.id} className="block text-sm underline py-1" onClick={()=>choose(e.id)}>{e.name}</button>)}</div>)}
+        {visible.filter(t=>!curriculum?.modules.some(m=>m.topicIds.includes(t.id))).map(t=><div key={t.id} className="rounded-lg border p-3"><h3 className="font-semibold">{t.name}</h3><Link className="block text-xs font-semibold underline" href={revisionHref("topic",subject.id,t.id)}>Topic mind map &amp; notes →</Link>{t.entries.map(e=><button key={e.id} className="block text-sm underline py-1" onClick={()=>choose(e.id)}>{e.name}</button>)}</div>)}
       </aside>
 
       {/* --------------------------------------------------------- reading */}
