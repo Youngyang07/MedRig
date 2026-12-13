@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { EpithelialMicroscopy, epithelialSlides } from "./EpithelialMicroscopy";
 
 const anatomy: Record<string, [string, string]> = {
   heart: ["heart", "Heart"], nephron: ["left-kidney", "Left kidney"], alveoli: ["left-lung", "Left lung"],
@@ -25,6 +26,11 @@ export function MedicalPlate({ plate, title, description }: { plate: string; tit
         alt="Illustrative alveolar septum and magnified epithelial, basal lamina and endothelial gas exchange interface" className="h-auto w-full" />
       <figcaption className="px-3 pb-3 text-xs">Supplementary tissue cutaway · conceptual illustration, not a micrograph · independent review pending.</figcaption>
     </figure>}
+    {plate === "nephron" && <section aria-label="Renal tissue microscopy" className="space-y-2">
+      <h4 className="text-sm font-semibold">Observed tissue · renal tubular epithelium</h4>
+      <EpithelialMicroscopy slide={epithelialSlides[1]} />
+      <p className="text-xs">A renal tubule cross-section complements the filtrate pathway diagram. It does not identify a specific nephron segment or depict the entire nephron.</p>
+    </section>}
     {reference && <section aria-label="Anatomical reference renders" className="space-y-2">
       <h4 className="text-sm font-semibold">Anatomical reference · {reference[1]}</h4>
       <div className="grid gap-3 sm:grid-cols-2">
