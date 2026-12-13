@@ -1,0 +1,13 @@
+# Visual asset completion ledger
+
+All subjects and existing modules are in scope. A rendering or presentation change alone is not completion.
+
+| Asset | Status | Next gate |
+|---|---|---|
+| Alveolar tissue interface | Original supplementary vector cutaway integrated; existing flow diagram retained | Scientific review, browser verification, photorealistic tissue replacement |
+| Other eight medical plates | Existing conceptual diagrams | Detailed original/licensed visual assets |
+| Male/female anatomy and organ meshes | Existing meshes and renderer refinements | Asset-by-asset geometry and texture review |
+| Animations and simulations | Existing teaching models | Accurate motion, grounded geometry, validation |
+| All remaining subjects | Inventory incomplete | Record each asset and provenance |
+
+No asset is marked fully validated by this ledger. Use the medical visual standard acceptance gates before completion.

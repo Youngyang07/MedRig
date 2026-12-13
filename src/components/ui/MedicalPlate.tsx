@@ -20,6 +20,11 @@ export function MedicalPlate({ plate, title, description }: { plate: string; tit
       <Image src={"/medical-plates/" + plate + ".svg"} width={800} height={480} unoptimized alt={description}
         style={{ width: enlarged ? "max(135%, 1000px)" : "100%", maxWidth: "none", height: "auto" }} />
     </div>
+    {plate === "alveoli" && <figure className="space-y-2 overflow-hidden rounded-lg border">
+      <Image src="/medical-plates/alveolar-tissue.svg" width={1200} height={740} unoptimized
+        alt="Illustrative alveolar septum and magnified epithelial, basal lamina and endothelial gas exchange interface" className="h-auto w-full" />
+      <figcaption className="px-3 pb-3 text-xs">Supplementary tissue cutaway · conceptual illustration, not a micrograph · independent review pending.</figcaption>
+    </figure>}
     {reference && <section aria-label="Anatomical reference renders" className="space-y-2">
       <h4 className="text-sm font-semibold">Anatomical reference · {reference[1]}</h4>
       <div className="grid gap-3 sm:grid-cols-2">
