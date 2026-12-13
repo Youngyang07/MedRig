@@ -42,14 +42,14 @@ function Pose({ at = origin, from, size = unit, children }: { at?: Point; from?:
 function Surface({ at = origin, size = unit, color, opacity = 1 }: {
   at?: Point; size?: Point; color: string; opacity?: number;
 }) {
-  return <mesh position={at} scale={size}><sphereGeometry args={[1, 40, 28]} />
+  return <mesh position={at} scale={size}><sphereGeometry args={[1, 56, 40]} />
     <meshStandardMaterial color={color} roughness={0.42} transparent={opacity < 1} opacity={opacity} depthWrite={opacity === 1} />
   </mesh>;
 }
 
 function Tube({ points, radius = .10, color }: { points: Point[]; radius?: number; color: string }) {
   const curve = useMemo(() => new CatmullRomCurve3(points.map(p => new Vector3(...p))), [points]);
-  return <mesh><tubeGeometry args={[curve, Math.max(8, points.length * 4), radius, 20, false]} />
+  return <mesh><tubeGeometry args={[curve, Math.max(8, points.length * 6), radius, 24, false]} />
     <meshStandardMaterial color={color} roughness={.43} /></mesh>;
 }
 

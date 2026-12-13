@@ -9,7 +9,7 @@ type Vec=[number,number,number];
 export type BioSceneProps={id:BioLabId;phase?:number;amount?:number;activity?:number;mode?:string;flags?:boolean[]};
 const teal="#39c7b5",gold="#fbbf24",red="#fb7185",blue="#60a5fa",purple="#a78bfa",gray="#94a3b8";
 function Ball({p,r=.22,color=teal}:{p:Vec;r?:number;color?:string}){
-return <mesh position={p}><sphereGeometry args={[r,40,24]}/><meshStandardMaterial color={color} roughness={.36}/></mesh>;
+return <mesh position={p}><sphereGeometry args={[r,48,32]}/><meshStandardMaterial color={color} roughness={.48}/></mesh>;
 }
 function Stick({a,b,color=gray,r=.045}:{a:Vec;b:Vec;color?:string;r?:number}){
 const start=new Vector3(...a),end=new Vector3(...b),dir=end.clone().sub(start);const length=dir.length();
@@ -24,7 +24,7 @@ const curves=useMemo(()=>Array.from({length:phase===3?4:1},(_,j)=>{
  const points=Array.from({length:45},(_,i)=>{const t=i/44*Math.PI*5;return phase===0?new Vector3(i/44*4-2,0,0):phase===1?new Vector3(i/44*4-2,.52*Math.cos(t),.52*Math.sin(t)):new Vector3(Math.sin(t)*.9+Math.cos(j*Math.PI/2)*1.25,Math.cos(t*1.3)*.85+Math.sin(j*Math.PI/2)*.9,Math.sin(t*.7)*.75);});
  return new CatmullRomCurve3(points);
 }),[phase]);
-return <>{curves.map((curve,i)=><mesh key={i}><tubeGeometry args={[curve,80,.12,10,false]}/><meshStandardMaterial color={[teal,purple,blue,red][i]}/></mesh>)}</>;
+return <>{curves.map((curve,i)=><mesh key={i}><tubeGeometry args={[curve,112,.12,16,false]}/><meshStandardMaterial color={[teal,purple,blue,red][i]}/></mesh>)}</>;
 }
 function MovingParticles({count,speed,paused,color=gold}:{count:number;speed:number;paused:boolean;color?:string}){
 const group=useRef<Group>(null);const time=useRef(0);

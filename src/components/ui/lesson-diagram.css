@@ -35,3 +35,9 @@
 .lesson-diagram-controls button:first-child { background: #176457; color: white; }
 .lesson-diagram button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lesson-diagram small { display: block; color: var(--muted); font-size: .75rem; margin-top: .65rem; }
+
+/* Preserve semantic diagram colours and labels while improving depth and hierarchy. */
+.lesson-diagram { box-shadow: 0 8px 24px #1020300d; }
+.lesson-diagram-stages button, .lesson-comparison-label { background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 4%, var(--paper)), var(--paper) 75%); }
+.lesson-diagram-stages button[aria-current] { box-shadow: inset 3px 0 var(--accent); }
+@media (prefers-reduced-motion: reduce) { .lesson-diagram * { transition: none; } }

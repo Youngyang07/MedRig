@@ -58,9 +58,9 @@ class MedRigRenderer {
         vec3 n=normalize(vNormal);
         if(n.z<0.)n=-n;
         // Broad key and cool reflected light keep curved surfaces legible as they rotate.
-        float diffuse=.32+.64*max(0.,dot(n,vec3(-.45,.59,.67)))+.16*max(0.,dot(n,vec3(.81,.32,.49)));
-        float sheen=.13*pow(max(0.,dot(n,vec3(-.246,.323,.914))),20.);
-        float edge=.075*pow(1.-clamp(n.z,0.,1.),3.);
+        float diffuse=.26+.70*max(0.,dot(n,vec3(-.45,.59,.67)))+.16*max(0.,dot(n,vec3(.81,.32,.49)));
+        float sheen=.085*pow(max(0.,dot(n,vec3(-.246,.323,.914))),18.)+.035*pow(max(0.,dot(n,vec3(.37,.15,.917))),8.);
+        float edge=.045*pow(1.-clamp(n.z,0.,1.),3.);
         float visibility=1.;
         if(shadeContact){
           // Compare nearby depths with the tangent plane of this fragment. A flat

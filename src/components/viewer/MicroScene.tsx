@@ -7,8 +7,8 @@ import type {Group} from "three";
 import type {MicroLabId} from "@/lib/microbiology-labs";
 type V=[number,number,number];
 const teal="#38d6b2",blue="#69a9ff",gold="#fbbf24",purple="#a78bfa",pink="#fb7185";
-function Ball({p=[0,0,0],s=[1,1,1],c=teal,opacity=1}:{p?:V;s?:V;c?:string;opacity?:number}){return <mesh position={p} scale={s}><sphereGeometry args={[1,32,24]}/><meshStandardMaterial color={c} transparent={opacity<1} opacity={opacity} depthWrite={opacity===1} roughness={.35}/></mesh>;}
-function Rod({p=[0,0,0],c=teal,scale=1}:{p?:V;c?:string;scale?:number}){return <mesh position={p} rotation={[0,0,Math.PI/2]} scale={scale}><capsuleGeometry args={[.48,1.2,8,24]}/><meshStandardMaterial color={c}/></mesh>;}
+function Ball({p=[0,0,0],s=[1,1,1],c=teal,opacity=1}:{p?:V;s?:V;c?:string;opacity?:number}){return <mesh position={p} scale={s}><sphereGeometry args={[1,48,32]}/><meshStandardMaterial color={c} transparent={opacity<1} opacity={opacity} depthWrite={opacity===1} roughness={.48}/></mesh>;}
+function Rod({p=[0,0,0],c=teal,scale=1}:{p?:V;c?:string;scale?:number}){return <mesh position={p} rotation={[0,0,Math.PI/2]} scale={scale}><capsuleGeometry args={[.48,1.2,12,40]}/><meshStandardMaterial color={c}/></mesh>;}
 function Ring({p=[0,0,0],r=1,c=blue}:{p?:V;r?:number;c?:string}){return <mesh position={p}><torusGeometry args={[r,.065,12,48]}/><meshStandardMaterial color={c}/></mesh>;}
 function Virus({p=[0,0,0],phase=0}:{p?:V;phase?:number}){return <group position={p}><Ball s={[.8,.8,.8]} c={purple} opacity={phase===1 ? .35 : 1}/>{Array.from({length:18},(_,i)=>{const y=1-2*(i+.5)/18,a=i*2.4,r=Math.sqrt(1-y*y);return <Ball key={i} p={[r*Math.cos(a),y,r*Math.sin(a)]} s={[.12,.12,.12]} c={pink}/>})}{phase===1&&<Ring r={.5} c={gold}/>}</group>;}
 function Specimen({id,phase}:{id:MicroLabId;phase:number}){
