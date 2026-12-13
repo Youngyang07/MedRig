@@ -20,12 +20,22 @@ export function MedicalPlate({ plate, title, description }: { plate: string; tit
       <Image src={"/medical-plates/" + plate + ".svg"} width={800} height={480} unoptimized alt={description}
         style={{ width: enlarged ? "max(135%, 1000px)" : "100%", maxWidth: "none", height: "auto" }} />
     </div>
-    {reference && <a href={"/anatomy/index.html?body=male&organ=" + reference[0]}
-      className="flex items-center gap-3 rounded-lg border p-2 text-sm">
-      <Image unoptimized src={"/reference/organs/male/" + reference[0] + ".png"} alt="" width={1024} height={630}
-        className="h-16 w-28 rounded bg-slate-900 object-contain" />
-      <span><strong>{reference[1]}</strong><br /><span className="underline">Explore the 3D anatomy</span></span>
-    </a>}
+    {reference && <section aria-label="Anatomical reference renders" className="space-y-2">
+      <h4 className="text-sm font-semibold">Anatomical reference · {reference[1]}</h4>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {(plate === "auditory" ? ["male"] : ["female", "male"]).map(body => (
+          <a key={body} href={"/anatomy/index.html?body=" + body + "&organ=" + reference[0]}
+            className="overflow-hidden rounded-lg border text-sm">
+            <Image unoptimized src={"/anatomy/" + body + "/" + reference[0] + ".png"}
+              alt={reference[1] + " — " + body + " anatomical reference"}
+              width={1024} height={630} className="h-auto w-full bg-slate-900 object-contain" />
+            <span className="block p-3"><strong className="capitalize">{body} reference</strong><br />
+              <span className="underline">Explore interactive 3D anatomy</span></span>
+          </a>
+        ))}
+      </div>
+      <p className="text-xs">Atlas surface renders complement the mechanism diagram above; they are not microscopic or sectional views.</p>
+    </section>}
     <figcaption className="text-xs">Original MedRig teaching diagram · not to scale · independent scientific review pending.</figcaption>
   </figure>;
 }
