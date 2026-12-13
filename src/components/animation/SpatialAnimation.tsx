@@ -128,8 +128,8 @@ function Membrane({ y = 0 }: { y?: number }) {
   </group>;
 }
 
-const discProfile = Array.from({ length: 49 }, (_, i) => {
-  const angle = i * Math.PI / 48, r = Math.sin(angle);
+const discProfile = Array.from({ length: 97 }, (_, i) => {
+  const angle = i * Math.PI / 96, r = Math.sin(angle);
   return new Vector2(r, -Math.cos(angle) * (.09 + .43 * r * r - .16 * r ** 4));
 });
 
@@ -199,7 +199,7 @@ function Cells({ scene, phase }: FrameProps) {
     <Surface at={[0,.82,-.35]} size={[2.4,.82,.8]} color="#81c6cc" opacity={.23}/>
     <Tube points={[[-2.4,-.71,0],[0,-.78,-.1],[2.4,-.70,0]]} radius={.50} color="#be6573"/>
     {[-1.55,-.6,.55,1.65].map(x=><group position={[x,-.74,.39]} rotation={[.85,0,.22]} key={x}>
-      <mesh scale={.39}><latheGeometry args={[discProfile,64]}/><meshPhysicalMaterial color="#b63f4d" roughness={.48} clearcoat={.16}/></mesh>
+      <mesh scale={.39}><latheGeometry args={[discProfile,96]}/><meshPhysicalMaterial color="#a52c3c" roughness={.38} clearcoat={.24} clearcoatRoughness={.45}/></mesh>
     </group>)}
     {phase>0&&<Pose key={phase} from={[phase===1?-.3:.6,phase===1?.8:-.7,.61]} at={[phase===1?-.3:.6,phase===1?-.7:.8,.61]}>
       <Surface size={[.14,.14,.14]} color={phase===1?amber:blue}/></Pose>}
@@ -241,6 +241,7 @@ export default function SpatialAnimation({ scene, phase, labels, fallback }: Fra
         <OrbitControls regress enablePan={false} minDistance={3.2} maxDistance={12}/>
       </StudioCanvas>
     </div>
+    <p className="px-3 py-2 text-xs text-slate-200">Illustrative 3D teaching model · not to scale · colors and motion simplified.</p>
     {labels && <ul aria-label="Model legend" className="flex flex-wrap gap-x-4 gap-y-1 border-t border-white/20 px-3 py-2 text-xs text-slate-100">
       {legends[scene].map(label=><li key={label}>{label}</li>)}
     </ul>}
