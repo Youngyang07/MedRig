@@ -119,11 +119,11 @@ const MRGeometry = (() => {
   function lighting(nx,ny,nz) {
     // The light is fixed to the camera. Thin two-sided anatomical surfaces remain legible.
     if (nz<0) {nx=-nx;ny=-ny;nz=-nz}
-    return .32+.64*Math.max(0,-.45*nx+.59*ny+.67*nz)+.16*Math.max(0,.81*nx+.32*ny+.49*nz);
+    return .26+.70*Math.max(0,-.45*nx+.59*ny+.67*nz)+.16*Math.max(0,.81*nx+.32*ny+.49*nz);
   }
   function reflection(nx,ny,nz) {
     if (nz<0) {nx=-nx;ny=-ny;nz=-nz}
-    return 255*(.13*Math.pow(Math.max(0,-.246*nx+.323*ny+.914*nz),20)+.065*Math.pow(1-Math.min(1,nz),3));
+    return 255*(.085*Math.pow(Math.max(0,-.246*nx+.323*ny+.914*nz),18)+.035*Math.pow(Math.max(0,.37*nx+.15*ny+.917*nz),8)+.045*Math.pow(1-Math.min(1,nz),3));
   }
   function raster(parts, w, h, camera, {background=null, selected=-1, picking=false, outline=true}={}) {
     const rgba=new Uint8ClampedArray(w*h*4), pixels=new Uint32Array(rgba.buffer);
