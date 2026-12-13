@@ -9,7 +9,12 @@ export function copyAnatomyMaterials(root: Object3D, fallbackColor: string) {
     if (!material) {
       material = source instanceof MeshStandardMaterial
         ? source.clone()
-        : new MeshStandardMaterial({ color: fallbackColor, side: source.side });
+        : new MeshStandardMaterial({ color: fallbackColor, side: source.side, roughness: .62, metalness: 0 });
+      // Respect authored PBR maps and physical materials; only improve the
+      // neutral, untextured atlas defaults. No invented anatomical texture.
+      if (source instanceof MeshStandardMaterial && source.type === "MeshStandardMaterial" && !source.roughnessMap && !source.metalnessMap && source.metalness === 0 && source.roughness === 1 && !source.transparent) {
+        material.roughness = .72;
+      }
       materials.set(source, material);
     }
     return material;
