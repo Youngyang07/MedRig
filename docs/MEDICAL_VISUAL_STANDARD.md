@@ -2,6 +2,34 @@
 
 Reference direction: user-provided cinematic medical CGI screenshots showing intracardiac anatomy, an intravascular clot and immune-cell activity. Create original or appropriately licensed assets; do not reproduce watermarks or social UI.
 
+## Canonical visual benchmark (mandatory)
+
+Apply across every existing and future subject, module, topic and lesson, not only the examples in the reference board.
+
+| Component | Required visual quality |
+|---|---|
+| 3D anatomy | Realistic tissue textures, detailed organs and accurate internal structures |
+| Illustrations | Cinematic medical CGI with natural biological materials |
+| Animations | Realistic movement and detailed biological mechanisms |
+| Simulations | Immersive, interactive and scientifically grounded environments |
+| Histology | Detailed tissue architecture alongside genuine micrographs |
+| Molecular biology | Realistic protein surfaces and molecular interactions |
+| Clinical diagrams | Realistic anatomy combined with precise labels and diagnostic graphics |
+
+### Rendering requirements
+- High-resolution 3D meshes.
+- Physically based rendering (PBR).
+- Subsurface scattering for biological tissues.
+- Realistic surface textures and reflections.
+- Cinematic lighting and depth of field.
+- Detailed anatomical cutaways.
+- 4K master illustrations and animations where practical.
+- Interactive rotation, zoom, isolation and sectional views.
+- Optimized rendering for desktop and mobile.
+
+### Completion rule
+Evaluate applicable criteria per asset; do not require irrelevant interaction or material effects on a genuine micrograph or diagnostic trace. Keep useful simplified diagrams as accessible supplementary explanations, not substitutes for benchmark-quality assets. Record exceptions with rationale. The supplied visual board is an artistic target, not a validated anatomical source. Benchmark completion requires actual asset evidence, scientific review and device/render verification. An interim vector, primitive, lighting-only improvement or generated image without review is not complete. Consult the visual asset ledger for remaining work.
+
 ## Required across existing and new modules
 - Organ-level: accurate geometry, sectional anatomy, tissue-specific PBR materials, fine surface detail, restrained wet highlights and physically plausible lighting.
 - Cellular level: organic membranes, extracellular matrix, biologically plausible shapes and relative sizes; distinguish illustrative colors and magnification from observed microscopy.
