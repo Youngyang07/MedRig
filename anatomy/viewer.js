@@ -59,6 +59,7 @@
   function reset() {$('orientation').value = 'default';home();}
   function isolate(value) {
     if (!ready) return;
+    if (current.id === 'heart' && Number($('section-depth')?.value ?? 100) !== 100) return;
     const p = value === '' ? null : parts[Number(value)];
     $('structure').value = p ? String(p.index) : '';
     renderer.scene(p ? [p] : parts);
@@ -67,6 +68,15 @@
   }
   function modelMetrics(e) {
     return e.surfaces + (e.surfaces === 1 ? ' source surface' : ' source surfaces') + ' · ' + count(e.triangles) + ' triangles';
+  }
+  function section() {
+    if (!ready || current.id !== 'heart') return;
+    const depth = Number($('section-depth').value);
+    const lo = Math.min(...parts.map(p => p.bounds[0][0])), hi = Math.max(...parts.map(p => p.bounds[1][0]));
+    const shown = depth === 100 ? parts : parts.map(p => MedRigOrganModel.clipSurface(p, 0, lo + (hi-lo)*depth/100)).filter(Boolean);
+    if (!shown.length) return;
+    $('structure').value = ''; $('structure').disabled = depth !== 100 || parts.length === 1;
+    renderer.load(shown); renderer.scene(shown); schedule();
   }
   function controls(enabled) {
     for (const id of ['structure', 'orientation', 'larger', 'smaller', 'fit']) $(id).disabled = !enabled;
@@ -101,6 +111,7 @@
     const options = parts.map(p => new Option(p.name + ' · ' + p.id, String(p.index)));
     $('structure').replaceChildren(new Option('Entire model', ''), ...options);
     $('structure').value = '';ready = true;controls(true);$('structure').disabled = parts.length === 1;
+    if ($('heart-section')) { $('heart-section').hidden = e.id !== 'heart'; $('section-depth').value = '100'; }
     showPoster(false);renderer.draw();
     $('stage-status').textContent = 'Drag to rotate · Scroll or pinch to zoom';
     $('file-help').hidden = true;$('viewport').setAttribute('aria-busy', 'false');
@@ -110,6 +121,7 @@
     if (aborter) aborter.abort();
     aborter = new AbortController();
     ready = false;parts = [];
+    if ($('heart-section')) $('heart-section').hidden = true;
     if (renderer) renderer.scene([]);
     const changed = e.sex !== sex;sex = e.sex;current = e;
     if (changed) {
@@ -160,6 +172,7 @@
     select(match || entries.find(e => e.sex === body && e.id === 'heart'),
       {message: match ? '' : prior + ' is unavailable in the ' + body + ' reference. Showing the heart.'});
   };
+  if ($('section-depth')) $('section-depth').onchange = section;
   $('search').oninput = catalog;$('system').onchange = catalog;
   $('orientation').onchange = home;$('fit').onclick = reset;$('structure').onchange = () => isolate($('structure').value);
   $('local-file').onchange = async () => {

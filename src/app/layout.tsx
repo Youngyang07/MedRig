@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Script from "next/script";
 import { Archivo, Newsreader } from "next/font/google";
 
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     "A dynamic education platform built on 3D models and simulations. Explore the human body in three dimensions, step through physiological processes as they happen, and revise across medicine, nursing and the life sciences.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
