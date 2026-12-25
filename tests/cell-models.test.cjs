@@ -1,0 +1,13 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),ts=require("typescript"),vm=require("node:vm"),path=require("node:path");
+const load=file=>{const exportsObject={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname,"../src/lib/"+file),"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:exportsObject});return exportsObject;};
+const {SPECIMENS,MICRO_LAB_VIEWS,STAIN_LABELS}=load("cell-models.ts");
+const {MICRO_LABS}=load("microbiology-labs.ts");
+const scene=fs.readFileSync(path.join(__dirname,"../src/components/viewer/CellScene.tsx"),"utf8");
+const focusBlock=id=>{const name={animal:"ANIMAL",plant:"PLANT",yeast:"YEAST",bacterium:"BACTERIUM",gram:"GRAM",virus:"VIRUS",phage:"PHAGE"}[id];const start=scene.indexOf("export const "+name+"_FOCUS");return scene.slice(start,scene.indexOf("};",start));};
+test("specimen and part ids are unique",()=>{assert.equal(new Set(SPECIMENS.map(s=>s.id)).size,SPECIMENS.length);for(const s of SPECIMENS)assert.equal(new Set(s.parts.map(p=>p.id)).size,s.parts.length,s.id);});
+test("every part has a name, role, size and a camera focus",()=>{for(const s of SPECIMENS)for(const p of s.parts){assert.ok(p.name&&p.role&&p.size,s.id+"/"+p.id);assert.match(focusBlock(s.id),new RegExp("(^|[\\s{,])\"?"+p.id+"\"?: \\{ p:"),s.id+"/"+p.id+" has no focus");}});
+test("guided tours only visit listed parts",()=>{for(const s of SPECIMENS)for(const id of s.tour)assert.ok(s.parts.some(p=>p.id===id),s.id+" tour: "+id);});
+test("stains are defined and the Gram stain is offered only for bacteria",()=>{for(const s of SPECIMENS){for(const st of s.stains)assert.ok(STAIN_LABELS[st]);assert.equal(s.stains.includes("gram"),s.group==="Bacteria",s.id);}});
+test("microbiology lab views match their lab phases and parts",()=>{for(const [id,view] of Object.entries(MICRO_LAB_VIEWS)){const lab=MICRO_LABS.find(l=>l.id===id);assert.ok(lab,id);assert.equal(view.focus.length,lab.steps.length,id);const spec=SPECIMENS.find(s=>s.id===view.specimen);for(const f of view.focus)if(f)assert.ok(spec.parts.some(p=>p.id===f),id+": "+f);if(view.stain)assert.equal(view.stain.length,lab.steps.length);}});
