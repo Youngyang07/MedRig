@@ -22,3 +22,22 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Browser smoke checks (desktop and mobile)
+        env:
+          MEDRIG_SCREENSHOTS: ${{ runner.temp }}/medrig-simulation-screenshots
+        run: |
+          npm run start -- --hostname 127.0.0.1 > "$RUNNER_TEMP/medrig-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          curl --fail --retry 25 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/simulations -o /dev/null
+          node --test tests/simulation-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: medrig-simulation-browser-screenshots
+          path: ${{ runner.temp }}/medrig-simulation-screenshots
+          if-no-files-found: ignore
