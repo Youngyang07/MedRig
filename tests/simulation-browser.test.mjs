@@ -3,7 +3,8 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import test from "node:test";
-import { chromium } from "playwright";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(join(process.env.MEDRIG_PLAYWRIGHT_DIR || process.cwd(), "package.json"))("playwright");
 
 const base = process.env.MEDRIG_TEST_URL || "http://127.0.0.1:3000";
 const output = process.env.MEDRIG_SCREENSHOTS || join(tmpdir(), "medrig-simulation-screenshots");
@@ -25,13 +26,14 @@ for (const [device, viewport] of [
       assert.equal(response.status(), 200);
       await page.getByRole("heading", { name: "Simulation Studio", exact: true }).waitFor();
       await noOverflow();
+      const total = await page.getByRole("status").filter({ hasText: /\d+ of \d+ simulations/ }).innerText();
       await screenshot("library");
       await page.getByLabel("Find a simulation").fill("cardiac cycle");
       await page.getByRole("status").filter({ hasText: "1 of " }).waitFor();
       await page.getByLabel("Activity type").selectOption("Scientific data lab");
       await page.getByRole("heading", { name: "No matching simulations" }).waitFor();
       await page.getByRole("button", { name: "Show all simulations" }).click();
-      await page.getByRole("status").filter({ hasText: "46 of 46" }).waitFor();
+      await page.getByRole("status").filter({ hasText: total }).waitFor();
       await page.getByRole("link", { name: "Open cardiac simulation" }).click();
       await page.getByRole("heading", { name: "Atrial systole", exact: true }).waitFor();
       await noOverflow();
